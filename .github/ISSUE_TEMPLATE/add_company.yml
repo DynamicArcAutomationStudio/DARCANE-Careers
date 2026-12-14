@@ -1,0 +1,32 @@
+name: Add a company to the shared sites list
+description: Suggest a company career site for everyone's starter list (no coding needed)
+labels: [sites]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The shared list is `app/starter/sites.csv`. A maintainer adds suggestions after a quick check.
+        Tip: you can add a site to your own list straight away in DArcane Careers Setup > Sites list > Add a site.
+  - type: input
+    id: company
+    attributes:
+      label: Company name
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Careers page URL
+      description: The page that lists the jobs, e.g. https://boards.greenhouse.io/acme or https://acme.wd5.myworkdayjobs.com/External
+    validations:
+      required: true
+  - type: input
+    id: category
+    attributes:
+      label: Category (tab)
+      description: Which group it belongs in, e.g. Banks, Insurance, Tech, Consulting
+  - type: dropdown
+    id: works
+    attributes:
+      label: Did it work in your own DArcane Careers?
+      options: ["Yes, jobs came through", "No / not tried"]

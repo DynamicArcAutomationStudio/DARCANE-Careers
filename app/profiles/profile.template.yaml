@@ -1,0 +1,90 @@
+# ======================================================================
+#  DArcane Careers profile
+#  The easy way to change this file is to run DArcane Careers Setup again.
+#  You can also edit it by hand: everything is matched case-insensitively.
+#  After editing, run "rescore" so jobs you already have are re-ranked.
+# ======================================================================
+
+files:
+  sites_file: sites.xlsx      # your list of career-site URLs
+  output_file: jobs.xlsx      # the tracker you open and work from (can be a full path, e.g. a OneDrive folder)
+  db_file: jobhunt.db         # memory of every job seen so far. Keep it OUT of synced folders.
+
+run:
+  batch_size: 0               # sites per run. 0 = all sites. e.g. 120 -> rotates through the list
+  threads: 8                  # parallel sites. Requests to the SAME host are still spaced out
+  per_host_delay_sec: 0.7     # pause between requests to one site. Please keep this polite.
+  min_score_export: 35        # jobs below this never reach the spreadsheet
+  detail_fetch_min_title_score: 0.30   # only download full descriptions for plausible titles
+  generic_max_links: 40       # max job links followed on a non-ATS careers page
+  max_jobs_per_site: 3000
+  stale_after_days: 0         # 0 = keep closed jobs you touched; others vanish from export
+
+# ---- what you are looking for ------------------------------------------------
+# Full job titles you want. Close matches score highest.
+target_titles: []
+
+# A title containing any of these gets partial credit even if no target title matches
+title_keywords: []
+
+# ---- level ------------------------------------------------------------------
+seniority_preferred: []       # level words you want, e.g. manager, lead, senior
+seniority_acceptable: []      # fine but not ideal
+seniority_stretch: []         # shown, but scored a bit lower (e.g. vp, director)
+it_audit_contributor: false   # audit titles are dropped; true keeps IT/cyber audit roles below manager level
+avoid_title_terms:            # a title containing any of these is dropped
+  - intern
+  - internship
+  - trainee
+  - apprentice
+  - student
+
+# ---- skills -----------------------------------------------------------------
+# Words looked for in the title and description. must = weight 2, nice = weight 1
+keywords_must: []
+keywords_nice: []
+keyword_saturation: 8         # weighted hits that earn a full keyword score
+
+# Description phrases that cost points (-10 each)
+avoid_description_terms: []
+
+# ---- location ---------------------------------------------------------------
+accept_remote: true
+# Non-remote jobs are fine if the location text contains one of these
+locations_ok:
+  - remote
+  - worldwide
+  - anywhere
+# Remote jobs that mention only these regions get a "Region-restricted" flag
+restricted_regions: []
+unrestricted_hints:
+  - worldwide
+  - anywhere
+  - global
+  - international
+  - any location
+
+# Country names: any case, and common short forms (UK, USA, UAE, Holland, Czech Republic, Korea) work.
+# A name that isn't recognised prints a WARNING when DArcane Careers runs. Setup checks names for you.
+countries_favored: []         # on-site jobs here score fully on location
+countries_excluded: []        # jobs located only here score 20 or less and drop out of the tracker
+country_bonus: {}             # extra points for a country, e.g. {Portugal: 8}
+remote_bonus: 0               # extra points for remote roles open outside one region (not stacked with country_bonus)
+
+# ---- pay ----------------------------------------------------------------------
+min_salary_usd: 0             # 0 = ignore. Only applied when the posting states a USD figure
+
+# ---- scoring weights (relative, need not sum to 100) -----------------------
+weights:
+  title: 35
+  keywords: 30
+  seniority: 10
+  location: 15
+  semantic: 10                # only used when use_embeddings is true
+
+use_embeddings: false         # true = local semantic matching (pip install sentence-transformers)
+embedding_model: all-MiniLM-L6-v2
+profile_text: ""              # a short summary of you; only used when use_embeddings is true
+
+# Workday and Oracle Cloud HCM sites hold thousands of jobs; these searches are run against each one
+workday_search_terms: []

@@ -1,0 +1,236 @@
+# Starting point for IT infrastructure, operations, service delivery and technology-risk
+# leadership roles (team lead to director). Everything here can be changed in DArcane Careers Setup.
+name: IT infrastructure and service management leadership
+values:
+  target_titles:
+  - Infrastructure Manager
+  - IT Infrastructure Manager
+  - Systems Administration Manager
+  - Systems Engineering Manager
+  - Systems Operations Manager
+  - Server Operations Manager
+  - Storage Engineering Manager
+  - Data Center Manager
+  - Cloud Operations Manager
+  - Cloud Infrastructure Manager
+  - Technology Operations Manager
+  - IT Operations Manager
+  - Platform Operations Manager
+  - End User Computing Manager
+  - Virtualization Manager
+  - Infrastructure Lead
+  - Systems Administration Lead
+  - Server and Storage Manager
+  - Director of Infrastructure
+  - Director of IT Operations
+  - Head of IT Infrastructure
+  - Head of IT
+  - IT Manager
+  - IT Service Delivery Manager
+  - Director of IT Service Delivery
+  - Service Management Lead
+  - Service Desk Manager
+  - IT Service Desk Manager
+  - Help Desk Manager
+  - IT Support Manager
+  - Desktop Support Manager
+  - Head of Service Desk
+  - Director of Service Desk
+  - ServiceNow Program Manager
+  - IT Project Manager
+  - IT Program Manager
+  - Infrastructure Project Manager
+  - Infrastructure Program Manager
+  - Technology Project Manager
+  - Technology Program Manager
+  - Technical Project Manager Infrastructure
+  - Technical Program Manager Infrastructure
+  - Technology Risk Manager
+  - IT Risk and Governance Manager
+  - Third Party Risk Manager
+  - Vendor Management Manager
+  - Information Security Manager
+  - IT Governance Risk Compliance Manager
+  title_keywords:
+  - infrastructure
+  - systems administration
+  - system administration
+  - sysadmin
+  - systems engineering
+  - systems operations
+  - server and storage
+  - storage engineering
+  - storage administration
+  - data center
+  - datacenter
+  - cloud operations
+  - cloud infrastructure
+  - technology operations
+  - platform operations
+  - end user computing
+  - endpoint
+  - virtualization
+  - network operations
+  - network engineering
+  - it operations
+  - it project
+  - it program
+  - service delivery
+  - service management
+  - technology risk
+  - third party risk
+  - vendor management
+  - governance
+  - grc
+  - information security
+  - itil
+  - servicenow
+  seniority_preferred:
+  - manager
+  - lead
+  - supervisor
+  - team lead
+  - head of
+  - director
+  - senior manager
+  - sr. manager
+  - group manager
+  seniority_acceptable:
+  - senior
+  - program manager
+  - project manager
+  - coordinator
+  seniority_stretch:
+  - vp
+  - svp
+  - evp
+  - vice president
+  - managing director
+  - executive director
+  - chief
+  - president
+  it_audit_contributor: true
+  avoid_title_terms:
+  - intern
+  - internship
+  - junior
+  - entry level
+  - associate
+  - trainee
+  - apprentice
+  - receptionist
+  - sales
+  - marketing
+  - recruiter
+  - nurse
+  - driver
+  - technician i
+  - student
+  - developer
+  - software engineer
+  - data scientist
+  - accountant
+  - construction
+  - civil
+  - mechanical
+  - electrical
+  - facilities
+  - hvac
+  - real estate
+  - payables
+  - receivable
+  - subrogation
+  - claims
+  - underwriting
+  - actuarial
+  - treasury
+  - business development
+  - software engineering
+  - python
+  - golang
+  - java
+  - salesforce
+  - netsuite
+  - presales
+  - pre-sales
+  - business analyst
+  - technical account manager
+  - accounting
+  - finance manager
+  - product finance
+  - it finance
+  - results for
+  - result for
+  - commercial systems
+  - legal operations
+  - legal
+  keywords_must:
+  - infrastructure
+  - servicenow
+  - itil
+  - service delivery
+  - vendor management
+  - vmware
+  - azure
+  - aws
+  - windows server
+  - linux
+  - storage
+  - virtualization
+  - data center
+  - systems administration
+  - project management
+  - third-party risk
+  - third party risk
+  - governance
+  - technology risk
+  keywords_nice:
+  - netapp
+  - san
+  - backup
+  - active directory
+  - patching
+  - capacity planning
+  - cisco ucs
+  - m365
+  - microsoft 365
+  - cmdb
+  - incident management
+  - problem management
+  - change management
+  - disaster recovery
+  - business continuity
+  - budget
+  - p&l
+  - sox
+  - audit
+  - regulatory
+  - six sigma
+  - outsourc*
+  - managed service
+  - contract negotiation
+  - end user computing
+  - windows 11
+  - migration
+  - direct reports
+  - team of
+  - pmp
+  - agile
+  - risk management
+  avoid_description_terms:
+  - ts/sci
+  - top secret clearance
+  - active secret clearance
+  - must be located in the office five days
+  - relocation required
+  workday_search_terms:
+  - service delivery
+  - infrastructure
+  - technology risk
+  - IT operations
+  - governance
+  - vendor management
+  - information security
+  - ServiceNow
+  - IT manager
+  - IT director

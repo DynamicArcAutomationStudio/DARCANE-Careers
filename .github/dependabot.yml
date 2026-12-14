@@ -1,0 +1,18 @@
+# Dependabot opens a pull request when a library or GitHub Action DArcane Careers uses has an update
+# or a security fix. The tests run on each one, so you can merge with confidence.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: "/"
+    schedule:
+      interval: weekly
+    groups:
+      python-libraries:
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]

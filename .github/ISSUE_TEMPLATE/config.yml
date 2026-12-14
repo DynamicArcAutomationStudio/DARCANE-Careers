@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and ideas
+    url: https://github.com/DynamicArcAutomationStudio/DArcane-Careers/discussions
+    about: Ask how to do something, or share an idea, in Discussions.
+  - name: Report a security problem privately
+    url: https://github.com/DynamicArcAutomationStudio/DArcane-Careers/security/advisories/new
+    about: Please don't open a public issue for security problems.

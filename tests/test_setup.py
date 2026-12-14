@@ -1,0 +1,309 @@
+"""Tests for DArcane Careers Setup, the sites tool and the scheduler (no network, no real schedule changes)."""
+import csv
+import os
+import shutil
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "app"))
+import scheduler  # noqa: E402
+import setup_wizard as sw  # noqa: E402
+import sitetool  # noqa: E402
+import yaml  # noqa: E402
+
+
+class Scripted(sw.Console):
+    """Feeds pre-written answers; fails loudly if the wizard asks more questions than scripted."""
+
+    def __init__(self, answers):
+        self.answers = list(answers)
+        self.lines = []
+        super().__init__(inp=self._inp, out=self.lines.append)
+
+    def _inp(self, prompt):
+        self.lines.append(prompt)
+        if not self.answers:
+            raise AssertionError("wizard asked an unexpected question: " + prompt + "\n" + "\n".join(self.lines[-15:]))
+        return self.answers.pop(0)
+
+    @property
+    def text(self):
+        return "\n".join(self.lines)
+
+
+def no_extras():
+    """Skip the sites/schedule/browser screens so tests only cover the profile questions."""
+    return mock.patch.object(sw, "run_extra", lambda *a, **k: None)
+
+
+class TempDir(unittest.TestCase):
+    def setUp(self):
+        self.d = Path(tempfile.mkdtemp())
+        self.profile = self.d / "profile.yaml"
+
+    def tearDown(self):
+        shutil.rmtree(self.d, ignore_errors=True)
+
+
+class ListEditing(unittest.TestCase):
+    def test_add_remove_clear(self):
+        io = Scripted(["Data Analyst, Pricing Analyst", "data analyst", "-1", ""])
+        self.assertEqual(sw.edit_list(io, ["IT Manager"]), ["Data Analyst", "Pricing Analyst"])
+        self.assertIn("Already in the list", io.text)
+
+    def test_remove_range_and_bad_number(self):
+        io = Scripted(["-2-3", "-9", ""])
+        self.assertEqual(sw.edit_list(io, ["a", "b", "c", "d"]), ["a", "d"])
+        self.assertIn("Nothing removed", io.text)
+
+    def test_clear(self):
+        self.assertEqual(sw.edit_list(Scripted(["clear", "x", ""]), ["a", "b"]), ["x"])
+
+    def test_map(self):
+        io = Scripted(["Japan=5, portugal=10", "-japan", "spain=lots", ""])
+        self.assertEqual(sw.edit_map(io, {"portugal": 8}), {"portugal": 10})
+        self.assertIn("whole number", io.text)
+
+    def test_country_names_checked(self):
+        io = Scripted([])
+        self.assertEqual(sw.check_countries(io, ["uk", "Portugal", "portugal", "Narnia", "Germny"]),
+                         ["United Kingdom", "Portugal"])
+        self.assertIn("'Narnia' is not a country", io.text)
+        self.assertIn("Did you mean: Germany", io.text)
+
+    def test_country_names_match_engine(self):
+        import geo
+        for typed in ("uk", "UNITED KINGDOM", "deutschland", "Portugal"):
+            self.assertIn(sw.canonical_country(typed), geo.GEO)
+        self.assertIsNone(sw.canonical_country("Narnia"))
+
+    def test_country_bonus_in_setup(self):
+        prof = sw.new_profile()
+        io = Scripted(["y", "uk=3, portgual=5", "", "0"])  # lists are skipped below; this answers the other questions
+        with mock.patch.object(sw, "edit_list", side_effect=lambda io_, items: items):
+            sw.run_section(io, prof, "location", ".")
+        self.assertEqual(dict(prof["country_bonus"]), {"United Kingdom": 3})
+        self.assertIn("Did you mean: Portugal", io.text)
+
+    def test_int_validation(self):
+        self.assertEqual(sw.edit_int(Scripted(["abc", "-1", "12"]), "Value", 0, minimum=0), 12)
+
+    def test_time_parsing(self):
+        self.assertEqual(scheduler.parse_time("7:30pm"), (19, 30))
+        self.assertEqual(scheduler.parse_time("0730"), (7, 30))
+        self.assertEqual(scheduler.parse_time("12am"), (0, 0))
+        with self.assertRaises(ValueError):
+            scheduler.parse_time("25:00")
+
+
+class FirstRun(TempDir):
+    def test_first_run_with_analyst_preset(self):
+        names = [p.stem for _, p in sw.presets()]
+        self.assertEqual(names[-1], "blank")
+        analyst = names.index("analyst") + 1
+        answers = [str(analyst)]
+        # titles: add one; title words: keep
+        answers += ["Logistics Analyst", "", ""]
+        # level: 4 lists kept
+        answers += ["", "", "", ""]
+        # skills: 3 lists kept
+        answers += ["", "", ""]
+        # location: remote yes, 4 lists kept, bonus map add, remote bonus
+        answers += ["y", "", "united states", "", "", "", "portugal=8", "", "5"]
+        # pay: salary keep
+        answers += ["0"]
+        # workday: suggestion offered ('use it?' -> no), keep list
+        answers += ["n", ""]
+        # output: keep
+        answers += [""]
+        with no_extras():
+            self.assertEqual(sw.main(self.profile, Scripted(answers)), 0)
+        prof = yaml.safe_load(self.profile.read_text(encoding="utf-8"))
+        self.assertIn("Logistics Analyst", prof["target_titles"])
+        self.assertIn("Supply Chain Analyst", prof["target_titles"])
+        self.assertEqual(prof["restricted_regions"], ["united states"])
+        self.assertEqual(prof["country_bonus"], {"Portugal": 8})
+        self.assertEqual(prof["remote_bonus"], 5)
+        self.assertEqual(prof["files"]["output_file"], "jobs.xlsx")
+        # comments from the template survive
+        self.assertIn("# Full job titles you want", self.profile.read_text(encoding="utf-8"))
+
+    def test_every_list_is_written_under_its_own_key(self):
+        """Comments in the template must not end up between a key and its list items."""
+        prof = sw.new_profile()
+        for _, _, fields in sw.SECTIONS:
+            for f in fields:
+                if f.kind == "list":
+                    sw.put(prof, f.key, sw.as_seq(["x1", "x2"]))
+        lines = sw.dump(prof).splitlines()
+        for _, _, fields in sw.SECTIONS:
+            for f in fields:
+                if f.kind == "list":
+                    i = next(n for n, ln in enumerate(lines) if ln.startswith(f.key[-1] + ":"))
+                    self.assertEqual(lines[i + 1].strip(), "- x1", f"{f.key[-1]} is followed by: {lines[i + 1]!r}")
+
+    def test_profile_loads_in_jobhunt(self):
+        import jobhunt
+        import scoring
+        prof = sw.new_profile(dict((p.stem, p) for _, p in sw.presets())["it-infrastructure"])
+        sw.save(prof, self.profile)
+        loaded = jobhunt.load_profile(self.profile)
+        s = scoring.Scorer(loaded)
+        self.assertTrue(s.plausible("IT Operations Manager"))
+
+
+class Rerun(TempDir):
+    def setUp(self):
+        super().setUp()
+        sw.save(sw.new_profile(dict((p.stem, p) for _, p in sw.presets())["analyst"]), self.profile)
+
+    def test_menu_change_one_thing_and_save_with_backup(self):
+        answers = ["1", "Category Analyst", "", "", "s", "y"]
+        with no_extras():
+            self.assertEqual(sw.main(self.profile, Scripted(answers)), 0)
+        prof = yaml.safe_load(self.profile.read_text(encoding="utf-8"))
+        self.assertIn("Category Analyst", prof["target_titles"])
+        backups = list((self.d / "backups").glob("profile-*.yaml"))
+        self.assertEqual(len(backups), 1)
+        self.assertNotIn("Category Analyst", backups[0].read_text(encoding="utf-8"))
+
+    def test_quit_without_saving(self):
+        before = self.profile.read_text(encoding="utf-8")
+        answers = ["1", "Category Analyst", "", "", "q", "y"]
+        with no_extras():
+            sw.main(self.profile, Scripted(answers))
+        self.assertEqual(self.profile.read_text(encoding="utf-8"), before)
+
+    def test_no_changes(self):
+        io = Scripted(["s"])
+        with no_extras():
+            sw.main(self.profile, io)
+        self.assertIn("No changes to save", io.text)
+        self.assertFalse((self.d / "backups").exists())
+
+    def test_output_folder(self):
+        folder = self.d / "Synced"
+        answers = ["7", str(folder), "y", "s", "y"]
+        with no_extras():
+            sw.main(self.profile, Scripted(answers))
+        prof = yaml.safe_load(self.profile.read_text(encoding="utf-8"))
+        self.assertEqual(Path(prof["files"]["output_file"]), folder / "jobs.xlsx")
+        self.assertTrue(folder.is_dir())
+
+    def test_changes_summary(self):
+        a = sw.load(self.profile)
+        b = sw.load(self.profile)
+        sw.put(b, ("remote_bonus",), 9)
+        self.assertEqual(sw.changes(a, b), ["Bonus points for fully remote jobs: 0 -> 9"])
+
+
+class Sites(TempDir):
+    def setUp(self):
+        super().setUp()
+        self.csv = self.d / "sites.csv"
+        with open(self.csv, "w", newline="", encoding="utf-8") as fh:
+            w = csv.writer(fh)
+            w.writerow(sitetool.CSV_HEADERS)
+            w.writerow(["Acme", "https://boards.greenhouse.io/acme", "Auto", "Tech", ""])
+            w.writerow(["Beta", "jobs.lever.co/beta", "lever", "Tech", ""])
+            w.writerow(["Gamma Bank", "https://gamma.wd3.myworkdayjobs.com/External", "Auto", "Banks", "note"])
+        self.xlsx = self.d / "sites.xlsx"
+        self.assertEqual(sitetool.build_xlsx(self.csv, self.xlsx), 3)
+
+    def test_build_has_tabs_and_reads_in_pipeline(self):
+        import xlsxio
+        sites = xlsxio.read_sites(self.xlsx)
+        self.assertEqual(len(sites), 3)
+        self.assertEqual({s["sheet"] for s in sites}, {"Tech", "Banks"})
+        self.assertEqual(sitetool.check(self.xlsx)[1], [])
+
+    def test_add_and_duplicate(self):
+        tab, row = sitetool.add(self.xlsx, "Delta", "https://jobs.ashbyhq.com/delta")
+        self.assertEqual((tab, row), ("Tech", 4))
+        with self.assertRaises(ValueError):
+            sitetool.add(self.xlsx, "Delta again", "https://www.jobs.ashbyhq.com/delta/")
+        self.assertEqual(sitetool.check(self.xlsx)[0]["rows"], 4)
+
+    def test_check_finds_problems(self):
+        from openpyxl import load_workbook
+        wb = load_workbook(self.xlsx)
+        ws = wb["Tech"]
+        ws.append(["Y", "Bad type", "https://x.example.com/jobs", "monster", ""])
+        ws.append(["Y", "Dupe", "https://boards.greenhouse.io/acme/", "Auto", ""])
+        ws.append(["Y", "No url", None, "Auto", ""])
+        wb.save(self.xlsx)
+        problems = sitetool.check(self.xlsx)[1]
+        self.assertEqual(len(problems), 3, problems)
+
+    def test_export_round_trip(self):
+        out = self.d / "export.csv"
+        self.assertEqual(sitetool.export_csv(self.xlsx, out), 3)
+        rows = sitetool.read_csv(out)
+        self.assertEqual(rows[0]["Category"], "Banks")
+        self.assertEqual(rows[1]["URL"], "https://boards.greenhouse.io/acme")
+
+    def test_guess_company(self):
+        self.assertEqual(sitetool.guess_company("https://boards.greenhouse.io/acme-corp"), "Acme Corp")
+        self.assertEqual(sitetool.guess_company("https://careers.globex.com/jobs"), "Globex")
+        self.assertEqual(sitetool.guess_company("https://initech.wd5.myworkdayjobs.com/x"), "Initech")
+
+    def test_locked_file_message(self):
+        with mock.patch("openpyxl.workbook.workbook.Workbook.save", side_effect=PermissionError("locked")):
+            with self.assertRaises(sitetool.SitesLocked):
+                sitetool.add(self.xlsx, "Zeta", "https://jobs.lever.co/zeta")
+
+    def test_interactive_add(self):
+        io = Scripted(["1", "https://jobs.lever.co/omega", "", ""])
+        with mock.patch.object(sitetool, "detect", return_value=("lever", "Detected platform: lever")):
+            sitetool.interactive(io, self.d / "profile.yaml", {"files": {"sites_file": "sites.xlsx"}})
+        self.assertIn("Added Omega", io.text)
+
+    def test_starter_list_is_valid(self):
+        starter = ROOT / "app" / "starter" / "sites.csv"
+        rows = sitetool.read_csv(starter)
+        self.assertEqual(list(rows[0].keys()) if rows else sitetool.CSV_HEADERS, sitetool.CSV_HEADERS)
+        types = sitetool.known_types()
+        seen = set()
+        for r in rows:
+            self.assertTrue(r["URL"].startswith("https://"), r)
+            self.assertIn((r["Type"] or "auto").lower(), types, r)
+            key = sitetool.url_key(r["URL"])
+            self.assertNotIn(key, seen, f"duplicate URL in starter list: {r['URL']}")
+            seen.add(key)
+
+
+class Schedule(TempDir):
+    def test_launcher_and_cron_lines(self):
+        launcher = scheduler.write_launcher(self.profile)
+        self.assertTrue(launcher.exists())
+        body = launcher.read_text(encoding="utf-8")
+        self.assertIn("run", body)
+        self.assertIn(str(self.profile), body)
+        existing = "0 1 * * * backup.sh\n5 6 * * * /old/run_darcane.sh # darcane-careers\n"
+        new = scheduler.cron_lines(existing, launcher, 7, 30)
+        self.assertIn("backup.sh", new)
+        self.assertEqual(new.count("# darcane-careers"), 1)
+        self.assertIn("30 7 * * *", new)
+        self.assertEqual(scheduler.cron_lines(new), "0 1 * * * backup.sh\n")
+
+    def test_task_xml(self):
+        xml = scheduler.task_xml(Path("C:/Users/A & B/DArcane Careers/run_darcane.cmd"), 7, 5)
+        self.assertIn("T07:05:00", xml)
+        self.assertIn("A &amp; B", xml)
+        self.assertIn("<StartWhenAvailable>true</StartWhenAvailable>", xml)
+
+    @unittest.skipUnless(os.environ.get("DARCANE_TEST_REAL_SCHEDULE") == "1", "changes the real schedule; CI only")
+    @unittest.skipUnless(scheduler.WINDOWS or shutil.which("crontab"), "no crontab on this system")
+    def test_real_install_and_remove(self):
+        scheduler.install(self.profile, 6, 45)
+        self.assertTrue(scheduler.status())
+        scheduler.remove()
+        self.assertIsNone(scheduler.status())
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,426 @@
+{
+"en-au": {
+"endpoint": "https://www.adecco.com/api/data/jobs/summarized",
+"body": {
+"queryString": "&sort=PostedDate desc&facet.pivot=IsRemote&facet.range=Salary_Facet_Yearly&f.Salary_Facet_Yearly.facet.range.start=0&f.Salary_Facet_Yearly.facet.range.end=1000000&f.Salary_Facet_Yearly.facet.range.gap=500&facet.range=Salary_Facet_Hourly&f.Salary_Facet_Hourly.facet.range.start=0&f.Salary_Facet_Hourly.facet.range.end=1000000&f.Salary_Facet_Hourly.facet.range.gap=5",
+"filtersToDisplay": "{5871DF1B-555A-419F-896A-4518B754A509}|{1E422883-6E9A-4948-9D40-E64A669B8A10}|{154F3C45-2259-4CDE-8EA2-5987CFA0EEDB}|{CDF738DC-B825-4FCF-ABB6-19EB61FED40D}|{FE3310C6-2069-4FEC-BFAB-9E30B2E3B680}|{CEA31F61-3AC9-4D70-95F5-9D9AEE8E6E81}|{C731C003-8CDF-4405-8FC2-51A4D8B7883E}|{434F64B4-F8A5-4924-B590-024FB2B20869}",
+"range": 0,
+"siteName": "adecco",
+"brand": "adecco",
+"countryCode": "au",
+"languageCode": "en-AU"
+}
+},
+"de-at": {
+"endpoint": "https://www.adecco.com/api/data/jobs/summarized",
+"body": {
+"queryString": "&sort=PostedDate desc&facet.pivot=IsRemote&facet.range=Salary_Facet_Yearly&f.Salary_Facet_Yearly.facet.range.start=0&f.Salary_Facet_Yearly.facet.range.end=10000000&f.Salary_Facet_Yearly.facet.range.gap=500&facet.range=Salary_Facet_Hourly&f.Salary_Facet_Hourly.facet.range.start=0&f.Salary_Facet_Hourly.facet.range.end=850&f.Salary_Facet_Hourly.facet.range.gap=5",
+"filtersToDisplay": "{969D37CE-67FD-409B-801B-590A0E016C44}|{CA32878C-DD80-4E4D-9AF6-284ECB64C8AD}|{43032B85-632D-4BA8-AF7A-08BBA68A4115}",
+"range": 0,
+"siteName": "adecco",
+"brand": "adecco",
+"countryCode": "AT",
+"languageCode": "de-AT"
+}
+},
+"nl-be": {
+"endpoint": "https://www.adecco.com/api/data/jobs/summarized",
+"body": {
+"queryString": "&sort=PostedDate desc&facet.pivot=IsRemote&facet.range=Salary_Facet_Yearly&f.Salary_Facet_Yearly.facet.range.start=0&f.Salary_Facet_Yearly.facet.range.end=10000&f.Salary_Facet_Yearly.facet.range.gap=500&facet.range=Salary_Facet_Hourly&f.Salary_Facet_Hourly.facet.range.start=0&f.Salary_Facet_Hourly.facet.range.end=850&f.Salary_Facet_Hourly.facet.range.gap=5",
+"filtersToDisplay": "{EABD9760-83C3-4DE8-8FB8-FBDA97BF9E2C}|{D9E4F39D-0721-457A-B218-6F7E22EA31CE}|{B94A5337-0101-47BC-87DA-CA822CF8596B}|{56225D45-C806-4C7F-85B0-E406EC3BB82D}|{817A0693-E6E7-419A-A98B-66D6953791B8}|{524BE56B-0289-4DE9-BEC0-F64B7F3912B9}|{5390CDEA-8A62-47AF-82D4-F151DD84BF7F}",
+"range": 0,
+"siteName": "adecco",
+"brand": "adecco",
+"countryCode": "BE",
+"languageCode": "nl-BE"
+}
+},
+"en-ca": {
+"endpoint": "https://www.adecco.com/api/data/jobs/summarized",
+"body": {
+"queryString": "&sort=PostedDate desc&facet.pivot=IsRemote&facet.range=Salary_Facet_Yearly&f.Salary_Facet_Yearly.facet.range.start=0&f.Salary_Facet_Yearly.facet.range.end=10000000&f.Salary_Facet_Yearly.facet.range.gap=500&facet.range=Salary_Facet_Hourly&f.Salary_Facet_Hourly.facet.range.start=0&f.Salary_Facet_Hourly.facet.range.end=850&f.Salary_Facet_Hourly.facet.range.gap=5",
+"filtersToDisplay": "{FD2B251A-6C27-4617-92A0-82C570BB7138}|{A7B75CDE-BE53-4EA0-95EB-2CC299B11E21}|{52A670D1-FE99-47D2-857F-2BB2FE39CCE1}|{209638EC-93E1-40F7-AFC7-9A059B00BAB8}|{6F0F4A33-7067-42C0-A0CD-E5E611DA848D}|{AA8D4EBA-4657-49B6-B4A7-C8F7FB24766C}|{B58BD81E-A769-4675-A6C3-D2577A7521F2}|{68A018FD-CD5F-466C-9D74-34AF95A27582}|{43C13935-4D4E-4936-AAC0-A00B3607FCE9}",
+"range": 0,
+"siteName": "adecco",
+"brand": "adecco",
+"countryCode": "CA",
+"languageCode": "en-CA"
+}
+},
+"cs-cz": {
+"endpoint": "https://www.adecco.com/api/data/jobs/summarized",
+"body": {
+"queryString": "&sort=PostedDate desc&facet.pivot=IsRemote&facet.range=Salary_Facet_Yearly&f.Salary_Facet_Yearly.facet.range.start=0&f.Salary_Facet_Yearly.facet.range.end=10000000&f.Salary_Facet_Yearly.facet.range.gap=500&facet.range=Salary_Facet_Hourly&f.Salary_Facet_Hourly.facet.range.start=0&f.Salary_Facet_Hourly.facet.range.end=850&f.Salary_Facet_Hourly.facet.range.gap=5",
+"filtersToDisplay": "{098C5311-B002-4040-9094-9170649C6D79}|{6087CBB1-80F6-4114-BE5C-D09766F789D9}|{C45143DE-C391-4F0C-9BC9-AE714F286332}|{2F8D2160-9A80-4A1D-937F-3E33E69F6F82}|{4C1AB76E-B9A0-4FF3-888B-773DA2ED452F}|{B4E7340A-731E-4D74-BBAF-2EA5234E17D7}|{17F96333-996E-441A-BDB8-3B2F8996A591}",
+"range": 0,
+"siteName": "adecco",
+"brand": "adecco",
+"countryCode": "CZ",
+"languageCode": "cs-CZ"
+}
+},
+"fi-fi": {
+"endpoint": "https://www.adecco.com/api/data/jobs/summarized",
+"body": {
+"queryString": "&sort=PostedDate desc&facet.pivot=IsRemote&facet.range=Salary_Facet_Yearly&f.Salary_Facet_Yearly.facet.range.start=0&f.Salary_Facet_Yearly.facet.range.end=10000000&f.Salary_Facet_Yearly.facet.range.gap=500&facet.range=Salary_Facet_Hourly&f.Salary_Facet_Hourly.facet.range.start=0&f.Salary_Facet_Hourly.facet.range.end=850&f.Salary_Facet_Hourly.facet.range.gap=5",
+"filtersToDisplay": "{2DB94C67-7C21-47C3-AAF6-956CA024E821}|{9AD230A6-449D-4B37-B780-B967D3BB9485}|{E2C2530B-64F6-41BF-8813-6B7582D26649}|{90AF596A-417A-417C-B8C7-BAF524208D5E}|{B02E7F73-98DB-4B73-86D9-21BBA2E7E416}",
+"range": 0,
+"siteName": "adecco",
+"brand": "adecco",
+"countryCode": "FI",
+"languageCode": "fi-FI"
+}
+},
+"fr-fr": {
+"endpoint": "https://www.adecco.com/api/data/jobs/summarized",
+"body": {
+"queryString": "&fq=WebSiteName:(adecco.fr)&sort=PostedDate desc&facet.pivot=IsRemote&fq=WebSiteName:(adecco.fr)&facet.range=Salary_Facet_Yearly&f.Salary_Facet_Yearly.facet.range.start=0&f.Salary_Facet_Yearly.facet.range.end=10000000&f.Salary_Facet_Yearly.facet.range.gap=500&facet.range=Salary_Facet_Hourly&f.Salary_Facet_Hourly.facet.range.start=0&f.Salary_Facet_Hourly.facet.range.end=850&f.Salary_Facet_Hourly.facet.range.gap=5",
+"filtersToDisplay": "{F3E59A15-F4E1-42A3-AE17-F6A2BEB727CE}|{8D9735F8-8EF3-4722-8712-F29ED2CE6076}|{D8C3570B-2EA6-438D-B7DE-D7C2C2254D69}|{56053AB5-8DB8-454C-A014-CF6AC2A8654D}|{4B49DEAC-E010-45ED-B904-E7379FD23657}|{DE612636-7F06-49BB-989E-88503601318F}|{F5708434-B898-410A-A822-42A6E9887305}|{3C341028-7A4E-4D9D-985D-86714269920F}|{7C3B83E5-FA3D-440F-A140-1FB8A1AA37F1}|{92A8B0E5-4508-4C84-968A-08C367C9BD1A}|{18C2ABE7-2509-43F9-8FF3-80D2A07F2BA1}|{56053AB5-8DB8-454C-A014-CF6AC2A8654D}",
+"range": 0,
+"siteName": "adecco",
+"brand": "adecco",
+"countryCode": "FR",
+"languageCode": "fr-FR"
+}
+},
+"en-gr": {
+"endpoint": "https://www.adecco.com/api/data/swpjobs/companyjobsearch",
+"body": {
+"queryString": "&sort=PostedDate desc&rows=12&facet.pivot=IsRemote&facet.range=Salary_Facet_Yearly&f.Salary_Facet_Yearly.facet.range.start=0&f.Salary_Facet_Yearly.facet.range.end=10000000&f.Salary_Facet_Yearly.facet.range.gap=500&facet.range=Salary_Facet_Hourly&f.Salary_Facet_Hourly.facet.range.start=0&f.Salary_Facet_Hourly.facet.range.end=850&f.Salary_Facet_Hourly.facet.range.gap=5",
+"filtersToDisplay": "{0ED76F5F-2EEC-4B95-8909-C0E1895F26D8}|{AA706B88-FBCE-40C4-BF12-1A50D08B9A32}|{0D2F839F-279D-41B3-8D63-E088AFFD18F0}|{388A92FB-70DE-449E-B06C-A1FA56621304}|{E6DC2953-D9CD-4339-8302-DD0B8D7F35FC}|{D66F94BF-C8B8-49AF-BB15-24ADB0D1203B}|{D02F6682-4C92-4DEF-80E7-D55FB522E732}",
+"range": 0,
+"siteName": "adecco",
+"brand": "adecco",
+"countryCode": "GR",
+"languageCode": "en-GR",
+"pageSize": 12
+}
+},
+"en-hk": {
+"endpoint": "https://www.adecco.com/api/data/jobs/summarized",
+"body": {
+"queryString": "&sort=PostedDate desc&facet.pivot=IsRemote&facet.range=Salary_Facet_Yearly&f.Salary_Facet_Yearly.facet.range.start=0&f.Salary_Facet_Yearly.facet.range.end=10000&f.Salary_Facet_Yearly.facet.range.gap=500&facet.range=Salary_Facet_Hourly&f.Salary_Facet_Hourly.facet.range.start=0&f.Salary_Facet_Hourly.facet.range.end=850&f.Salary_Facet_Hourly.facet.range.gap=5",
+"filtersToDisplay": "{4EEB5B6F-CEC3-47C7-878B-45EA04E83BE5}|{31F8CC26-9F3E-4A0E-8C40-86376ED4FA94}",
+"range": 0,
+"siteName": "adecco",
+"brand": "adecco",
+"countryCode": "HK",
+"languageCode": "en-HK"
+}
+},
+"hu-hu": {
+"endpoint": "https://www.adecco.com/api/data/swpjobs/companyjobsearch",
+"body": {
+"queryString": "&sort=PostedDate desc&rows=12&facet.pivot=IsRemote&facet.range=Salary_Facet_Yearly&f.Salary_Facet_Yearly.facet.range.start=0&f.Salary_Facet_Yearly.facet.range.end=10000000&f.Salary_Facet_Yearly.facet.range.gap=500&facet.range=Salary_Facet_Hourly&f.Salary_Facet_Hourly.facet.range.start=0&f.Salary_Facet_Hourly.facet.range.end=850&f.Salary_Facet_Hourly.facet.range.gap=5",
+"filtersToDisplay": "{3C337CE2-2B6C-4326-9646-198BEB046235}|{07E77FE8-847E-4087-9887-BD8A20B4DCE3}|{332EFE87-9CA0-4C7C-96A4-5B839FA611D7}|{13858B76-4F6C-4433-A4CD-59083CB23E32}",
+"range": 0,
+"siteName": "adecco",
+"brand": "adecco",
+"countryCode": "HU",
+"languageCode": "hu-HU",
+"pageSize": 12
+}
+},
+"en-in": {
+"endpoint": "https://www.adecco.com/api/data/swpjobs/companyjobsearch",
+"body": {
+"queryString": "&sort=PostedDate desc&rows=8&facet.pivot=IsRemote&facet.range=Salary_Facet_Yearly&f.Salary_Facet_Yearly.facet.range.start=0&f.Salary_Facet_Yearly.facet.range.end=10000000&f.Salary_Facet_Yearly.facet.range.gap=500&facet.range=Salary_Facet_Hourly&f.Salary_Facet_Hourly.facet.range.start=0&f.Salary_Facet_Hourly.facet.range.end=850&f.Salary_Facet_Hourly.facet.range.gap=5",
+"filtersToDisplay": "{55C9117B-91E6-47B5-BA52-F2D00DA233C8}|{30B6478C-CEC8-4170-9533-62F17F6B9E27}|{A2B53FBD-2174-4241-8B59-AB661DC5B61C}|{CE9F1AB4-2D78-48DD-8BED-19DCD5EEF41C}|{F76582F6-125B-44C2-B0E0-AF0CB10AAB2F}|{5027531E-9D2B-460A-8F69-D6EAD99B8FAD}",
+"range": 0,
+"siteName": "adecco",
+"brand": "adecco",
+"countryCode": "IN",
+"languageCode": "en-IN",
+"pageSize": 8
+}
+},
+"en-id": {
+"endpoint": "https://www.adecco.com/api/data/jobs/summarized",
+"body": {
+"queryString": "&sort=PostedDate desc&facet.pivot=IsRemote&facet.range=Salary_Facet_Yearly&f.Salary_Facet_Yearly.facet.range.start=0&f.Salary_Facet_Yearly.facet.range.end=10000&f.Salary_Facet_Yearly.facet.range.gap=500&facet.range=Salary_Facet_Hourly&f.Salary_Facet_Hourly.facet.range.start=0&f.Salary_Facet_Hourly.facet.range.end=850&f.Salary_Facet_Hourly.facet.range.gap=5",
+"filtersToDisplay": "{6C407B7F-70C8-4848-8E5F-76325455A472}|{5A4B48B7-5953-49BD-B2C3-1110EFE82FAF}|{AFED8F3E-639E-4DAA-A26E-788D65DE601D}|{5AE21475-F745-47BE-A482-259B260390E9}|{580FAFEE-BAC6-49B8-B9F4-0B1C9848C500}",
+"range": 0,
+"siteName": "adecco",
+"brand": "adecco",
+"countryCode": "ID",
+"languageCode": "en-ID"
+}
+},
+"en-ie": {
+"endpoint": "https://www.adecco.com/api/data/jobs/summarized",
+"body": {
+"queryString": "&sort=PostedDate desc&facet.pivot=IsRemote&facet.range=Salary_Facet_Yearly&f.Salary_Facet_Yearly.facet.range.start=0&f.Salary_Facet_Yearly.facet.range.end=10000000&f.Salary_Facet_Yearly.facet.range.gap=500&facet.range=Salary_Facet_Hourly&f.Salary_Facet_Hourly.facet.range.start=0&f.Salary_Facet_Hourly.facet.range.end=850&f.Salary_Facet_Hourly.facet.range.gap=5",
+"filtersToDisplay": "{83CD3A2F-1729-4B46-A67D-38869CBBBE84}|{927A57B1-3D34-47FD-AA5E-F2FD71AEE1AB}|{7069AD21-AF9A-4F9C-900E-BAB14B6E8D13}|{75FD8301-9F17-4867-BB7B-699F5C0F6349}|{11459090-E95B-45B2-8477-28B7E0623FF8}|{5A3FBE97-FEFA-4983-B9CE-6B471C2E7916}",
+"range": 0,
+"siteName": "adecco",
+"brand": "adecco",
+"countryCode": "IE",
+"languageCode": "en-IE"
+}
+},
+"it-it": {
+"endpoint": "https://www.adecco.com/api/data/jobs/summarized",
+"body": {
+"queryString": "&sort=PostedDate desc&facet.pivot=IsRemote&facet.range=Salary_Facet_Yearly&f.Salary_Facet_Yearly.facet.range.start=0&f.Salary_Facet_Yearly.facet.range.end=10000&f.Salary_Facet_Yearly.facet.range.gap=500&facet.range=Salary_Facet_Hourly&f.Salary_Facet_Hourly.facet.range.start=0&f.Salary_Facet_Hourly.facet.range.end=850&f.Salary_Facet_Hourly.facet.range.gap=5",
+"filtersToDisplay": "{8DC805AE-A2F1-4EA9-A489-A32D7F0F81BE}|{8127A898-D969-4387-BE55-02D9E5949C89}|{8368DB91-42E6-498C-908B-217094900E57}|{F6CFA35E-129D-474D-977B-C0D101215EF6}|{3AA30BBC-84BC-4A9F-821B-765049ABF77E}|{DE3D8407-51DD-46C3-A037-CF1F38C98D19}",
+"range": 0,
+"siteName": "adecco",
+"brand": "adecco",
+"countryCode": "it",
+"languageCode": "it-IT"
+}
+},
+"en-lu": {
+"endpoint": "https://www.adecco.com/api/data/jobs/summarized",
+"body": {
+"queryString": "&sort=PostedDate desc&facet.pivot=IsRemote&facet.range=Salary_Facet_Yearly&f.Salary_Facet_Yearly.facet.range.start=0&f.Salary_Facet_Yearly.facet.range.end=10000&f.Salary_Facet_Yearly.facet.range.gap=500&facet.range=Salary_Facet_Hourly&f.Salary_Facet_Hourly.facet.range.start=0&f.Salary_Facet_Hourly.facet.range.end=850&f.Salary_Facet_Hourly.facet.range.gap=5",
+"filtersToDisplay": "{D4947BD2-32D9-4DA7-9C52-9C2306399CC6}|{34848A7E-04A3-42A6-94CB-E7CE7F4FF28F}|{8C1C6DD8-F36D-4642-8E99-F436092250EF}|{A467A6E5-E5C2-482C-B7F9-78DE99CF59A0}|{E13BA23D-70B1-4C0B-8854-92E02E879C26}|{0B52F1A5-76B0-4644-AD4B-DBCA6576E486}",
+"range": 0,
+"siteName": "adecco",
+"brand": "adecco",
+"countryCode": "lu",
+"languageCode": "en_GB"
+}
+},
+"en-my": {
+"endpoint": "https://www.adecco.com/api/data/jobs/summarized",
+"body": {
+"queryString": "&sort=PostedDate desc&facet.pivot=IsRemote&facet.range=Salary_Facet_Yearly&f.Salary_Facet_Yearly.facet.range.start=0&f.Salary_Facet_Yearly.facet.range.end=10000&f.Salary_Facet_Yearly.facet.range.gap=500&facet.range=Salary_Facet_Hourly&f.Salary_Facet_Hourly.facet.range.start=0&f.Salary_Facet_Hourly.facet.range.end=850&f.Salary_Facet_Hourly.facet.range.gap=5",
+"filtersToDisplay": "{3DDDF27D-531C-4547-AA2E-B4EE50255267}|{07D22C9C-0A54-40C8-9723-68DF3C139944}|{9BA86050-956F-47A7-874F-E5B35E14FEA2}",
+"range": 0,
+"siteName": "adecco",
+"brand": "adecco",
+"countryCode": "my",
+"languageCode": "en-MY"
+}
+},
+"nl-nl": {
+"endpoint": "https://www.adecco.com/api/data/jobs/summarized",
+"body": {
+"queryString": "&sort=PostedDate desc&facet.pivot=IsRemote&facet.range=Salary_Facet_Yearly&f.Salary_Facet_Yearly.facet.range.start=0&f.Salary_Facet_Yearly.facet.range.end=10000&f.Salary_Facet_Yearly.facet.range.gap=500&facet.range=Salary_Facet_Hourly&f.Salary_Facet_Hourly.facet.range.start=0&f.Salary_Facet_Hourly.facet.range.end=850&f.Salary_Facet_Hourly.facet.range.gap=5",
+"filtersToDisplay": "{8BF19AA8-37FC-456F-BB62-008D9F29A7F0}|{0E9E3971-6254-4C02-B78A-28CEA4125D68}|{AFB09656-1795-4BF0-9741-3C7A5AF43305}|{02142C96-D774-4896-8737-82652A468092}|{F01A2A00-7D3C-46AD-8CE4-244CDE95F25F}",
+"range": 0,
+"siteName": "adecco",
+"brand": "adecco",
+"countryCode": "NL",
+"languageCode": "nl-NL"
+}
+},
+"en-nz": {
+"endpoint": "https://www.adecco.com/api/data/jobs/summarized",
+"body": {
+"queryString": "&sort=PostedDate desc&facet.pivot=IsRemote&facet.range=Salary_Facet_Yearly&f.Salary_Facet_Yearly.facet.range.start=0&f.Salary_Facet_Yearly.facet.range.end=10000&f.Salary_Facet_Yearly.facet.range.gap=500&facet.range=Salary_Facet_Hourly&f.Salary_Facet_Hourly.facet.range.start=0&f.Salary_Facet_Hourly.facet.range.end=850&f.Salary_Facet_Hourly.facet.range.gap=5",
+"filtersToDisplay": "{C008C4CB-DC6A-4655-BB43-1926F21FA66C}|{2900E939-8115-4921-9129-3895996F07EE}|{832A5630-2EBC-49EC-9C41-A1FBF55F9A33}|{8C626FF8-60AB-4BBD-9371-076C487920D1}|{190F350B-D719-4F00-B018-A74D1DC29289}|{DD58B6B2-FE86-49B6-84C7-5BE8CD4B3B67}|{4C12D8B6-E9B2-456A-ACA2-2B3F1AA7A517}|{3CECB3F9-B97A-4201-9180-47A7A39BF5E6}",
+"range": 0,
+"siteName": "adecco",
+"brand": "adecco",
+"countryCode": "nz",
+"languageCode": "en-US"
+}
+},
+"nb-no": {
+"endpoint": "https://www.adecco.com/api/data/jobs/summarized",
+"body": {
+"queryString": "&sort=PostedDate desc&facet.pivot=IsRemote&facet.range=Salary_Facet_Yearly&f.Salary_Facet_Yearly.facet.range.start=0&f.Salary_Facet_Yearly.facet.range.end=10000&f.Salary_Facet_Yearly.facet.range.gap=500&facet.range=Salary_Facet_Hourly&f.Salary_Facet_Hourly.facet.range.start=0&f.Salary_Facet_Hourly.facet.range.end=850&f.Salary_Facet_Hourly.facet.range.gap=5",
+"filtersToDisplay": "{4B9CA867-96C4-4557-B10F-2F4D2EBA1C8A}|{6303A1F3-E8F9-43EA-AEC7-13E8AD14CF98}|{F28EB793-CDAC-44FB-BF6C-07E00D8094F1}|{AC05981A-E42F-4889-876F-C1A72E8EC715}",
+"range": 0,
+"siteName": "adeccocms",
+"brand": "adeccocms",
+"countryCode": "NO",
+"languageCode": "nb-NO"
+}
+},
+"es-pe": {
+"endpoint": "https://www.adecco.com/api/data/jobs/summarized",
+"body": {
+"queryString": "&sort=PostedDate desc&facet.pivot=IsRemote&facet.range=Salary_Facet_Yearly&f.Salary_Facet_Yearly.facet.range.start=0&f.Salary_Facet_Yearly.facet.range.end=10000&f.Salary_Facet_Yearly.facet.range.gap=500&facet.range=Salary_Facet_Hourly&f.Salary_Facet_Hourly.facet.range.start=0&f.Salary_Facet_Hourly.facet.range.end=850&f.Salary_Facet_Hourly.facet.range.gap=5",
+"filtersToDisplay": "{0EE2440E-DC9C-4E3B-B052-4EBBE05308F2}|{F5DD5D69-2ADD-42B0-92FC-A6236AB08131}|{26DC8A15-083D-4BA8-AC60-B1158A1B9AE3}|{BB7195D5-B8B7-421C-8037-9E68F6EB9AED}",
+"range": 0,
+"siteName": "adecco",
+"brand": "adecco",
+"countryCode": "PE",
+"languageCode": "es-PE"
+}
+},
+"en-pl": {
+"endpoint": "https://www.adecco.com/api/data/jobs/summarized",
+"body": {
+"queryString": "&sort=PostedDate desc&facet.pivot=IsRemote&facet.range=Salary_Facet_Yearly&f.Salary_Facet_Yearly.facet.range.start=0&f.Salary_Facet_Yearly.facet.range.end=10000000&f.Salary_Facet_Yearly.facet.range.gap=500&facet.range=Salary_Facet_Hourly&f.Salary_Facet_Hourly.facet.range.start=0&f.Salary_Facet_Hourly.facet.range.end=850&f.Salary_Facet_Hourly.facet.range.gap=5",
+"filtersToDisplay": "{D5A044C0-B470-4EA2-A0A7-7211A222C8D3}|{339EC703-261A-492F-90A6-1EE145AF8DDF}|{D6687BA5-921A-4E2E-81B1-3BD5854AF237}|{CCE4B0CE-26B5-4B8A-9C28-468107462011}|{646D71B6-F239-450E-9B9B-8FC6F6A32C5E}|{CB142A4D-F7BC-4A49-A363-A973C6196F5F}",
+"range": 0,
+"siteName": "adecco",
+"brand": "adecco",
+"countryCode": "PL",
+"languageCode": "en-GB"
+}
+},
+"pt-pt": {
+"endpoint": "https://www.adecco.com/api/data/jobs/summarized",
+"body": {
+"queryString": "&sort=PostedDate desc&facet.pivot=IsRemote&facet.range=Salary_Facet_Yearly&f.Salary_Facet_Yearly.facet.range.start=0&f.Salary_Facet_Yearly.facet.range.end=10000&f.Salary_Facet_Yearly.facet.range.gap=500&facet.range=Salary_Facet_Hourly&f.Salary_Facet_Hourly.facet.range.start=0&f.Salary_Facet_Hourly.facet.range.end=850&f.Salary_Facet_Hourly.facet.range.gap=5",
+"filtersToDisplay": "{65BFE346-EC56-4E1F-ACC0-39DB6E8E2E33}|{D118FA27-4A24-4BC8-A402-A5270F42C20E}|{B23E3C5C-E03E-4DD1-8CC9-43BC3FFE2693}|{538AEC71-E8E7-4FD8-9B8A-70C6F1FD1F59}|{EA2667C2-B4BB-40E7-9DEC-F755DF798CA1}|{1C1C15A7-79BF-4B3A-BA63-9F1613CFDE40}",
+"range": 0,
+"siteName": "adecco",
+"brand": "adecco",
+"countryCode": "PT",
+"languageCode": "pt-PT"
+}
+},
+"en-us": {
+"endpoint": "https://www.adecco.com/api/data/jobs/summarized",
+"body": {
+"queryString": "&sort=PostedDate desc&facet.pivot=IsRemote&facet.range=Salary_Facet_Yearly&f.Salary_Facet_Yearly.facet.range.start=0&f.Salary_Facet_Yearly.facet.range.end=10000000&f.Salary_Facet_Yearly.facet.range.gap=500&facet.range=Salary_Facet_Hourly&f.Salary_Facet_Hourly.facet.range.start=0&f.Salary_Facet_Hourly.facet.range.end=850&f.Salary_Facet_Hourly.facet.range.gap=5",
+"filtersToDisplay": "{560BF70E-758B-4C64-AB0D-639D213A40CA}|{7E7CF621-B71B-4275-8486-B63291DBF9C6}|{8B43F831-F001-4316-BB51-54363B101FBB}|{E87A7C83-C871-4D77-85D8-0A8E01C08428}|{131E799A-5E3E-483A-A9E4-F84CABA02642}|{3589D484-9187-460D-B26B-8B465105B52C}|{2ECB0E8F-13CF-41FA-87E4-4961C0E98090}|{3D8CE09B-2747-4797-9DA2-0EEC2A8C3B18}",
+"range": 0,
+"siteName": "adecco",
+"brand": "adecco",
+"countryCode": "US",
+"languageCode": "en-US"
+}
+},
+"ro-ro": {
+"endpoint": "https://www.adecco.com/api/data/jobs/summarized",
+"body": {
+"queryString": "&sort=PostedDate desc&facet.pivot=IsRemote&facet.range=Salary_Facet_Yearly&f.Salary_Facet_Yearly.facet.range.start=0&f.Salary_Facet_Yearly.facet.range.end=10000000&f.Salary_Facet_Yearly.facet.range.gap=500&facet.range=Salary_Facet_Hourly&f.Salary_Facet_Hourly.facet.range.start=0&f.Salary_Facet_Hourly.facet.range.end=850&f.Salary_Facet_Hourly.facet.range.gap=5",
+"filtersToDisplay": "{B3091B73-0670-4489-9491-0CB1FDACB021}|{3C1D2C5E-5E0E-4E54-874E-30752F246259}|{E4A1B922-5881-4773-8770-9415A7B4EC1B}|{2AD4E571-7E6E-4078-ACEF-8F4EA3597C30}|{50B4FD51-B765-4DF6-ACC9-90C51968A8C3}",
+"range": 0,
+"siteName": "adecco",
+"brand": "adecco",
+"countryCode": "RO",
+"languageCode": "ro-RO"
+}
+},
+"sr-rs": {
+"endpoint": "https://www.adecco.com/api/data/jobs/summarized",
+"body": {
+"queryString": "&sort=PostedDate desc&facet.pivot=IsRemote&facet.range=Salary_Facet_Yearly&f.Salary_Facet_Yearly.facet.range.start=0&f.Salary_Facet_Yearly.facet.range.end=10000&f.Salary_Facet_Yearly.facet.range.gap=500&facet.range=Salary_Facet_Hourly&f.Salary_Facet_Hourly.facet.range.start=0&f.Salary_Facet_Hourly.facet.range.end=850&f.Salary_Facet_Hourly.facet.range.gap=5",
+"filtersToDisplay": "{68540397-6A8C-44F7-9D8B-814D1ADBEF20}|{D94285B0-6413-4EE2-8A5D-BA5FD2AC879D}|{FC61FA85-3F5A-49BE-8E67-A9869CACA480}|{37986AC4-37CD-4D6B-B609-FF4BA552F900}|{4AB261AC-9565-4F20-824F-385F5C8A8C70}",
+"range": 0,
+"siteName": "adecco",
+"brand": "adecco",
+"countryCode": "RS",
+"languageCode": "sr-RS"
+}
+},
+"en-sg": {
+"endpoint": "https://www.adecco.com/api/data/jobs/summarized",
+"body": {
+"queryString": "&sort=PostedDate desc&facet.pivot=IsRemote&facet.range=Salary_Facet_Yearly&f.Salary_Facet_Yearly.facet.range.start=0&f.Salary_Facet_Yearly.facet.range.end=10000&f.Salary_Facet_Yearly.facet.range.gap=500&facet.range=Salary_Facet_Hourly&f.Salary_Facet_Hourly.facet.range.start=0&f.Salary_Facet_Hourly.facet.range.end=850&f.Salary_Facet_Hourly.facet.range.gap=5",
+"filtersToDisplay": "{28757827-C920-43EB-9A83-03369932921E}|{47C4629D-FD46-442E-9F1A-F5E3595083B2}|{AEACA4D4-5C14-4ED0-96FF-C56E1FE478F6}",
+"range": 0,
+"siteName": "adecco",
+"brand": "adecco",
+"countryCode": "sg",
+"languageCode": "en-SG"
+}
+},
+"en-kr": {
+"endpoint": "https://www.adecco.com/api/data/jobs/summarized",
+"body": {
+"queryString": "&sort=PostedDate desc&facet.pivot=IsRemote&facet.range=Salary_Facet_Yearly&f.Salary_Facet_Yearly.facet.range.start=0&f.Salary_Facet_Yearly.facet.range.end=10000&f.Salary_Facet_Yearly.facet.range.gap=500&facet.range=Salary_Facet_Hourly&f.Salary_Facet_Hourly.facet.range.start=0&f.Salary_Facet_Hourly.facet.range.end=850&f.Salary_Facet_Hourly.facet.range.gap=5",
+"filtersToDisplay": "{B412E033-0315-4412-B438-A945905C43A1}|{6A8F635A-69BF-48F6-9833-0D9C48953CFB}|{A7740596-29E8-406A-947F-399409DBC0A9}|{A1755E1F-B6BA-44DD-96D0-4582F2E30147}|{11967E10-E512-4F51-99D9-9A84ABF50356}|{89C271F9-F7E2-413E-8BF3-D896C5F62F31}|{BDD10024-6433-4867-AF61-785FF3335224}",
+"range": 0,
+"siteName": "adecco",
+"brand": "adecco",
+"countryCode": "KR",
+"languageCode": "en-KR"
+}
+},
+"es-es": {
+"endpoint": "https://www.adecco.com/api/data/jobs/summarized",
+"body": {
+"queryString": "&sort=PostedDate desc&facet.pivot=IsRemote&fq=WebSiteName:(adecco.es OR fundacionadecco.es)&facet.range=Salary_Facet_Yearly&f.Salary_Facet_Yearly.facet.range.start=0&f.Salary_Facet_Yearly.facet.range.end=10000000&f.Salary_Facet_Yearly.facet.range.gap=500&facet.range=Salary_Facet_Hourly&f.Salary_Facet_Hourly.facet.range.start=0&f.Salary_Facet_Hourly.facet.range.end=850&f.Salary_Facet_Hourly.facet.range.gap=5",
+"filtersToDisplay": "{452B06EE-F96D-41F5-ADA2-22BD36C495D7}|{7A62DB2F-E1E3-415D-8CF7-AE67C84B2E08}|{18BDB88D-7613-4EBD-9423-8F037FB6B45C}|{ED717898-303C-4141-839B-989A4978C1AA}|{75853B9D-9CE4-4963-8710-67175B5A2534}|{446E1838-5DE8-4457-A27F-1A838903E00D}|{86266790-3D08-4F0F-81B6-D41B62CF2F17}|{0C575E46-A090-42AA-9FC6-D966473B1DE7}|{C2AA0C2C-4BF8-4857-8150-D689887E4D87}",
+"range": 0,
+"siteName": "adecco",
+"brand": "adecco",
+"countryCode": "ES",
+"languageCode": "es-ES"
+}
+},
+"sv-se": {
+"endpoint": "https://www.adecco.com/api/data/jobs/summarized",
+"body": {
+"queryString": "&sort=PostedDate desc&facet.pivot=IsRemote&facet.range=Salary_Facet_Yearly&f.Salary_Facet_Yearly.facet.range.start=0&f.Salary_Facet_Yearly.facet.range.end=10000&f.Salary_Facet_Yearly.facet.range.gap=500&facet.range=Salary_Facet_Hourly&f.Salary_Facet_Hourly.facet.range.start=0&f.Salary_Facet_Hourly.facet.range.end=850&f.Salary_Facet_Hourly.facet.range.gap=5",
+"filtersToDisplay": "{C02AB01C-44B5-4FC8-BB42-9188F1A4E254}|{DEBD7DCD-8F36-41C2-9FBB-F57649AC4F7B}|{85E3721A-86ED-47FD-8E7D-EDA8CB83900D}",
+"range": 0,
+"siteName": "adecco",
+"brand": "adecco",
+"countryCode": "SE",
+"languageCode": "sv-SE"
+}
+},
+"en-ch": {
+"endpoint": "https://www.adecco.com/api/data/jobs/summarized",
+"body": {
+"queryString": "&sort=PostingStartDate desc&facet.pivot=IsRemote&facet.range=Salary_Facet_Yearly&f.Salary_Facet_Yearly.facet.range.start=0&f.Salary_Facet_Yearly.facet.range.end=10000000&f.Salary_Facet_Yearly.facet.range.gap=500&facet.range=Salary_Facet_Hourly&f.Salary_Facet_Hourly.facet.range.start=0&f.Salary_Facet_Hourly.facet.range.end=850&f.Salary_Facet_Hourly.facet.range.gap=5",
+"filtersToDisplay": "{7FEB8D10-300F-4942-AA2D-D54B994541E7}|{153DFF72-744A-440B-A2ED-DBAA6BC4C978}|{8DFDA1D6-96EB-4552-BDCB-F70FA9A5ADE5}|{93137178-D7CE-47F4-BA91-D70F4F77D5C1}|{469969C5-4283-4003-B19D-32D2BBE317C4}",
+"range": 0,
+"siteName": "adecco",
+"brand": "adecco",
+"countryCode": "CH",
+"languageCode": "en-CH"
+}
+},
+"en-tw": {
+"endpoint": "https://www.adecco.com/api/data/jobs/summarized",
+"body": {
+"queryString": "&sort=PostedDate desc&facet.pivot=IsRemote&facet.range=Salary_Facet_Yearly&f.Salary_Facet_Yearly.facet.range.start=0&f.Salary_Facet_Yearly.facet.range.end=10000&f.Salary_Facet_Yearly.facet.range.gap=500&facet.range=Salary_Facet_Hourly&f.Salary_Facet_Hourly.facet.range.start=0&f.Salary_Facet_Hourly.facet.range.end=850&f.Salary_Facet_Hourly.facet.range.gap=5",
+"filtersToDisplay": "{B99D0099-594A-447D-8C66-E469D8D675BB}|{D2D40572-EFAE-4FD7-8BB8-C51A1D8BEE03}|{6548AC79-66D9-46AB-BDB9-E31326B3DF51}|{0AFC7B2E-B69F-4688-AE72-A6ED6DBB26CA}|{0A476C6A-CFE7-423D-AFCF-F54236B1AD75}|{A178257C-4C43-43C4-A76D-8BE0AAD90F4F}|{C7BC5EAE-4BAD-4E5D-A139-AA91C6FF75E5}",
+"range": 0,
+"siteName": "adecco",
+"brand": "adecco",
+"countryCode": "tw",
+"languageCode": "en-TW"
+}
+},
+"en-th": {
+"endpoint": "https://www.adecco.com/api/data/jobs/summarized",
+"body": {
+"queryString": "&sort=PostedDate desc&facet.pivot=IsRemote&fq=PublishedRegionCodeId:((en-US) OR (th-TH) )&facet.range=Salary_Facet_Yearly&f.Salary_Facet_Yearly.facet.range.start=0&f.Salary_Facet_Yearly.facet.range.end=10000&f.Salary_Facet_Yearly.facet.range.gap=500&facet.range=Salary_Facet_Hourly&f.Salary_Facet_Hourly.facet.range.start=0&f.Salary_Facet_Hourly.facet.range.end=850&f.Salary_Facet_Hourly.facet.range.gap=5",
+"filtersToDisplay": "{1CA42B73-D0BD-4672-A484-940EBDD29E5D}|{ACB344AB-37BD-47D6-8B81-89492CF9A0A8}|{8200C479-759F-4C17-B516-6DD0105EA584}|{7AA11E04-CF2E-455A-BA74-CD1F02E1C6D1}|{8774BF12-E1B9-4A94-863C-174C80E3E8C5}",
+"range": 0,
+"siteName": "adecco",
+"brand": "adecco",
+"countryCode": "th",
+"languageCode": "en-US"
+}
+},
+"tr-tr": {
+"endpoint": "https://www.adecco.com/api/data/swpjobs/companyjobsearch",
+"body": {
+"queryString": "&sort=PostedDate desc&q=Adecco&rows=12&facet.pivot=IsRemote&facet.range=Salary_Facet_Yearly&f.Salary_Facet_Yearly.facet.range.start=0&f.Salary_Facet_Yearly.facet.range.end=10000000&f.Salary_Facet_Yearly.facet.range.gap=500&facet.range=Salary_Facet_Hourly&f.Salary_Facet_Hourly.facet.range.start=0&f.Salary_Facet_Hourly.facet.range.end=850&f.Salary_Facet_Hourly.facet.range.gap=5",
+"filtersToDisplay": "{326F17B1-5499-426B-9995-CB607C8A20F0}|{C89E3ADA-0BAD-4013-9CED-AC0360C22DE1}|{E444E63E-1EB2-4027-B74C-02F902667536}|{C810215F-0782-4101-A3B6-E918040E1089}|{0D354958-7700-40AF-9EFE-69EE9A08C8C7}|{1B294077-4064-482B-8223-C2CC8ECCBF1F}|{A475E96D-02F7-48FD-B546-100B140D5EA0}|{BCF5A2E6-1F13-4336-A3A6-6B828D7E12FC}",
+"range": 0,
+"siteName": "adecco",
+"brand": "adecco",
+"countryCode": "tr",
+"languageCode": "tr-TR",
+"pageSize": 12
+}
+},
+"en-gb": {
+"endpoint": "https://www.adecco.com/api/data/jobs/summarized",
+"body": {
+"queryString": "&sort=PostedDate desc&facet.pivot=IsRemote&facet.range=Salary_Facet_Yearly&f.Salary_Facet_Yearly.facet.range.start=0&f.Salary_Facet_Yearly.facet.range.end=10000000&f.Salary_Facet_Yearly.facet.range.gap=500&facet.range=Salary_Facet_Hourly&f.Salary_Facet_Hourly.facet.range.start=0&f.Salary_Facet_Hourly.facet.range.end=850&f.Salary_Facet_Hourly.facet.range.gap=5",
+"filtersToDisplay": "{F620381E-70C6-4206-B3E9-EE2657375DA3} | {94B28720-10EB-4FE0-99B0-5089A41DB245} |{3931DAFF-4E0C-4A49-81A3-36B651BFE2C1}|{8CB712B0-58B0-48A6-9AC1-D9E989127400}|{19246DAE-E9DC-472C-8B65-862A0CA0EF2A}|{6629CEB4-FB38-4AC9-8B22-D45F9D36AED7}| {EBC32BBA-2C1A-4340-A5FD-1771E64EBAD8} |{583F84AF-29C4-4927-8182-B8BD5A7162EE}|{307DF9DC-B8CD-4135-9D91-32A841137120}| {BDD1F7F9-DAB9-4B34-B646-01CB70EDC063} | {FCBD150F-3FB1-446F-ACBC-8DF2E19EE6A2} | {F9934597-3AD9-4604-BD39-BA8A5774979B}",
+"range": 0,
+"siteName": "adecco",
+"brand": "adecco",
+"countryCode": "GB",
+"languageCode": "en-GB"
+}
+},
+"en-vn": {
+"endpoint": "https://www.adecco.com/api/data/swpjobs/companyjobsearch",
+"body": {
+"queryString": "&sort=PostedDate desc&rows=8&facet.pivot=IsRemote&facet.range=Salary_Facet_Yearly&f.Salary_Facet_Yearly.facet.range.start=0&f.Salary_Facet_Yearly.facet.range.end=10000&f.Salary_Facet_Yearly.facet.range.gap=500&facet.range=Salary_Facet_Hourly&f.Salary_Facet_Hourly.facet.range.start=0&f.Salary_Facet_Hourly.facet.range.end=850&f.Salary_Facet_Hourly.facet.range.gap=5",
+"range": 0,
+"siteName": "adecco",
+"brand": "adecco",
+"countryCode": "VN",
+"languageCode": "en-VN",
+"pageSize": 8
+}
+}
+}

@@ -1,0 +1,178 @@
+# Test fixture profile used by the automated tests. Not a real person's profile.
+# ======================================================================
+#  jobhunt profile  -  edit this file, never the scripts.
+#  Everything here is matched case-insensitively.
+# ======================================================================
+
+files:
+  sites_file: sites.xlsx      # your list of career-site URLs (separate workbook)
+  output_file: jobs.xlsx      # the tracker you open and work from
+  db_file: jobhunt.db         # SQLite memory of everything seen so far
+
+run:
+  batch_size: 0               # sites per run. 0 = all sites. e.g. 120 -> rotates through the list
+  threads: 8                  # parallel sites. Requests to the SAME host are still spaced out
+  per_host_delay_sec: 0.7
+  min_score_export: 35        # jobs below this never reach the spreadsheet
+  detail_fetch_min_title_score: 0.30   # only download full descriptions for plausible titles
+  generic_max_links: 40       # max job links followed on a non-ATS careers page
+  max_jobs_per_site: 3000
+  stale_after_days: 0         # 0 = keep closed jobs you touched; others vanish from export
+
+# ---- what you are looking for ------------------------------------------------
+# Level: team lead / supervisor / manager / senior manager / director / head of are all targets.
+# VP / managing director / chief are "stretch" (still shown, scored a bit lower).
+# Individual-contributor titles (engineer, analyst, administrator) are NOT matched unless they manage people/projects.
+target_titles:
+  # infrastructure / systems teams (managing sysadmins, server, storage, cloud, data center)
+  - Infrastructure Manager
+  - IT Infrastructure Manager
+  - Systems Administration Manager
+  - Systems Engineering Manager
+  - Systems Operations Manager
+  - Server Operations Manager
+  - Storage Engineering Manager
+  - Data Center Manager
+  - Cloud Operations Manager
+  - Cloud Infrastructure Manager
+  - Technology Operations Manager
+  - IT Operations Manager
+  - Platform Operations Manager
+  - End User Computing Manager
+  - Virtualization Manager
+  - Infrastructure Lead
+  - Systems Administration Lead
+  - Server and Storage Manager
+  - Director of Infrastructure
+  - Director of IT Operations
+  - Head of IT Infrastructure
+  - Head of IT
+  - IT Manager
+  # service delivery / service management
+  - IT Service Delivery Manager
+  - Director of IT Service Delivery
+  - Service Management Lead
+  - Service Desk Manager
+  - IT Service Desk Manager
+  - Help Desk Manager
+  - IT Support Manager
+  - Desktop Support Manager
+  - Head of Service Desk
+  - Director of Service Desk
+  - ServiceNow Program Manager
+  # project / program management
+  - IT Project Manager
+  - IT Program Manager
+  - Infrastructure Project Manager
+  - Infrastructure Program Manager
+  - Technology Project Manager
+  - Technology Program Manager
+  - Technical Project Manager Infrastructure
+  - Technical Program Manager Infrastructure
+  # risk, governance, vendors, security management
+  - Technology Risk Manager
+  - IT Risk and Governance Manager
+  - Third Party Risk Manager
+  - Vendor Management Manager
+  - Information Security Manager
+  - IT Governance Risk Compliance Manager
+
+# a title containing any of these (AND a management word such as manager/lead/director) is also considered
+title_keywords:
+  - infrastructure
+  - systems administration
+  - system administration
+  - sysadmin
+  - systems engineering
+  - systems operations
+  - server and storage
+  - storage engineering
+  - storage administration
+  - data center
+  - datacenter
+  - cloud operations
+  - cloud infrastructure
+  - technology operations
+  - platform operations
+  - end user computing
+  - endpoint
+  - virtualization
+  - network operations
+  - network engineering
+  - it operations
+  - it project
+  - it program
+  - service delivery
+  - service management
+  - technology risk
+  - third party risk
+  - vendor management
+  - governance
+  - grc
+  - information security
+  - itil
+  - servicenow
+
+# seniority wording
+seniority_preferred: [manager, lead, supervisor, team lead, head of, director, senior manager, sr. manager, group manager]
+seniority_stretch: [vp, svp, evp, vice president, managing director, executive director, chief, president]
+seniority_acceptable: [senior, program manager, project manager, coordinator]
+# audit titles: excluded unless IT/cyber audit at contributor level (no manager/director/head/lead/VP in the title)
+it_audit_contributor: true
+avoid_title_terms: [intern, internship, junior, entry level, associate, trainee, apprentice, receptionist, sales, marketing, recruiter, nurse, driver, technician i, student, developer, software engineer, data scientist, accountant, construction, civil, mechanical, electrical, facilities, hvac, real estate, payables, receivable, subrogation, claims, underwriting, actuarial, treasury, business development, software engineering, python, golang, java, salesforce, netsuite, presales, pre-sales, business analyst, technical account manager, accounting, finance manager, product finance, it finance, results for, result for, commercial systems, legal operations, legal]
+
+# skills / keywords in the title + description.  weight 2 = must-have, 1 = nice-to-have
+keywords_must:   [infrastructure, servicenow, itil, service delivery, vendor management, vmware, azure, aws, windows server, linux, storage, virtualization, data center, systems administration, project management, third-party risk, third party risk, governance, technology risk]
+keywords_nice:   [netapp, san, backup, active directory, patching, capacity planning, cisco ucs, m365, microsoft 365, cmdb, incident management, problem management, change management, disaster recovery, business continuity, budget, p&l, sox, audit, regulatory, six sigma, outsourc*, managed service, contract negotiation, end user computing, windows 11, migration, direct reports, team of, pmp, agile, risk management]
+keyword_saturation: 8         # weighted hits that earn a full keyword score
+
+# description phrases that disqualify or penalise (-10 each)
+avoid_description_terms: [ts/sci, top secret clearance, active secret clearance, must be located in the office five days, relocation required]
+
+# ---- location ---------------------------------------------------------------
+accept_remote: true
+# non-remote jobs are fine if the location text contains one of these
+locations_ok: [lisbon, portugal, singapore, apac, asia, worldwide, anywhere, global, emea, europe, uk, london, remote]
+# Remote jobs that mention only these regions get a "Region-restricted" flag 
+restricted_regions: [united states, usa, u.s., us only, canada]
+unrestricted_hints: [worldwide, anywhere, global, apac, asia, emea, international, any location]
+
+min_salary_usd: 0             # 0 = ignore. Only applied when the posting states a USD figure
+
+# ---- scoring weights (relative, need not sum to 100) -----------------------
+weights:
+  title: 35
+  keywords: 30
+  seniority: 10
+  location: 15
+  semantic: 10                # only used when use_embeddings is true
+
+use_embeddings: false         # true = local semantic matching (pip install sentence-transformers)
+embedding_model: all-MiniLM-L6-v2
+profile_text: >
+  Test fixture: an IT infrastructure and service delivery leader.
+
+# Workday and Oracle Cloud HCM sites hold thousands of jobs; these searches are run against each one
+workday_search_terms: [service delivery, infrastructure, technology risk, IT operations, governance, vendor management, information security, ServiceNow, IT manager, IT director]
+
+# ---- optional AI pass on the top few jobs (OFF by default; the pipeline works without it) ----
+llm:
+  enabled: false
+  provider: gemini             # gemini | openai_compat  (openai_compat works for Groq, OpenRouter, etc.)
+  model: gemini-2.5-flash-lite # use whichever model name your key supports
+  api_key_env: GEMINI_API_KEY  # name of the environment variable holding the key
+  base_url: https://api.groq.com/openai/v1   # only for openai_compat
+  min_local_score: 55          # only jobs at/above this local score are sent
+  max_jobs_per_run: 25
+  batch_size: 5                # jobs per request
+  sleep_between_calls_sec: 8
+
+# ---- countries (edit freely; names must match the list in geo.py) -----------
+# favored: on-site jobs there count as acceptable locations (no "Location mismatch")
+countries_favored: [United Kingdom, Singapore, United States, Portugal]
+# excluded: jobs located only in these countries score <=20 and drop out of the tracker (remote roles with no country are unaffected)
+countries_excluded: []
+# points added to the final score for jobs located in these countries
+country_bonus: {Portugal: 8}
+# points added to jobs that are remote and open to candidates outside one restricted region (not stacked with the country bonus)
+remote_bonus: 8

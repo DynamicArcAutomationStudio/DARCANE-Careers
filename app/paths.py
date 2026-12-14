@@ -1,0 +1,50 @@
+"""Where DArcane Careers keeps things.
+
+The program and your data live in separate folders, so installing a new version
+never touches your profile, sites list, database or tracker.
+
+  data folder   profile.yaml, sites.xlsx, jobhunt.db, jobs.xlsx, logs/
+                default: ~/DarcaneCareers  (Windows: C:\\Users\\<you>\\DarcaneCareers)
+                override: set the DARCANE_HOME environment variable
+  app folder    the program itself, plus presets and the starter sites list
+"""
+import os
+import sys
+from pathlib import Path
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+# PyInstaller unpacks bundled files to sys._MEIPASS; from source they sit next to this file.
+RESOURCE_DIR = Path(getattr(sys, "_MEIPASS", SCRIPT_DIR))
+
+
+def frozen():
+    """True when running as the packaged Windows app rather than from Python source."""
+    return bool(getattr(sys, "frozen", False))
+
+
+def data_dir():
+    env = os.environ.get("DARCANE_HOME", "").strip()
+    if env:
+        return Path(env).expanduser()
+    # Older installs kept profile.yaml next to the scripts. Keep working for them.
+    if not frozen() and (SCRIPT_DIR / "profile.yaml").exists():
+        return SCRIPT_DIR
+    return Path.home() / "DarcaneCareers"
+
+
+def default_profile():
+    return data_dir() / "profile.yaml"
+
+
+def resource(*parts):
+    return RESOURCE_DIR.joinpath(*parts)
+
+
+def self_command(*args):
+    """The command line that starts DArcane Careers itself. Used by the daily schedule and shortcuts."""
+    if frozen():
+        return [sys.executable, *args]
+    exe = Path(sys.executable)
+    if exe.name.lower() == "pythonw.exe":  # a console is needed to show progress
+        exe = exe.with_name("python.exe")
+    return [str(exe), str(SCRIPT_DIR / "jobhunt.py"), *args]

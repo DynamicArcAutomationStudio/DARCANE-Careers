@@ -1,0 +1,40 @@
+name: Something isn't working
+description: Report a problem installing or running DArcane Careers
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please check the user guide's **Troubleshooting** section first; many install messages come from Windows security settings and are explained there.
+        **Never paste passwords, API keys or your full profile.** Remove anything personal from logs.
+  - type: dropdown
+    id: os
+    attributes:
+      label: Your computer
+      options: [Windows 11, Windows 10, macOS, Linux, Other]
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How you installed DArcane Careers
+      options: [Windows installer (.exe), Windows script (install.cmd), Mac/Linux script (install.sh), From source]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: DArcane Careers version
+      description: Run `darcane --version`, or see the version in the installer's file name.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Error message or log
+      description: The exact message, or the last lines of `logs/jobhunt.log` in your DarcaneCareers folder.
+      render: text

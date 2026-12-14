@@ -1,0 +1,108 @@
+# Builds a release when a version tag is pushed (for example:  git tag v0.1.0 && git push --tags).
+# Produces a DRAFT release so you can check it before anyone can see it.
+#   DArcane-Careers-Setup-<version>.exe    Windows installer
+#   darcane-careers-<version>.zip          source, for the script installers
+#   DArcane-Careers-User-Guide.pdf     user guide (the Word version is built too, but kept as a workflow artifact for editing, not published)
+#   SHA256SUMS.txt                 checksums so people can verify their download
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to build, e.g. 0.1.0 (test builds only; not published)"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Install pandoc and LibreOffice
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends pandoc libreoffice-writer fonts-dejavu fonts-liberation
+      - run: python -m pip install python-docx
+      - run: python docs/build_docs.py --out dist/docs
+      - uses: actions/upload-artifact@v7
+        with:
+          name: docs
+          path: dist/docs/*.pdf
+      - uses: actions/upload-artifact@v7
+        with:
+          name: guide-word-for-editing
+          path: dist/docs/*.docx
+
+  windows:
+    needs: docs
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Version number
+        id: v
+        shell: pwsh
+        run: |
+          $v = if ("${{ github.event_name }}" -eq "workflow_dispatch") { "${{ inputs.version }}" } else { "${{ github.ref_name }}".TrimStart("v") }
+          "version=$v" >> $env:GITHUB_OUTPUT
+      - uses: actions/download-artifact@v8
+        with:
+          name: docs
+          path: dist/docs
+      - run: python -m pip install -r requirements.txt -r requirements-dev.txt
+      - run: pyinstaller --noconfirm installer/darcane.spec
+      - name: Build the installer with Inno Setup
+        shell: pwsh
+        run: |
+          $iscc = Get-ChildItem "${env:ProgramFiles(x86)}", "$env:ProgramFiles" -Recurse -Filter ISCC.exe -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $iscc) {
+            choco install innosetup -y --no-progress
+            $iscc = Get-ChildItem "${env:ProgramFiles(x86)}", "$env:ProgramFiles" -Recurse -Filter ISCC.exe -ErrorAction SilentlyContinue | Select-Object -First 1
+          }
+          & $iscc.FullName "/DAppVersion=${{ steps.v.outputs.version }}" installer\darcane.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Installer runs silently and the app starts
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem dist -Filter "DArcane-Careers-Setup-*.exe" | Select-Object -First 1
+          Start-Process $setup.FullName -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART" -Wait
+          & "$env:LOCALAPPDATA\Programs\DArcane Careers\DarcaneCareers.exe" --version
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows
+          path: dist/DArcane-Careers-Setup-*.exe
+
+  publish:
+    needs: [docs, windows]
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: docs
+          path: out
+      - uses: actions/download-artifact@v8
+        with:
+          name: windows
+          path: out
+      - name: Source archive and checksums
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          git archive --format=zip --prefix="darcane-careers-$v/" -o "out/darcane-careers-$v.zip" "$GITHUB_REF_NAME"
+          cd out && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
+      - name: Create a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" out/* --draft --title "DArcane Careers ${GITHUB_REF_NAME#v}" --notes-file .github/release-notes.md

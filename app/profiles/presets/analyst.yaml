@@ -1,0 +1,40 @@
+# Starting point for supply chain, data, pricing and business-intelligence analyst roles,
+# plus administrative and coordinator roles. Everything here can be changed in DArcane Careers Setup.
+name: Supply chain, data and pricing analyst (plus admin and coordinator)
+values:
+  target_titles:
+    - Supply Chain Analyst
+    - Senior Supply Chain Analyst
+    - Data Analyst
+    - Senior Data Analyst
+    - Pricing Analyst
+    - Senior Pricing Analyst
+    - Contract Analyst
+    - Business Intelligence Analyst
+    - BI Analyst
+    - Reporting Analyst
+    - Procurement Analyst
+    - Inventory Analyst
+    - Operations Analyst
+    - Supply Chain Specialist
+    - Data Specialist
+    - Operations Coordinator
+    - Project Coordinator
+    - Administrative Assistant
+    - Executive Assistant
+    - Data Entry Specialist
+  title_keywords: [supply chain, data, pricing, contract, business intelligence, reporting, procurement, purchasing,
+                   inventory, sourcing, operations, analytics, administrative, executive assistant, data entry,
+                   coordinator]
+  seniority_preferred: [analyst, senior analyst, sr. analyst, specialist, coordinator]
+  seniority_acceptable: [associate, assistant, lead analyst]
+  seniority_stretch: [manager, supervisor]
+  avoid_title_terms: [intern, internship, trainee, apprentice, student, director, vice president, vp, head of,
+                      chief, sales, recruiter, nurse, driver, software engineer, developer, warehouse associate,
+                      forklift]
+  keywords_must: [excel, sql, supply chain, pricing, data analysis, reporting, power bi, tableau]
+  keywords_nice: [sap, oracle, erp, vlookup, pivot, contract, procurement, inventory, forecasting, dashboard,
+                  python, data entry, scheduling, calendar, microsoft office]
+  avoid_description_terms: [commission only, unpaid, pay to apply, registration fee, training fee]
+  workday_search_terms: [supply chain analyst, data analyst, pricing analyst, contract analyst, business intelligence,
+                         reporting analyst, administrative assistant, coordinator]

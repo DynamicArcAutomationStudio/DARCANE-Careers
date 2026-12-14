@@ -1,0 +1,27 @@
+# PyInstaller build recipe for the packaged DArcane Careers app (used for the Windows installer).
+# Build from the repository root:   pyinstaller installer/darcane.spec
+import os
+
+from PyInstaller.utils.hooks import collect_data_files
+
+ROOT = os.path.abspath(os.path.join(SPECPATH, ".."))  # noqa: F821 - SPECPATH is set by PyInstaller
+APP = os.path.join(ROOT, "app")
+
+a = Analysis(
+    [os.path.join(APP, "jobhunt.py")],
+    pathex=[APP],
+    datas=[
+        (os.path.join(APP, "profiles"), "profiles"),
+        (os.path.join(APP, "starter"), "starter"),
+        (os.path.join(APP, "adecco_regions.json"), "."),  # Adecco country requests; adapters.py reads it from its own folder
+        (os.path.join(ROOT, "LICENSE"), "."),
+        *collect_data_files("playwright"),  # Playwright's driver, needed to download and run the browser engine
+    ],
+    # modules DArcane Careers imports only when they are needed
+    hiddenimports=["setup_wizard", "sitetool", "scheduler", "browser", "diagnose", "discover", "geo", "ruamel.yaml"],
+    # optional extras other packages try to load; DArcane Careers does not need them
+    excludes=["tkinter", "sentence_transformers", "torch", "numpy", "pandas", "PIL", "matplotlib", "lxml", "cryptography"],
+)
+pyz = PYZ(a.pure)
+exe = EXE(pyz, a.scripts, [], exclude_binaries=True, name="DarcaneCareers", console=True)
+coll = COLLECT(exe, a.binaries, a.datas, name="DarcaneCareers")

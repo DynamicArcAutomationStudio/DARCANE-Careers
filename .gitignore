@@ -1,0 +1,22 @@
+# ---- personal files: never commit these ----
+/profile.yaml
+app/profile.yaml
+sites.xlsx
+jobs*.xlsx
+*.db
+*.db-journal
+logs/
+backups/
+run_darcane.cmd
+run_darcane.sh
+.env
+*.key
+
+# ---- build output ----
+build/
+dist/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ruff_cache/

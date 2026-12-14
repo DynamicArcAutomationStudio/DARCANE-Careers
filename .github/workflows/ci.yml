@@ -1,0 +1,88 @@
+# Runs on every push and pull request: lint, tests on Windows/macOS/Linux, and an install
+# test of each installer. The green "tests" badge in the README comes from this file.
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.os }} / Python ${{ matrix.python }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+        python: ["3.11", "3.14"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - name: Install
+        run: python -m pip install -r requirements.txt -r requirements-dev.txt
+      - name: Lint
+        run: python -m ruff check .
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+        env:
+          DARCANE_TEST_REAL_SCHEDULE: "1"   # also create and delete a real daily task/cron entry
+
+  install-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Run the Windows installer from this copy
+        shell: pwsh
+        run: ./installer/install.ps1 -Source $PWD -NoSetup
+      - name: Installed app starts
+        shell: pwsh
+        run: |
+          & "$env:LOCALAPPDATA\DarcaneCareers\venv\Scripts\python.exe" "$env:LOCALAPPDATA\DarcaneCareers\app\jobhunt.py" --version
+          Get-ChildItem ([Environment]::GetFolderPath("Programs") + "\DArcane Careers")
+      - name: Same installer under Windows PowerShell 5.1
+        shell: powershell
+        run: .\installer\install.ps1 -Source $PWD -NoSetup
+
+  install-unix:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Shell script check
+        if: runner.os == 'Linux'
+        run: shellcheck installer/install.sh installer/uninstall.sh
+      - name: Run the installer from this copy
+        run: sh installer/install.sh --source . --no-setup
+      - name: Installed app starts
+        run: ~/.local/bin/darcane --version
+
+  build-exe:
+    # Proves the Windows app still packages. The installer itself is built on release.
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: python -m pip install -r requirements.txt -r requirements-dev.txt
+      - run: pyinstaller --noconfirm installer/darcane.spec
+      - name: Packaged app starts
+        run: dist\DarcaneCareers\DarcaneCareers.exe --version
