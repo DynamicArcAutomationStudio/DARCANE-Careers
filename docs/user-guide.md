@@ -66,12 +66,11 @@ Your home folder is the folder named after your user account. For example, for a
 
      ![Keep anyway](images/win-edge-keep-anyway.png)
 
-3. Double-click the downloaded file. Windows may show a blue box titled **Windows protected your PC**.
+3. Double-click the downloaded file. Windows may also show a blue box titled **Windows protected your PC**
+   (often it doesn't, once Edge has kept the file).
    This is Microsoft Defender SmartScreen. It appears because the installer is not code-signed, which costs money
    every year that a free project doesn't have. Select **More info**, check that the app name is the DArcane Careers setup file,
    then select **Run anyway**.
-
-   ![Windows protected your PC](images/win-smartscreen.png)
 
    If you want to be sure the file is genuine, compare its checksum with the release's `SHA256SUMS.txt`.
    In PowerShell: `Get-FileHash .\DArcane-Careers-Setup-<version>.exe`
@@ -99,8 +98,6 @@ You can also type **darcane** in the Start menu search box to find them.
 **If Windows blocks it completely:** on company PCs you may see *"This app has been blocked by your system administrator"*
 or *"Your organization used App Control for Business to block this app"*. There is no button to get past these, and you
 should not try. Use the [Windows script installer](#windows-script-installer) instead, or ask your IT team.
-
-![Blocked by your organization](images/win-blocked-by-policy.png)
 
 ## Windows script installer
 
@@ -133,8 +130,6 @@ The script installer adds the same Start menu items as the setup program, except
 | *A private environment could not run on this PC* | Company security blocks programs in your user folders | Nothing. The installer switches to another method by itself |
 | *This program is blocked by group policy* | Company security blocks Python itself | Ask your IT team; DArcane Careers cannot run without Python |
 | Errors mentioning *SSL*, *certificate* or *proxy* | A company network is inspecting web traffic | Try from a home network, or ask IT for the proxy settings for Python's pip |
-
-![PowerShell script blocking message](images/win-execution-policy.png)
 
 ## macOS
 
