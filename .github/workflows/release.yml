@@ -1,5 +1,8 @@
-# Builds a release when a version tag is pushed (for example:  git tag v0.1.0 && git push --tags).
-# Produces a DRAFT release so you can check it before anyone can see it.
+# Builds a release. Two ways to start it:
+#   - On GitHub: Actions > release > Run workflow, type the version (e.g. 0.1.0). The tag (v0.1.0) is created
+#     when you publish the draft release.
+#   - From a terminal: push a version tag (git tag v0.1.0 && git push --tags).
+# Either way it produces a DRAFT release so you can check it before anyone can see it.
 #   DArcane-Careers-Setup-<version>.exe    Windows installer
 #   darcane-careers-<version>.zip          source, for the script installers
 #   DArcane-Careers-User-Guide.pdf     user guide (the Word version is built too, but kept as a workflow artifact for editing, not published)
@@ -12,7 +15,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Version to build, e.g. 0.1.0 (test builds only; not published)"
+        description: "Version to release, e.g. 0.1.0. Creates a DRAFT release; nothing is public until you publish it"
         required: true
 
 permissions:
@@ -50,8 +53,13 @@ jobs:
       - name: Version number
         id: v
         shell: pwsh
+        env:
+          EVENT: ${{ github.event_name }}
+          INPUT_VERSION: ${{ inputs.version }}
         run: |
-          $v = if ("${{ github.event_name }}" -eq "workflow_dispatch") { "${{ inputs.version }}" } else { "${{ github.ref_name }}".TrimStart("v") }
+          $v = if ($env:EVENT -eq "workflow_dispatch") { $env:INPUT_VERSION } else { $env:GITHUB_REF_NAME }
+          $v = $v.TrimStart("v")
+          if ($v -notmatch '^[0-9A-Za-z.-]+$') { throw "Not a valid version: '$v'" }
           "version=$v" >> $env:GITHUB_OUTPUT
       - uses: actions/download-artifact@v8
         with:
@@ -82,27 +90,45 @@ jobs:
 
   publish:
     needs: [docs, windows]
-    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      EVENT: ${{ github.event_name }}
+      INPUT_VERSION: ${{ inputs.version }}
     steps:
       - uses: actions/checkout@v7
+      - name: Version and tag
+        id: v
+        run: |
+          if [ "$EVENT" = "workflow_dispatch" ]; then v="$INPUT_VERSION"; else v="$GITHUB_REF_NAME"; fi
+          v="${v#v}"
+          case "$v" in ""|*[!0-9A-Za-z.-]*) echo "Not a valid version: '$v'"; exit 1 ;; esac
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          echo "tag=v$v" >> "$GITHUB_OUTPUT"
+          if gh release view "v$v" >/dev/null 2>&1; then
+            echo "Release v$v already exists, so nothing is changed."
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/download-artifact@v8
+        if: steps.v.outputs.exists != 'true'
         with:
           name: docs
           path: out
       - uses: actions/download-artifact@v8
+        if: steps.v.outputs.exists != 'true'
         with:
           name: windows
           path: out
       - name: Source archive and checksums
+        if: steps.v.outputs.exists != 'true'
         run: |
-          v="${GITHUB_REF_NAME#v}"
-          git archive --format=zip --prefix="darcane-careers-$v/" -o "out/darcane-careers-$v.zip" "$GITHUB_REF_NAME"
+          v="${{ steps.v.outputs.version }}"
+          git archive --format=zip --prefix="darcane-careers-$v/" -o "out/darcane-careers-$v.zip" HEAD
           cd out && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
       - name: Create a draft release
-        env:
-          GH_TOKEN: ${{ github.token }}
+        if: steps.v.outputs.exists != 'true'
         run: |
-          gh release create "$GITHUB_REF_NAME" out/* --draft --title "DArcane Careers ${GITHUB_REF_NAME#v}" --notes-file .github/release-notes.md
+          gh release create "${{ steps.v.outputs.tag }}" out/* --draft --target "$GITHUB_SHA" \
+            --title "DArcane Careers ${{ steps.v.outputs.version }}" --notes-file .github/release-notes.md
