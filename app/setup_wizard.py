@@ -320,14 +320,10 @@ def edit_list(io, items):
 
 
 def canonical_country(text):
-    """'uk', 'United kingdom' or 'Deutschland' -> 'United Kingdom' / 'Germany' (the names geo.py uses). None if unknown.
-    Setup writes these standard names; the engine also accepts any case and a few aliases, and warns about the rest."""
+    """'uk', 'turkey' or 'Deutschland' -> 'United Kingdom' / 'Türkiye' / 'Germany' (the names geo.py uses). None if unknown.
+    Setup writes these standard names; the engine also accepts any case and the same aliases, and warns about the rest."""
     import geo
-    low = " ".join((text or "").lower().split())
-    for c, v in geo.GEO.items():
-        if low and (low == c.lower() or low in v["names"].split("|")):
-            return c
-    return None
+    return geo.canonical_country(" ".join(str(text or "").split())) or None
 
 
 def country_names():
@@ -458,6 +454,9 @@ def run_section(io, prof, name, data_dir):
             items = edit_list(io, [str(x) for x in (cur or [])])
             if f.countries:
                 items = check_countries(io, items)
+                missing = [c for c in ("Hong Kong SAR", "Macao SAR") if c not in items]
+                if f.key == ("countries_excluded",) and "China" in items and missing:
+                    io.say(f"  Note: {' and '.join(missing)} are separate from China. Add them too to leave them out.")
             put(prof, f.key, as_seq(items, f.style))
         elif f.kind == "map":
             mapping = edit_map(io, {str(k): v for k, v in (cur or {}).items()})

@@ -11,7 +11,7 @@ Setup now opens in a window, based on tester feedback on the text version.
 - One box per job title, skill or word. Tick boxes and **Remove ticked** to remove items. Enter adds another box.
 - Countries are picked region by region, with **Tick every country** for "everywhere except a few".
   Regions are spelled out: North America, Latin America, European Union, Europe (non-EU), Middle East, Africa,
-  South & Central Asia, Southeast Asia, East Asia and Oceania (`app/country_regions.json`).
+  South & Central Asia, Southeast Asia, East Asia and Oceania.
 - On-screen explanations of how skills and levels score, and of remote versus work-from-anywhere jobs.
 - Sites list step: Open in Excel, Check the list, and add one site, with every instruction on screen.
 - Starting again from a career type replaces titles, levels, skills and search words, and keeps everything else.
@@ -19,6 +19,11 @@ Setup now opens in a window, based on tester feedback on the text version.
 - The text Setup stays for computers without a screen (`darcane setup --text`). Fixed: `-2,-5` and `-2 5` now remove
   items 2 and 5 (before, only 2 or nothing), and extra spaces and stray leading marks are tidied away.
 - User guide: the Setup chapter is rewritten for the window, with new screenshots.
+- Regions and countries (from the master copy): the tracker's Region column uses the 10 spelled-out regions, and
+  postings naming only a broad area show it spelled out ("Europe, Middle East & Africa"). All 197 countries are
+  recognised. Turkey is now Türkiye; Hong Kong SAR and Macao SAR are separate from China (if you leave out China,
+  leave them out too). Fixed: Northern Ireland showed as Ireland, and New Mexico as Mexico. Country names in
+  profiles accept the old spellings (Turkey, Hong Kong, Macau).
 
 ## [0.1.0] - 2026-12-15
 

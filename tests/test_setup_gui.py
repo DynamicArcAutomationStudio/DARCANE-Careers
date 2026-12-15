@@ -28,7 +28,7 @@ class Helpers(unittest.TestCase):
         listed = [c for cs in groups.values() for c in cs]
         self.assertEqual(sorted(listed), sorted(geo.GEO))
         self.assertEqual(len(listed), len(set(listed)))
-        self.assertNotIn("Other", groups, "a country in geo.py has no region in country_regions.json")
+        self.assertNotIn("Other", groups, "a country in geo.py has no region")
 
     def test_region_names_and_order(self):
         groups = g.country_groups()
@@ -40,13 +40,13 @@ class Helpers(unittest.TestCase):
         self.assertIn("Taiwan", groups["East Asia"])
         self.assertEqual(groups["North America"], ["Canada", "United States"])
 
-    def test_region_file_lists_each_country_once(self):
-        import json
-        data = json.loads((ROOT / "app" / "country_regions.json").read_text(encoding="utf-8"))
-        names = [c for cs in data.values() for c in cs]
-        self.assertEqual(len(names), len(set(names)))
-        self.assertIn("Türkiye", data["Europe (non-EU)"])
-        self.assertNotIn("Turkey", names)
+    def test_renamed_and_split_countries(self):
+        groups = g.country_groups()
+        self.assertIn("Türkiye", groups["Europe (non-EU)"])
+        self.assertTrue({"China", "Hong Kong SAR", "Macao SAR", "Taiwan"} <= set(groups["East Asia"]))
+        self.assertEqual(sw.canonical_country("turkey"), "Türkiye")
+        self.assertEqual(sw.canonical_country("hong kong"), "Hong Kong SAR")
+        self.assertEqual(len([c for cs in groups.values() for c in cs]), 197)
 
     def test_clean_list(self):
         self.assertEqual(g.clean_list(["  Data   Analyst ", "data analyst", "", "- Pricing Analyst", ".NET", "C++"]),

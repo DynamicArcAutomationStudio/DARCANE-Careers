@@ -8,7 +8,6 @@ The same settings as the text Setup in setup_wizard.py, one step per screen:
 Nothing is written until you click Save. The previous profile is backed up first.
 Start the text version instead with:  darcane setup --text
 """
-import json
 import os
 import queue
 import subprocess
@@ -72,28 +71,13 @@ def _sort_key(name):
 
 
 def country_groups():
-    """{region: [countries]} for every country DArcane Careers recognises in job locations (geo.py).
-    The grouping comes from geo.py when it has regions of its own, otherwise from country_regions.json."""
+    """{region: [countries]} for every country DArcane Careers recognises in job locations, from geo.py."""
     import geo
-    known = set(geo.GEO)
-    groups = {}
-    if hasattr(geo, "REGIONS") and hasattr(geo, "region_of"):
-        for r in geo.REGIONS:
-            groups[r] = []
-        for c in known:
-            groups.setdefault(geo.region_of(c) or "Other", []).append(c)
-    else:
-        data = json.loads(paths.resource("country_regions.json").read_text(encoding="utf-8"))
-        placed = set()
-        for region, names in data.items():
-            groups[region] = []
-            for n in names:
-                c = n if n in known else sw.canonical_country(n)
-                if c and c not in placed:
-                    groups[region].append(c)
-                    placed.add(c)
-        if known - placed:
-            groups["Other"] = list(known - placed)
+    groups = {r: list(cs) for r, cs in geo.region_countries().items()}
+    placed = {c for cs in groups.values() for c in cs}
+    rest = [c for c in geo.GEO if c not in placed]
+    if rest:
+        groups["Other"] = rest
     return {r: sorted(cs, key=_sort_key) for r, cs in groups.items() if cs}
 
 
@@ -881,6 +865,10 @@ class SetupApp:
         self.body.columnconfigure(0, weight=1)
         self.body.rowconfigure(0, weight=1)
         self._picker_note(bad)
+        if not bad:
+            self.note(self.body, "Hong Kong SAR and Macao SAR are listed on their own in East Asia, next to China. "
+                      "Leaving out China does not leave them out: tick them too if you don't want jobs there.").grid(
+                row=1, column=0, sticky="ew", pady=(6, 0))
         self.collectors.append(lambda: self.set_list("countries_excluded", picker.values()))
 
     def step_points(self):

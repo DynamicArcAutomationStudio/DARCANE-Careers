@@ -207,7 +207,7 @@ Extra spaces and stray marks at the start (such as `-` or `*`) are tidied away w
 | **4. Skills** | Key skills; nice-to-have skills; phrases that cost points | Looked for in the job title and description. A key skill found earns 2 points, a nice-to-have 1. 8 points earn the full skills score. Each "costs points" phrase found takes 10 points off. |
 | **5. Remote and work from anywhere** | Whether remote jobs count; places you can't live or work in; extra points for work-from-anywhere jobs | *Remote* jobs may say where you must live ("Remote - United States"). *Work from anywhere* jobs don't. |
 | **6. Countries you would work in** | Tick countries, region by region | On-site and hybrid jobs there score full location points. For everywhere except a few, click **Tick every country**, then untick the few. |
-| **7. Countries to leave out** | Tick countries | Jobs located only there are left out of your tracker. |
+| **7. Countries to leave out** | Tick countries | Jobs located only there are left out of your tracker. Hong Kong SAR and Macao SAR are listed separately from China: tick them too to leave them out. |
 | **8. Extra points and other places** | Extra points for a country; other place words | For example Portugal +8, or a city such as london. |
 | **9. Pay, search words and tracker** | Minimum salary in USD; search words for Workday and Oracle sites; where jobs.xlsx is saved | The salary floor only applies when a posting states a USD figure. **Fill in from my job titles** suggests search words. A OneDrive, Google Drive or iCloud folder lets you read the tracker on your phone. |
 | **10. Sites list** | Start with the shared list; open it in Excel; check it; add one site | See [Managing your sites list](#managing-your-sites-list). |
@@ -265,7 +265,7 @@ Open **jobs.xlsx** in your DarcaneCareers folder (or the folder you chose in Set
 | Score | 0–100. How well the job matches your settings |
 | Status | Your progress. Pick from the list: New, Interested, Applied, Phone Screen, Interview, Offer, Rejected, Withdrawn, Not a fit |
 | Company, Title | From the posting |
-| Region, Country, City | Where the job is, worked out from the posting's location (Region: NAM, LATAM, EMEA or ASPAC) |
+| Region, Country, City | Where the job is, worked out from the posting's location. Region is one of North America, Latin America, European Union, Europe (non-EU), Middle East, Africa, South & Central Asia, Southeast Asia, East Asia or Oceania. When a posting names only a broad area, Region shows it, e.g. *Europe, Middle East & Africa* or *Asia-Pacific*. *Multiple* means several places |
 | Remote | Y when the posting says it's remote |
 | Flags | Notes from the scoring. See the table below |
 | Link | Opens the job posting |

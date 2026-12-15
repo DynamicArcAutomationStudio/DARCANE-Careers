@@ -238,6 +238,31 @@ class TestPipeline(unittest.TestCase):
         self.assertIn("swpjobs/companyjobsearch", calls[0][0])
         self.assertEqual(calls[0][1]["queryString"].count("rows="), 1)
 
+    def test_regions_and_country_names(self):
+        from geo import place_info, countries, region_of, canonical_country, REGIONS
+        self.assertEqual(len(REGIONS), 10)
+        self.assertEqual(place_info("Belfast, Northern Ireland, United Kingdom")["country"], "United Kingdom")
+        self.assertEqual(place_info("Dublin, Ireland")["region"], "European Union")
+        self.assertEqual(place_info("Albuquerque, New Mexico")["country"], "United States")
+        self.assertEqual(place_info("Mexico City, Mexico")["region"], "Latin America")
+        self.assertEqual(place_info("Istanbul, Turkey")["country"], "T\u00fcrkiye")
+        self.assertEqual(place_info("Ankara, T\u00fcrkiye")["region"], "Europe (non-EU)")
+        self.assertEqual(place_info("Hong Kong")["country"], "Hong Kong SAR")
+        self.assertEqual(place_info("Macau")["country"], "Macao SAR")
+        self.assertNotIn("China", countries("Hong Kong"))
+        self.assertEqual(place_info("Atlanta, Georgia")["country"], "United States")
+        self.assertEqual(place_info("Tbilisi, Georgia")["country"], "Georgia")
+        self.assertEqual(place_info("Lebanon, New Hampshire")["country"], "United States")
+        self.assertEqual(place_info("Beirut, Lebanon")["region"], "Middle East")
+        self.assertEqual(place_info("Port Moresby, Papua New Guinea")["country"], "Papua New Guinea")
+        self.assertEqual(place_info("Juba, South Sudan")["country"], "South Sudan")
+        self.assertEqual(place_info("Remote - EMEA")["region"], "Europe, Middle East & Africa")
+        self.assertEqual(region_of("Thailand"), "Southeast Asia")
+        self.assertEqual(region_of("India"), "South & Central Asia")
+        self.assertEqual(region_of("Australia"), "Oceania")
+        for old, new in (("Turkey", "T\u00fcrkiye"), ("turkiye", "T\u00fcrkiye"), ("Hong Kong", "Hong Kong SAR"), ("UK", "United Kingdom")):
+            self.assertEqual(canonical_country(old), new)
+
 
 class TestDiagnose(unittest.TestCase):
     def run_one(self, url, browser=False):

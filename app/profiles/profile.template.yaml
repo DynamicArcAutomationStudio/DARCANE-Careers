@@ -64,7 +64,7 @@ unrestricted_hints:
   - international
   - any location
 
-# Country names: any case, and common short forms (UK, USA, UAE, Holland, Czech Republic, Korea) work.
+# Country names: any case, and common short forms (UK, USA, UAE, Holland, Czech Republic, Korea, Turkey, Hong Kong) work.
 # A name that isn't recognised prints a WARNING when DArcane Careers runs. Setup checks names for you.
 countries_favored: []         # on-site jobs here score fully on location
 countries_excluded: []        # jobs located only here score 20 or less and drop out of the tracker

@@ -84,6 +84,14 @@ class ListEditing(unittest.TestCase):
         self.assertIn("'Narnia' is not a country", io.text)
         self.assertIn("Did you mean: Germany", io.text)
 
+    def test_leaving_out_china_mentions_hong_kong_and_macao(self):
+        io = Scripted(["china", ""])
+        prof = sw.new_profile()
+        with mock.patch.object(sw, "SECTIONS", [("x", "X", [sw.Field("countries_excluded", "list", "Out", "", countries=True)])]):
+            sw.run_section(io, prof, "x", Path(tempfile.gettempdir()))
+        self.assertEqual(list(prof["countries_excluded"]), ["China"])
+        self.assertIn("Hong Kong SAR and Macao SAR are separate from China", io.text)
+
     def test_country_names_match_engine(self):
         import geo
         for typed in ("uk", "UNITED KINGDOM", "deutschland", "Portugal"):
