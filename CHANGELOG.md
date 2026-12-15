@@ -8,7 +8,8 @@ All notable changes are listed here. Versions follow [semantic versioning](https
   the browser engine. The packaged app looked for the engine inside its program folder, while the download put it in
   the usual per-user folder (`%LOCALAPPDATA%\ms-playwright`). Both now use the per-user folder, so the engine also
   survives upgrades.
-- User guide: where the browser engine is kept, and how to remove it.
+- User guide: where the browser engine is kept, and how to remove it; how to run commands with the Windows setup
+  program (full path, in quotes); the Edge "Keep anyway" steps and screenshots as they appear on Windows 11.
 
 ## [0.2.1] - 2026-12-15
 

@@ -55,17 +55,21 @@ Your home folder is the folder named after your user account. For example, for a
 1. Go to the project's **Releases** page on GitHub and download `DArcane-Careers-Setup-<version>.exe`.
 
 2. **Your browser may warn you** that the file "isn't commonly downloaded". This happens with any new program that
-   few people have downloaded yet. In Microsoft Edge, select **…** next to the warning, then **Keep**, then
-   **Show more**, then **Keep anyway**.
+   few people have downloaded yet. In Microsoft Edge:
 
-   ![Browser download warning](images/win-edge-download.png)
+   - In the **Downloads** list, select **…** next to the file, then **Keep**.
 
-3. Double-click the downloaded file. Windows may show a blue box titled **Windows protected your PC**.
+     ![Browser download warning](images/win-edge-download.png)
+
+   - A box opens: *Make sure you trust … before you open it*. Select the arrow beside **Delete**, then **Keep anyway**.
+
+     ![Keep anyway](images/win-edge-keep-anyway.png)
+
+3. Double-click the downloaded file. Windows may also show a blue box titled **Windows protected your PC**
+   (often it doesn't, once Edge has kept the file).
    This is Microsoft Defender SmartScreen. It appears because the installer is not code-signed, which costs money
    every year that a free project doesn't have. Select **More info**, check that the app name is the DArcane Careers setup file,
    then select **Run anyway**.
-
-   ![Windows protected your PC](images/win-smartscreen.png)
 
    If you want to be sure the file is genuine, compare its checksum with the release's `SHA256SUMS.txt`.
    In PowerShell: `Get-FileHash .\DArcane-Careers-Setup-<version>.exe`
@@ -93,8 +97,6 @@ You can also type **darcane** in the Start menu search box to find them.
 **If Windows blocks it completely:** on company PCs you may see *"This app has been blocked by your system administrator"*
 or *"Your organization used App Control for Business to block this app"*. There is no button to get past these, and you
 should not try. Use the [Windows script installer](#windows-script-installer) instead, or ask your IT team.
-
-![Blocked by your organization](images/win-blocked-by-policy.png)
 
 ## Windows script installer
 
@@ -127,8 +129,6 @@ The script installer adds the same Start menu items as the setup program, except
 | *A private environment could not run on this PC* | Company security blocks programs in your user folders | Nothing. The installer switches to another method by itself |
 | *This program is blocked by group policy* | Company security blocks Python itself | Ask your IT team; DArcane Careers cannot run without Python |
 | Errors mentioning *SSL*, *certificate* or *proxy* | A company network is inspecting web traffic | Try from a home network, or ask IT for the proxy settings for Python's pip |
-
-![PowerShell script blocking message](images/win-execution-policy.png)
 
 ## macOS
 
@@ -445,6 +445,19 @@ Run `darcane --help` or `darcane <command> --help` for the full list.
 | `darcane init` | Create an empty sites.xlsx template |
 
 Global options: `--profile <path>`, `--pause` (wait for Enter before closing), `--version`.
+
+**On Windows with the setup program** there is no `darcane` command: use the program's full path instead.
+The quotes are needed because the folder name has a space in it. In PowerShell:
+
+```powershell
+& "$env:LOCALAPPDATA\Programs\DArcane Careers\DarcaneCareers.exe" rescore
+```
+
+In Command Prompt:
+
+```bat
+"%LOCALAPPDATA%\Programs\DArcane Careers\DarcaneCareers.exe" rescore
+```
 
 ## profile.yaml
 
