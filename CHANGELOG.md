@@ -2,6 +2,14 @@
 
 All notable changes are listed here. Versions follow [semantic versioning](https://semver.org/).
 
+## [0.2.2] - 2026-12-15
+
+- Windows setup program: sites of Type `playwright` failed with "Executable doesn't exist", even after downloading
+  the browser engine. The packaged app looked for the engine inside its program folder, while the download put it in
+  the usual per-user folder (`%LOCALAPPDATA%\ms-playwright`). Both now use the per-user folder, so the engine also
+  survives upgrades.
+- User guide: where the browser engine is kept, and how to remove it.
+
 ## [0.2.1] - 2026-12-15
 
 Fixes from the first Windows 11 test of the Setup window.

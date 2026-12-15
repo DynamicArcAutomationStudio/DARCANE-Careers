@@ -367,6 +367,10 @@ Run the installer for the new version. Your files are kept.
 
 Uninstalling removes the program, its shortcuts and the daily run. **Your DarcaneCareers folder is kept.** Delete it yourself if you no longer need it.
 
+The browser engine, if you downloaded it, is kept too, because other programs can share it. To free its 150 MB, delete the
+`ms-playwright` folder: `%LOCALAPPDATA%\ms-playwright` on Windows, `~/Library/Caches/ms-playwright` on macOS,
+`~/.cache/ms-playwright` on Linux.
+
 # Troubleshooting
 
 | Problem | What to do |
@@ -385,6 +389,7 @@ Uninstalling removes the program, its shortcuts and the daily run. **Your Darcan
 | **Setup asks questions in a terminal instead of opening a window** | Your Python has no Tk. Windows: reinstall Python from python.org with *tcl/tk and IDLE* ticked. Mac (Homebrew): `brew install python-tk`. Ubuntu or Debian: `sudo apt install python3-tk`. Then run the installer again. |
 | **Setup shows "Something went wrong"** | The details are in `logs/setup-errors.log`. Please include them in a GitHub issue. |
 | **Browser-type sites fail on Linux** | Install the browser's system libraries; see [Linux](#linux). |
+| **A site fails with "Executable doesn't exist"** | The browser engine isn't downloaded. Open Setup, step 11, and click **Download the browser engine**, or run `darcane browser-install`. (Before 0.2.2, the Windows setup program looked in the wrong folder even after the download.) |
 
 If you're still stuck, open an issue on GitHub (see [Getting help](#getting-help)) and include the last lines of `logs/jobhunt.log`.
 Remove anything personal first.

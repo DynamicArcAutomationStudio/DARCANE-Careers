@@ -109,6 +109,26 @@ class ListEditing(unittest.TestCase):
     def test_int_validation(self):
         self.assertEqual(sw.edit_int(Scripted(["abc", "-1", "12"]), "Value", 0, minimum=0), 12)
 
+    def test_packaged_app_uses_the_usual_browser_folder(self):
+        import browser
+        import paths
+        with mock.patch.dict(os.environ, {}, clear=False), mock.patch.object(paths, "frozen", lambda: True):
+            os.environ.pop("PLAYWRIGHT_BROWSERS_PATH", None)
+            paths.use_shared_browsers()
+            self.assertEqual(os.environ["PLAYWRIGHT_BROWSERS_PATH"], str(paths.browsers_dir()))
+            self.assertTrue(str(paths.browsers_dir()).endswith("ms-playwright"))
+            tmp = Path(tempfile.mkdtemp())
+            (tmp / "chromium-1234").mkdir()
+            os.environ["PLAYWRIGHT_BROWSERS_PATH"] = str(tmp)
+            paths.use_shared_browsers()  # a folder the user chose is kept
+            self.assertEqual(os.environ["PLAYWRIGHT_BROWSERS_PATH"], str(tmp))
+            self.assertTrue(browser.downloaded())
+            shutil.rmtree(tmp)
+        with mock.patch.dict(os.environ, {}, clear=False), mock.patch.object(paths, "frozen", lambda: False):
+            os.environ.pop("PLAYWRIGHT_BROWSERS_PATH", None)
+            paths.use_shared_browsers()  # running from source: Playwright's own rules apply
+            self.assertNotIn("PLAYWRIGHT_BROWSERS_PATH", os.environ)
+
     def test_time_parsing(self):
         self.assertEqual(scheduler.parse_time("7:30pm"), (19, 30))
         self.assertEqual(scheduler.parse_time("0730"), (7, 30))
