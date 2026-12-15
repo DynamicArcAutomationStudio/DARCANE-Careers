@@ -36,6 +36,23 @@ def default_profile():
     return data_dir() / "profile.yaml"
 
 
+def browsers_dir():
+    """Where the browser engine (Chromium, about 150 MB) is kept: Playwright's usual folder for this user.
+    It sits outside the program folder, so it survives upgrades and is shared with other Playwright tools."""
+    if sys.platform.startswith("win"):
+        return Path(os.environ.get("LOCALAPPDATA") or Path.home() / "AppData" / "Local") / "ms-playwright"
+    if sys.platform == "darwin":
+        return Path.home() / "Library" / "Caches" / "ms-playwright"
+    return Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / "ms-playwright"
+
+
+def use_shared_browsers():
+    """In the packaged app, Playwright looks for the browser engine inside the program folder, while
+    'browser-install' downloads it to the usual folder. Point both at the usual folder."""
+    if frozen() and not os.environ.get("PLAYWRIGHT_BROWSERS_PATH"):
+        os.environ["PLAYWRIGHT_BROWSERS_PATH"] = str(browsers_dir())
+
+
 def setup_app():
     """True in the windowed DarcaneCareersSetup.exe that the Windows installer adds."""
     return frozen() and Path(sys.executable).stem.lower().endswith("setup")

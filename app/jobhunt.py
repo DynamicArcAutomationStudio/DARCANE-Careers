@@ -18,7 +18,7 @@ import scoring
 import xlsxio
 from store import Store, job_id, now
 
-__version__ = "0.2.1"
+__version__ = "0.2.2"
 BASE = Path(__file__).resolve().parent
 LOG_FH = None
 
@@ -475,6 +475,7 @@ def main():
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     except Exception:
         pass
+    paths.use_shared_browsers()
     ap = argparse.ArgumentParser(prog="darcane", description="Find jobs on company career sites and rank them for you.")
     ap.add_argument("--profile", default=str(paths.default_profile()), help="path to profile.yaml (default: %(default)s)")
     ap.add_argument("--version", action="version", version=f"DArcane Careers {__version__}")

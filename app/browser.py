@@ -27,15 +27,9 @@ def installed():
 
 def downloaded():
     """Quick check, without starting Playwright: is a Chromium build in Playwright's download folder?"""
+    import paths
     custom = os.environ.get("PLAYWRIGHT_BROWSERS_PATH", "").strip()
-    if custom and custom != "0":
-        folder = Path(custom)
-    elif sys.platform.startswith("win"):
-        folder = Path(os.environ.get("LOCALAPPDATA", Path.home() / "AppData" / "Local")) / "ms-playwright"
-    elif sys.platform == "darwin":
-        folder = Path.home() / "Library" / "Caches" / "ms-playwright"
-    else:
-        folder = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "ms-playwright"
+    folder = Path(custom) if custom and custom != "0" else paths.browsers_dir()
     return folder.is_dir() and any(folder.glob("chromium*"))
 
 
