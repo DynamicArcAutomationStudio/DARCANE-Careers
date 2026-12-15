@@ -61,8 +61,7 @@ Your home folder is the folder named after your user account. For example, for a
 
      ![Browser download warning](images/win-edge-download.png)
 
-   - A box opens: *Make sure you trust DArcane-Careers-Setup-<version>.exe before you open it*. Select the arrow
-     beside **Delete**, then **Keep anyway**.
+   - A box opens: *Make sure you trust … before you open it*. Select the arrow beside **Delete**, then **Keep anyway**.
 
      ![Keep anyway](images/win-edge-keep-anyway.png)
 
