@@ -1,6 +1,7 @@
 """The browser engine (Chromium, through Playwright) that reads career sites built
 entirely in JavaScript. Only sites with Type = playwright need it. About 150 MB, downloaded once.
 """
+import os
 import sys
 from pathlib import Path
 
@@ -22,6 +23,20 @@ def installed():
             return Path(p.chromium.executable_path).exists()
     except Exception:
         return False
+
+
+def downloaded():
+    """Quick check, without starting Playwright: is a Chromium build in Playwright's download folder?"""
+    custom = os.environ.get("PLAYWRIGHT_BROWSERS_PATH", "").strip()
+    if custom and custom != "0":
+        folder = Path(custom)
+    elif sys.platform.startswith("win"):
+        folder = Path(os.environ.get("LOCALAPPDATA", Path.home() / "AppData" / "Local")) / "ms-playwright"
+    elif sys.platform == "darwin":
+        folder = Path.home() / "Library" / "Caches" / "ms-playwright"
+    else:
+        folder = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "ms-playwright"
+    return folder.is_dir() and any(folder.glob("chromium*"))
 
 
 def install():

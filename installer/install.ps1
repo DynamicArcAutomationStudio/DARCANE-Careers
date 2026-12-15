@@ -160,7 +160,20 @@ function Add-Shortcut([string]$Name, [string]$Target, [string]$Arguments, [strin
     $lnk.Save()
 }
 $script = Join-Path $AppDir "jobhunt.py"
-Add-Shortcut "DArcane Careers Setup" $RunPython "`"$script`" --pause setup" "Change what DArcane Careers looks for"
+# Setup opens a window, so it starts with pythonw.exe (no console) when this Python can show windows (Tk).
+$RunPythonW = Join-Path (Split-Path $RunPython) "pythonw.exe"
+$hasTk = $false
+try {
+    & $RunPython -c "import importlib.util, sys; sys.exit(0 if importlib.util.find_spec('_tkinter') else 1)"
+    $hasTk = ($LASTEXITCODE -eq 0)
+} catch { }
+if ($hasTk -and (Test-Path $RunPythonW)) {
+    Add-Shortcut "DArcane Careers Setup" $RunPythonW "`"$script`" setup" "Change what DArcane Careers looks for"
+} else {
+    Say "This Python has no Tk, so Setup will ask its questions in a console window."
+    Say "For the Setup window, reinstall Python from python.org with 'tcl/tk and IDLE' ticked."
+    Add-Shortcut "DArcane Careers Setup" $RunPython "`"$script`" --pause setup" "Change what DArcane Careers looks for"
+}
 Add-Shortcut "DArcane Careers Run now" $RunPython "`"$script`" --pause run" "Check all career sites now"
 Add-Shortcut "My DArcane Careers files" "$env:WINDIR\explorer.exe" "`"$DataDir`"" "Your tracker, sites list and settings"
 Add-Shortcut "Uninstall DArcane Careers" "powershell.exe" "-NoProfile -ExecutionPolicy Bypass -File `"$(Join-Path $AppRoot 'uninstall.ps1')`"" "Remove the program (keeps your files)"

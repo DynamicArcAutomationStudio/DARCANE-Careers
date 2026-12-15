@@ -38,14 +38,14 @@ Source: "..\dist\DarcaneCareers\*"; DestDir: "{app}"; Flags: ignoreversion recur
 Source: "..\dist\docs\DArcane-Careers-User-Guide.pdf"; DestDir: "{app}\docs"; Flags: ignoreversion skipifsourcedoesntexist
 
 [Icons]
-Name: "{group}\DArcane Careers Setup"; Filename: "{app}\DarcaneCareers.exe"; Parameters: "--pause setup"; WorkingDir: "{%USERPROFILE}\DarcaneCareers"; Comment: "Change what DArcane Careers looks for"
+Name: "{group}\DArcane Careers Setup"; Filename: "{app}\DarcaneCareersSetup.exe"; WorkingDir: "{%USERPROFILE}\DarcaneCareers"; Comment: "Change what DArcane Careers looks for"
 Name: "{group}\DArcane Careers Run now"; Filename: "{app}\DarcaneCareers.exe"; Parameters: "--pause run"; WorkingDir: "{%USERPROFILE}\DarcaneCareers"; Comment: "Check all career sites now"
 Name: "{group}\My DArcane Careers files"; Filename: "{%USERPROFILE}\DarcaneCareers"; Comment: "Your tracker, sites list and settings"
 Name: "{group}\DArcane Careers User Guide"; Filename: "{app}\docs\DArcane-Careers-User-Guide.pdf"; Check: GuideExists
 Name: "{group}\Uninstall DArcane Careers"; Filename: "{uninstallexe}"
 
 [Run]
-Filename: "{app}\DarcaneCareers.exe"; Parameters: "--pause setup"; Description: "Start DArcane Careers Setup now"; Flags: postinstall nowait skipifsilent
+Filename: "{app}\DarcaneCareersSetup.exe"; Description: "Start DArcane Careers Setup now"; Flags: postinstall nowait skipifsilent
 
 [UninstallRun]
 ; Remove the daily task. Your files in %USERPROFILE%\DarcaneCareers are kept.

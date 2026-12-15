@@ -63,6 +63,15 @@ class ListEditing(unittest.TestCase):
     def test_clear(self):
         self.assertEqual(sw.edit_list(Scripted(["clear", "x", ""]), ["a", "b"]), ["x"])
 
+    def test_remove_several_numbers_however_typed(self):
+        for typed in ("-2,5", "-2,-5", "-2, 5", "-2 5", "-2 -5", "-5,2"):
+            self.assertEqual(sw.edit_list(Scripted([typed, ""]), ["a", "b", "c", "d", "e"]), ["a", "c", "d"], typed)
+        self.assertEqual(sw.edit_list(Scripted(["-4-2", ""]), ["a", "b", "c", "d", "e"]), ["a", "e"])
+
+    def test_spaces_and_stray_marks_are_tidied(self):
+        io = Scripted(["Data Analyst,  Pricing   Analyst ,, ,- Ops Lead, * .NET Developer, C++", ""])
+        self.assertEqual(sw.edit_list(io, []), ["Data Analyst", "Pricing Analyst", "Ops Lead", ".NET Developer", "C++"])
+
     def test_map(self):
         io = Scripted(["Japan=5, portugal=10", "-japan", "spain=lots", ""])
         self.assertEqual(sw.edit_map(io, {"portugal": 8}), {"portugal": 10})

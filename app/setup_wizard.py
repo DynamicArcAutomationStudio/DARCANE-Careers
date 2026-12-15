@@ -4,6 +4,7 @@ Run it as often as you like. Every question shows your current answer, and press
 Enter keeps it, so you only change what you need to. Nothing is saved until you choose
 Save, and the previous profile is backed up first.
 """
+import re
 import shutil
 import sys
 from datetime import datetime
@@ -168,11 +169,28 @@ def dump(prof):
 def new_profile(preset_file=None):
     prof = load(paths.resource("profiles", "profile.template.yaml"))
     if preset_file:
-        preset = load(preset_file) or {}
-        for k, v in (preset.get("values") or {}).items():
-            field = next((f for _, _, fs in SECTIONS for f in fs if f.key == (k,)), None)
-            style = field.style if field else "flow"
-            put(prof, (k,), as_seq(list(v), style) if isinstance(v, list) else v)
+        apply_preset(prof, preset_file)
+    return prof
+
+
+PRESET_SECTIONS = ("titles", "level", "skills", "workday")  # what "start again from a career type" replaces
+
+
+def apply_preset(prof, preset_file, reset=False):
+    """Copy a preset's starting answers into a profile. Settings the preset does not mention are kept,
+    unless reset is True: then titles, levels, skills and search words go back to the template first."""
+    if reset:
+        template = load(paths.resource("profiles", "profile.template.yaml"))
+        for name, _, fields in SECTIONS:
+            if name in PRESET_SECTIONS:
+                for f in fields:
+                    put(prof, f.key, get(template, f.key))
+        put(prof, ("it_audit_contributor",), get(template, ("it_audit_contributor",), False))
+    preset = load(preset_file) or {}
+    for k, v in (preset.get("values") or {}).items():
+        field = next((f for _, _, fs in SECTIONS for f in fs if f.key == (k,)), None)
+        style = field.style if field else "flow"
+        put(prof, (k,), as_seq(list(v), style) if isinstance(v, list) else v)
     return prof
 
 
@@ -183,6 +201,10 @@ def presets():
         out.append((name, p))
     out.sort(key=lambda t: t[1].stem == "blank")  # "start from scratch" last
     return out
+
+
+def preset_description(preset_file):
+    return str((load(preset_file) or {}).get("description", "") or "")
 
 
 def backup(path, keep=20):
@@ -207,18 +229,39 @@ def save(prof, path):
 
 
 # --------------------------------------------------------------------------- editors for each kind of answer
+_LEAD = re.compile(r"^[^\w.]+|^\.+(?![A-Za-z])")
+
+
+def clean_item(text):
+    """One list entry as typed -> tidy text: spaces squeezed, stray leading marks removed.
+    '  -  Pricing   Analyst ' -> 'Pricing Analyst'. '.NET', 'C++' and 'C#' are kept as they are."""
+    text = " ".join(str(text or "").split())
+    prev = None
+    while text and text != prev:
+        prev = text
+        text = _LEAD.sub("", text).strip()
+    return text
+
+
 def _split(text):
-    return [p.strip() for p in text.replace(";", ",").split(",") if p.strip()]
+    out = []
+    for p in text.replace(";", ",").split(","):
+        item = clean_item(p)
+        if item:
+            out.append(item)
+    return out
 
 
 def _numbers(spec, n):
-    """'3, 5-7' -> {2, 4, 5, 6} (zero-based), ignoring anything out of range."""
+    """Item numbers -> zero-based positions, ignoring anything out of range.
+    '3, 5-7' -> {2, 4, 5, 6}. '2,-5', '2 5' and '2, -5' all mean items 2 and 5."""
     out = set()
-    for part in _split(spec):
-        if "-" in part:
-            a, _, b = part.partition("-")
-            if a.strip().isdigit() and b.strip().isdigit():
-                out.update(range(int(a) - 1, int(b)))
+    for part in re.split(r"[\s,;]+", spec or ""):
+        part = part.lstrip("-")
+        m = re.fullmatch(r"(\d+)-(\d+)", part)
+        if m:
+            a, b = sorted((int(m.group(1)), int(m.group(2))))
+            out.update(range(a - 1, b))
         elif part.isdigit():
             out.add(int(part) - 1)
     return {i for i in out if 0 <= i < n}
@@ -234,8 +277,10 @@ def show_list(io, items, limit=15):
         io.say(f"       ... and {len(items) - limit} more (type ? to see all)")
 
 
-LIST_HELP = ("  Type to add (separate items with commas). -3 or -2-5 removes by number.\n"
-             "  'clear' empties the list, ? shows all of it, Enter on its own when done.")
+LIST_HELP = ("  To add: type items separated by commas, e.g. Data Analyst, Pricing Analyst\n"
+             "  To remove: type - and the numbers. -2,5 removes items 2 and 5. -2-5 removes items 2 to 5.\n"
+             "  'clear' empties the list. ? shows all of it.\n"
+             "  Press Enter on an empty line to go to the next question.")
 
 
 def edit_list(io, items):
@@ -326,7 +371,7 @@ def edit_map(io, mapping):
         if ans.strip() == "??":
             show_countries(io)
             continue
-        for part in _split(ans):
+        for part in [x.strip() for x in ans.replace(";", ",").split(",") if x.strip()]:
             if part.startswith("-"):
                 gone = part[1:].strip().lower()
                 result = {k: v for k, v in result.items() if k.lower() != gone}
@@ -437,21 +482,20 @@ def _warn_if_db_synced(io, data_dir):
 
 
 # --------------------------------------------------------------------------- summary of changes
-def _flat(prof):
+def _flat(prof, fields=None):
     out = {}
-    for _, _, fields in SECTIONS:
-        for f in fields:
-            v = get(prof, f.key)
-            if isinstance(v, list):
-                v = [str(x) for x in v]
-            elif isinstance(v, dict):
-                v = {str(k): v[k] for k in v}
-            out[f.label] = v
+    for f in fields or [f for _, _, fs in SECTIONS for f in fs]:
+        v = get(prof, f.key)
+        if isinstance(v, list):
+            v = [str(x) for x in v]
+        elif isinstance(v, dict):
+            v = {str(k): v[k] for k in v}
+        out[f.label] = v
     return out
 
 
-def changes(before, after):
-    a, b = _flat(before), _flat(after)
+def changes(before, after, fields=None):
+    a, b = _flat(before, fields), _flat(after, fields)
     lines = []
     for label in b:
         old, new = a.get(label), b[label]

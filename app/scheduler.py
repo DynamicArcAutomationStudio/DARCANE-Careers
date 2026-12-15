@@ -99,7 +99,7 @@ def task_xml(launcher, hour, minute):
 
 
 def _schtasks(*args):
-    return subprocess.run(["schtasks", *args], capture_output=True, text=True, check=False)
+    return subprocess.run(["schtasks", *args], capture_output=True, text=True, check=False, **paths.no_window())
 
 
 def _win_install(launcher, hour, minute):

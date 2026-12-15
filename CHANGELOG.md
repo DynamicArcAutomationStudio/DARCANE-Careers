@@ -2,6 +2,24 @@
 
 All notable changes are listed here. Versions follow [semantic versioning](https://semver.org/).
 
+## [0.2.0] - 2026-12-15
+
+Setup now opens in a window, based on tester feedback on the text version.
+
+- **Setup window** (Windows, macOS, Linux): 11 steps, each headed "Step N of 11" with instructions under it.
+  Back and Next on every step, and a list of steps on the left to jump to any of them.
+- One box per job title, skill or word. Tick boxes and **Remove ticked** to remove items. Enter adds another box.
+- Countries are picked region by region, with **Tick every country** for "everywhere except a few".
+  Regions are spelled out: North America, Latin America, European Union, Europe (non-EU), Middle East, Africa,
+  South & Central Asia, Southeast Asia, East Asia and Oceania (`app/country_regions.json`).
+- On-screen explanations of how skills and levels score, and of remote versus work-from-anywhere jobs.
+- Sites list step: Open in Excel, Check the list, and add one site, with every instruction on screen.
+- Starting again from a career type replaces titles, levels, skills and search words, and keeps everything else.
+- Windows setup program: a separate `DarcaneCareersSetup.exe` opens the Setup window without a console window.
+- The text Setup stays for computers without a screen (`darcane setup --text`). Fixed: `-2,-5` and `-2 5` now remove
+  items 2 and 5 (before, only 2 or nothing), and extra spaces and stray leading marks are tidied away.
+- User guide: the Setup chapter is rewritten for the window, with new screenshots.
+
 ## [0.1.0] - 2026-12-15
 
 First public release.

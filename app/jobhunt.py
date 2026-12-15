@@ -18,7 +18,7 @@ import scoring
 import xlsxio
 from store import Store, job_id, now
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 BASE = Path(__file__).resolve().parent
 LOG_FH = None
 
@@ -406,6 +406,15 @@ def cmd_init(args):
 
 
 def cmd_setup(args):
+    """The windowed Setup when this computer can show one; the text version otherwise or with --text."""
+    if not getattr(args, "text", False):
+        try:
+            import setup_gui
+            if setup_gui.can_open():
+                args.windowed = True
+                return setup_gui.main(args.profile)
+        except ImportError:  # Python without Tk (on Linux: sudo apt install python3-tk)
+            pass
     import setup_wizard
     return setup_wizard.main(args.profile)
 
@@ -471,7 +480,8 @@ def main():
     ap.add_argument("--version", action="version", version=f"DArcane Careers {__version__}")
     ap.add_argument("--pause", action="store_true", help="wait for Enter before closing (used by shortcuts)")
     sub = ap.add_subparsers(dest="cmd")
-    sub.add_parser("setup", help="create or change your preferences (the default when no command is given)")
+    su = sub.add_parser("setup", help="create or change your preferences (the default when no command is given)")
+    su.add_argument("--text", action="store_true", help="answer the questions in this window instead of opening the Setup window")
     sub.add_parser("init", help="create the sites.xlsx template")
     r = sub.add_parser("run", help="poll -> score -> export (the daily command)")
     r.add_argument("--batch", type=int, help="poll only this many sites (oldest-polled first)")
@@ -502,11 +512,11 @@ def main():
     sc.add_argument("action", choices=["on", "off", "status"], nargs="?", default="status")
     sc.add_argument("time", nargs="?", help="time of day for 'on', e.g. 07:30")
     sub.add_parser("browser-install", help="download the browser engine for JavaScript-only sites")
-    args = ap.parse_args()
+    args = ap.parse_args(["setup"] if paths.setup_app() else None)  # DarcaneCareersSetup.exe only ever opens Setup
     cmds = {"init": cmd_init, "run": cmd_run, "rescore": cmd_rescore, "check": cmd_check, "diagnose": cmd_diagnose,
             "discover": cmd_discover, "dump": cmd_dump, "setup": cmd_setup, "sites": cmd_sites,
             "schedule": cmd_schedule, "browser-install": cmd_browser}
-    pause = args.pause or (args.cmd is None and paths.frozen())  # started from a shortcut or by double-click
+    pause = (args.pause or (args.cmd is None and paths.frozen())) and not paths.setup_app()  # a shortcut or a double-click
     try:
         return cmds[args.cmd or "setup"](args)
     except KeyboardInterrupt:
@@ -518,7 +528,7 @@ def main():
             return 1
         raise
     finally:
-        if pause:
+        if pause and not getattr(args, "windowed", False):  # the Setup window has its own Close button
             try:
                 input("\nPress Enter to close...")
             except EOFError:

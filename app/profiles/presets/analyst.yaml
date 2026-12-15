@@ -1,6 +1,7 @@
 # Starting point for supply chain, data, pricing and business-intelligence analyst roles,
 # plus administrative and coordinator roles. Everything here can be changed in DArcane Careers Setup.
 name: Supply chain, data and pricing analyst (plus admin and coordinator)
+description: Supply chain, data, pricing, procurement and business-intelligence analyst roles, plus admin and coordinator roles.
 values:
   target_titles:
     - Supply Chain Analyst

@@ -86,3 +86,14 @@ jobs:
       - run: pyinstaller --noconfirm installer/darcane.spec
       - name: Packaged app starts
         run: dist\DarcaneCareers\DarcaneCareers.exe --version
+      - name: Packaged Setup window opens
+        shell: pwsh
+        env:
+          DARCANE_SETUP_SMOKE: "1"
+          DARCANE_HOME: ${{ runner.temp }}\darcane-home
+        run: |
+          $out = & dist\DarcaneCareers\DarcaneCareers.exe setup | Out-String
+          if ($out -notmatch "Setup window opened") { throw "The Setup window did not open: $out" }
+          Start-Process -FilePath dist\DarcaneCareers\DarcaneCareersSetup.exe -Wait
+          $log = Get-Content "$env:DARCANE_HOME\logs\setup.log" -Raw
+          if ($log -notmatch "Setup window opened") { throw "DarcaneCareersSetup.exe did not open its window: $log" }
