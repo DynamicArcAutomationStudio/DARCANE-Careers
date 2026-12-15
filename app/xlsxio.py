@@ -20,7 +20,7 @@ HEAD_FONT = Font(bold=True, color="FFFFFF")
 # (header, db column, width)
 JOB_COLS = [
     ("Score", "_score", 7), ("Status", "status", 14), ("Company", "company", 24), ("Title", "title", 48),
-    ("Region", "_region", 8), ("Country", "_country", 16), ("City", "_city", 18), ("Remote", "_remote", 8),
+    ("Region", "_region", 22), ("Country", "_country", 16), ("City", "_city", 18), ("Remote", "_remote", 8),
     ("Flags", "_flags", 24), ("Link", "url", 34), ("Posted", "posted", 11), ("First Seen", "first_seen", 11),
     ("Applied Date", "applied_date", 12), ("Follow-up", "followup", 12), ("Contact", "contact", 18), ("Notes", "notes", 40),
     ("Job ID", "id", 20),

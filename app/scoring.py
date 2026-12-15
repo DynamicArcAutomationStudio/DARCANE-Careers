@@ -20,22 +20,13 @@ def term_re(term):
     return re.compile(r"(?<![a-z0-9])" + body + ("" if stem else r"(?![a-z0-9])"))
 
 
-_ALIASES = {"uk": "United Kingdom", "gb": "United Kingdom", "great britain": "United Kingdom",
-            "usa": "United States", "us": "United States", "u.s.": "United States",
-            "america": "United States", "uae": "United Arab Emirates", "holland": "Netherlands",
-            "czech republic": "Czechia", "korea": "South Korea"}
-
-
 def _canon(name):
-    """Match a country name from profile.yaml to geo.py's spelling (case-insensitive, common aliases)."""
-    from geo import GEO
+    """Match a country name from profile.yaml to geo.py's spelling (case, accents and common aliases: UK, USA, Turkey, Hong Kong ...)."""
+    from geo import canonical_country
     n = str(name).strip()
-    low = n.lower()
-    for c in GEO:
-        if c.lower() == low:
-            return c
-    if low in _ALIASES and _ALIASES[low] in GEO:
-        return _ALIASES[low]
+    c = canonical_country(n)
+    if c:
+        return c
     print(f"WARNING: country '{n}' in profile.yaml is not recognised (check spelling)")
     return n
 

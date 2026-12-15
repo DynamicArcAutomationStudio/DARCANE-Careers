@@ -63,7 +63,6 @@ python app/jobhunt.py setup
 | `app/xlsxio.py` | Reading `sites.xlsx`, writing `jobs.xlsx`, keeping users' tracking edits |
 | `app/setup_gui.py` | DArcane Careers Setup window (Tk) |
 | `app/setup_wizard.py` | Profile loading and saving, and the text version of Setup |
-| `app/country_regions.json` | Which region each country is in, for the Setup window |
 | `app/sitetool.py`, `app/scheduler.py`, `app/browser.py` | Sites list, daily run, browser engine |
 | `app/profiles/` | The profile template and the starting points offered in Setup |
 | `installer/` | Windows and macOS/Linux installers, the packaged-app recipe, the Inno Setup script |

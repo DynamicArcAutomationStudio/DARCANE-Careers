@@ -14,7 +14,6 @@ a = Analysis(
         (os.path.join(APP, "profiles"), "profiles"),
         (os.path.join(APP, "starter"), "starter"),
         (os.path.join(APP, "adecco_regions.json"), "."),  # Adecco country requests; adapters.py reads it from its own folder
-        (os.path.join(APP, "country_regions.json"), "."),  # which region each country is in, for the Setup window
         (os.path.join(ROOT, "LICENSE"), "."),
         *collect_data_files("playwright"),  # Playwright's driver, needed to download and run the browser engine
     ],
