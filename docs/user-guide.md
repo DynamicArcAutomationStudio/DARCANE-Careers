@@ -141,7 +141,8 @@ The script installer adds the same Start menu items as the setup program, except
 4. DArcane Careers Setup starts when the install is done.
 
 You'll find **DArcane Careers Setup** and **DArcane Careers Run now** in **Applications → DArcane Careers** in your home folder. Double-click them.
-They open in Terminal. The `darcane` command is in `~/.local/bin`.
+They open in Terminal; Setup then opens its own window. The `darcane` command is in `~/.local/bin`.
+If Setup asks its questions in Terminal instead of opening a window, your Python has no Tk; see [Troubleshooting](#troubleshooting).
 
 On a Mac, the daily run only happens if the Mac is awake at that time.
 
@@ -150,8 +151,10 @@ On a Mac, the daily run only happens if the Mac is awake at that time.
 1. Install Python and its environment tool. On Ubuntu or Debian:
 
    ```sh
-   sudo apt install python3 python3-venv
+   sudo apt install python3 python3-venv python3-tk
    ```
+
+   `python3-tk` lets Setup open a window. Without it, Setup asks its questions in the terminal.
 
 2. Download `darcane-careers-<version>.zip` from **Releases**, unzip it, and in a terminal run `sh installer/install.sh` from that folder.
 3. **DArcane Careers Setup** and **DArcane Careers Run now** appear in your applications menu. The command is `~/.local/bin/darcane`.
@@ -170,73 +173,69 @@ The commands are in the project's README. They download and run the same install
 # Setting up DArcane Careers
 
 DArcane Careers Setup asks what you are looking for and writes your answers to `profile.yaml` in your DarcaneCareers folder.
+It opens in a window with 11 steps. Open it again whenever you want to change something.
 
-## How to answer
+![The first step of DArcane Careers Setup](images/setup-start.png)
 
-- Each question shows what you have now. **Press Enter to keep it.**
-- For yes/no questions, the capital letter is the default: `[Y/n]` means Enter = yes.
-- **Lists** (titles, skills, countries) are shown numbered:
+## Moving around
 
-| Type | Does |
+- The top of each step says where you are, for example **Step 2 of 11: Job titles**. The blue lines under it say what to do.
+- **Next** and **Back** are at the bottom. You can also click any step in the list on the left to jump to it.
+- **Save** keeps your answers. Nothing is written until you click it, and your previous settings are copied to the
+  `backups` folder first. On the last step, **Save and close** does both.
+- If you close the window with changes that aren't saved, Setup asks whether to save them.
+
+**Lists** (job titles, skills, words) have one box per item:
+
+| To | Do this |
 |---|---|
-| `Data Analyst, Pricing Analyst` | Adds both. Separate items with commas |
-| `-3` | Removes item 3 |
-| `-2-5` | Removes items 2 to 5 |
-| `clear` | Empties the list |
-| `?` | Shows the whole list when it is long |
-| Enter on its own | Finished with this list |
+| Add an item | Click **Add**, type in the new box. Press **Enter** to get another box |
+| Change an item | Click in its box and type |
+| Remove items | Tick the box beside each one, then click **Remove ticked** |
 
-![A list question in DArcane Careers Setup](images/setup-list.png)
+Extra spaces and stray marks at the start (such as `-` or `*`) are tidied away when you save. Repeats are removed.
 
-## The first time
+![A list step in DArcane Careers Setup](images/setup-titles.png)
 
-1. **Pick a starting point.** It fills in typical titles, levels and skills, which you then adjust:
-   *IT infrastructure and service management leadership*, *Supply chain, data and pricing analyst*, or *Start from scratch*.
-2. **Answer each section** (described below).
-3. **Sites list:** choose whether to start with the shared list of company career sites. You can add and remove sites at any time.
-4. **Daily run:** choose whether DArcane Careers runs by itself each day, and at what time.
-5. **Browser engine:** a one-time 150 MB download for sites built entirely in JavaScript. Say yes unless your disk is nearly full.
+## The steps
 
-![Choosing a starting point](images/setup-start.png)
-
-## What each section means
-
-| Section | Questions | Tips |
+| Step | What you choose | Tips |
 |---|---|---|
-| **Job titles** | Titles you want; title words | Full titles score highest. Title words give partial credit, so "supply chain" also catches "Supply Chain Planner". |
-| **Level and seniority** | Levels you want; levels that are fine; stretch levels; words that rule a title out | Put "intern" or "sales" in *rule out* to drop those jobs completely. |
-| **Skills and keywords** | Key skills; nice-to-have skills; phrases that cost points | Looked for in the job description. Key skills count double. Each "costs points" phrase found takes 10 points off. |
-| **Location and remote work** | Remote counts?; places that suit you; regions you can't work from; countries to favor or leave out; bonus points | "Regions you can't work from" flags remote jobs limited to, say, the United States. Countries to leave out drop on-site jobs there. Country names are checked: type `??` to see the countries DArcane Careers recognizes. |
-| **Pay** | Minimum salary in USD | The salary floor only applies when a posting states a USD figure. |
-| **Search terms for Workday sites** | Search terms | Workday and Oracle sites have thousands of jobs, so DArcane Careers searches them. Setup suggests terms from your titles. |
-| **Where your tracker is saved** | Folder for jobs.xlsx | Pick a OneDrive, Google Drive or iCloud folder to read it on your phone. See [Your tracker on your phone](#your-tracker-on-your-phone). |
+| **1. Career type** | A starting point: *Supply chain, data and pricing analyst*, *IT infrastructure and service management leadership*, or *Start from scratch* | It fills in typical titles, levels, skills and search words, which you then adjust. Later, you can start again from another career type here: your countries, sites and daily run stay the same. |
+| **2. Job titles** | Titles you want; title words | Full titles score highest. Title words give partial credit, so "supply chain" also catches "Supply Chain Planner". |
+| **3. Level** | Levels you want; levels that are fine; stretch levels; words that rule a title out | Put "intern" or "sales" in *rule out* to drop those jobs completely. |
+| **4. Skills** | Key skills; nice-to-have skills; phrases that cost points | Looked for in the job title and description. A key skill found earns 2 points, a nice-to-have 1. 8 points earn the full skills score. Each "costs points" phrase found takes 10 points off. |
+| **5. Remote and work from anywhere** | Whether remote jobs count; places you can't live or work in; extra points for work-from-anywhere jobs | *Remote* jobs may say where you must live ("Remote - United States"). *Work from anywhere* jobs don't. |
+| **6. Countries you would work in** | Tick countries, region by region | On-site and hybrid jobs there score full location points. For everywhere except a few, click **Tick every country**, then untick the few. |
+| **7. Countries to leave out** | Tick countries | Jobs located only there are left out of your tracker. |
+| **8. Extra points and other places** | Extra points for a country; other place words | For example Portugal +8, or a city such as london. |
+| **9. Pay, search words and tracker** | Minimum salary in USD; search words for Workday and Oracle sites; where jobs.xlsx is saved | The salary floor only applies when a posting states a USD figure. **Fill in from my job titles** suggests search words. A OneDrive, Google Drive or iCloud folder lets you read the tracker on your phone. |
+| **10. Sites list** | Start with the shared list; open it in Excel; check it; add one site | See [Managing your sites list](#managing-your-sites-list). |
+| **11. Daily run and finish** | The time of the daily run; the browser engine | The browser engine is a one-time 150 MB download for sites built entirely in JavaScript. |
 
-## Changing your settings later
+![Choosing countries by region](images/setup-countries.png)
 
-Open **DArcane Careers Setup** again. You get a menu, so you only visit the parts you want to change:
+## Remote or work from anywhere?
 
-```
-What would you like to change?
-   1  Job titles
-   2  Level and seniority
-   3  Skills and keywords
-   4  Location and remote work
-   5  Pay
-   6  Search terms for Workday sites
-   7  Where your tracker is saved
-   8  Sites list (add a site, open in Excel, check)
-   9  Daily automatic run
-  10  Browser engine for JavaScript-only sites
-   A  Go through every question
-   S  Save and finish
-   Q  Quit without saving
-```
+Step 5 asks about two kinds of remote job separately:
 
-When you choose **S**, Setup lists your changes and asks before saving. Your previous settings are copied to the
-`backups` folder first. Setup then offers to **re-rank the jobs you already have**, so the tracker reflects your new
-settings straight away. Close Excel first.
+- **Remote:** you work from home, but the employer says where you must live, for example *Remote - United States*.
+  If you can't work in a place, add it to *Places you can't live or work in*. Remote jobs limited to those places are
+  marked **Region-restricted** and score lower, unless it's a country you ticked in step 6.
+- **Work from anywhere:** remote with no place limit, for example *Remote - worldwide*. You can give these jobs extra points.
 
-![The Setup menu](images/setup-menu.png)
+![Remote and work from anywhere](images/setup-remote.png)
+
+## After you save
+
+If you already have jobs, Setup offers to **re-rank the jobs you already have**, so the tracker reflects your new
+settings straight away. Close Excel first. New matching jobs appear after the next run.
+
+## Setup without a window
+
+On a computer with no screen (for example a Linux server), or with `darcane setup --text`, Setup asks the same
+questions in the terminal instead. Each question shows what you have now: press Enter to keep it. In lists, type items
+separated by commas to add them; type `-2,5` to remove items 2 and 5, or `-2-5` to remove items 2 to 5.
 
 # Using DArcane Careers day to day
 
@@ -298,10 +297,15 @@ but DArcane Careers rewrites them on each run.
 
 ## Managing your sites list
 
-Your list is **sites.xlsx** in your DarcaneCareers folder. Change it in Setup (menu item *Sites list*) or in Excel.
+Your list is **sites.xlsx** in your DarcaneCareers folder. Change it in Setup (step 10, *Sites list*) or in Excel.
 
-**Add a site in Setup:** choose *Add a site*, then paste the address of the page that **lists** the jobs.
-DArcane Careers checks which hiring platform the site uses and adds it.
+**Add a site in Setup:** in step 10, paste the address of the page that **lists** the jobs under *Add one site*,
+check the company name, then click **Check and add**. DArcane Careers checks which hiring platform the site uses and adds it.
+
+**Edit in Excel from Setup:** click **Open in Excel**, make your changes, save the file and close Excel,
+then click **Check the list**.
+
+![The sites list step](images/setup-sites.png)
 
 **Edit in Excel:** each tab is a group of sites (for example Banks or Tech). Columns:
 
@@ -329,7 +333,7 @@ Add local-language titles and title words in Setup if you want those jobs.
 **A site returns no jobs?** Run `darcane diagnose <url>`. It explains what it found and suggests a fix, such as the
 right Type. `darcane check` does the same for every site at once and writes `site_check.xlsx`.
 
-After editing, run **Setup → Sites list → Show problems** to catch typos and duplicates.
+After editing, click **Check the list** in Setup step 10 to catch typos and duplicates.
 
 ## Your tracker on your phone
 
@@ -369,8 +373,10 @@ Uninstalling removes the program, its shortcuts and the daily run. **Your Darcan
 | **A site says it was rate-limited (429)** | The site asked DArcane Careers to slow down. It retries more slowly next run. Nothing to do unless it continues for days. |
 | **Too many jobs I don't want** | Add words to *rule out* in Setup, or raise `min_score_export` in profile.yaml. |
 | **Jobs I expected are missing** | Check the company is in your sites list and enabled; add titles or title words in Setup; for Workday sites, add search terms. |
-| **The daily run didn't happen** | Windows: the PC must be on, or it runs as soon as you start it. Mac: it must be awake at that time. Check `logs/scheduled.log`. Setup → Daily run shows the next run time. |
+| **The daily run didn't happen** | Windows: the PC must be on, or it runs as soon as you start it. Mac: it must be awake at that time. Check `logs/scheduled.log`. Setup step 11 shows the next run time. |
 | **"No profile found"** | Run DArcane Careers Setup first. |
+| **Setup asks questions in a terminal instead of opening a window** | Your Python has no Tk. Windows: reinstall Python from python.org with *tcl/tk and IDLE* ticked. Mac (Homebrew): `brew install python-tk`. Ubuntu or Debian: `sudo apt install python3-tk`. Then run the installer again. |
+| **Setup shows "Something went wrong"** | The details are in `logs/setup-errors.log`. Please include them in a GitHub issue. |
 | **Browser-type sites fail on Linux** | Install the browser's system libraries; see [Linux](#linux). |
 
 If you're still stuck, open an issue on GitHub (see [Getting help](#getting-help)) and include the last lines of `logs/jobhunt.log`.
@@ -402,6 +408,7 @@ data files are read from the folder that holds the profile.
 | `backups/` | Earlier versions of profile.yaml (made by Setup) and of jobs.xlsx (the last 14, made before each run) | Yes |
 | `logs/jobhunt.log` | Detailed log of every run | Read only |
 | `logs/scheduled.log` | Output of the daily run | Read only |
+| `logs/setup.log`, `logs/setup-errors.log` | Messages and errors from the Setup window | Read only |
 | `run_darcane.cmd` / `.sh` | Started by the daily run | Recreated by Setup |
 
 ## Commands
@@ -410,7 +417,7 @@ Run `darcane --help` or `darcane <command> --help` for the full list.
 
 | Command | Options |
 |---|---|
-| `darcane setup` | The default when no command is given |
+| `darcane setup [--text]` | The default when no command is given. Opens the Setup window; `--text` asks the questions in the terminal instead |
 | `darcane run` | `--batch N`: check only N sites, oldest first. `--all`: every site. `--only TEXT`: sites whose name or URL contains TEXT. `--redetect`: re-check each site's platform. `--rescore`: also re-rank stored jobs |
 | `darcane rescore` | Re-rank stored jobs after changing settings. No internet. (A run also re-ranks everything by itself when your scoring settings have changed) |
 | `darcane check [--only TEXT] [--browser]` | Test every site without saving anything; writes `site_check.xlsx` with suggested fixes |

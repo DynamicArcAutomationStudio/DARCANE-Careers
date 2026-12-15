@@ -83,6 +83,7 @@ jobs:
           $setup = Get-ChildItem dist -Filter "DArcane-Careers-Setup-*.exe" | Select-Object -First 1
           Start-Process $setup.FullName -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART" -Wait
           & "$env:LOCALAPPDATA\Programs\DArcane Careers\DarcaneCareers.exe" --version
+          if (-not (Test-Path "$env:LOCALAPPDATA\Programs\DArcane Careers\DarcaneCareersSetup.exe")) { throw "DarcaneCareersSetup.exe was not installed" }
       - uses: actions/upload-artifact@v7
         with:
           name: windows

@@ -36,6 +36,16 @@ def default_profile():
     return data_dir() / "profile.yaml"
 
 
+def setup_app():
+    """True in the windowed DarcaneCareersSetup.exe that the Windows installer adds."""
+    return frozen() and Path(sys.executable).stem.lower().endswith("setup")
+
+
+def no_window():
+    """subprocess flags that stop a console window flashing up when the windowed Setup starts a command."""
+    return {"creationflags": 0x08000000} if sys.platform.startswith("win") else {}  # CREATE_NO_WINDOW
+
+
 def resource(*parts):
     return RESOURCE_DIR.joinpath(*parts)
 
@@ -43,7 +53,10 @@ def resource(*parts):
 def self_command(*args):
     """The command line that starts DArcane Careers itself. Used by the daily schedule and shortcuts."""
     if frozen():
-        return [sys.executable, *args]
+        exe = Path(sys.executable)
+        if exe.stem.lower().endswith("setup"):  # the windowed Setup app: run commands with the console app beside it
+            exe = exe.with_name("DarcaneCareers" + exe.suffix)
+        return [str(exe), *args]
     exe = Path(sys.executable)
     if exe.name.lower() == "pythonw.exe":  # a console is needed to show progress
         exe = exe.with_name("python.exe")

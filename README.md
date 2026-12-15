@@ -14,7 +14,7 @@ notes are kept every time it runs.
 - **Reads the big hiring platforms directly.** Greenhouse, Lever, Ashby, Workday, SmartRecruiters,
   Workable, Recruitee, Oracle Cloud HCM, Eightfold and SAP SuccessFactors, plus ordinary careers pages. A built-in browser engine handles sites made entirely in JavaScript.
 - **Ranks jobs your way.** Titles, level, skills, locations, countries and remote work all count.
-- **No coding.** A question-and-answer setup creates your settings. Run it again any time to change them.
+- **No coding.** A Setup window creates your settings, step by step. Open it again any time to change them.
 - **Runs itself.** Optional daily run on Windows, macOS and Linux.
 
 > Status: early release (0.x). It works well for its author's own search. Expect rough edges, and please report them.
@@ -52,13 +52,13 @@ setup, daily use, every file and setting, and what to do about security warnings
 2. **DArcane Careers Run now** checks every site. The first run takes a while; later runs are faster.
 3. Open **jobs.xlsx** in your DarcaneCareers folder. Best matches are at the top. Fill in Status, Applied Date and Notes as you go.
 
-Changed your mind about something? Run **DArcane Careers Setup** again. Every answer shows what you have now, and Enter keeps it.
+Changed your mind about something? Open **DArcane Careers Setup** again and click the step you want to change.
 
 ## Commands
 
 | Command | What it does |
 |---|---|
-| `darcane setup` | Create or change your preferences, sites list, daily run and browser engine |
+| `darcane setup` | Open the Setup window: preferences, sites list, daily run and browser engine (`--text` for the terminal version) |
 | `darcane run` | Check the career sites, score jobs, update `jobs.xlsx` (`--batch N`, `--all`, `--only TEXT`) |
 | `darcane rescore` | Re-rank the jobs you already have after changing settings. No internet needed |
 | `darcane sites add <url>` | Add a career site; the platform is detected for you |

@@ -127,6 +127,13 @@ exec "$VENV/bin/python" "$APP_DIR/jobhunt.py" "\$@"
 EOF
 chmod +x "$BIN_DIR/darcane"
 
+# The Setup window uses Tk, which some Pythons leave out. Without it, Setup asks its questions in the terminal.
+HAS_TK=0
+if "$VENV/bin/python" -c 'import tkinter' 2>/dev/null; then HAS_TK=1
+elif [ "$OS" = mac ]; then say "Note: this Python has no Tk, so Setup will use the terminal. For the Setup window: brew install python-tk"
+else say "Note: this Python has no Tk, so Setup will use the terminal. For the Setup window: sudo apt install python3-tk (or your system's python3-tkinter package)"
+fi
+
 if [ "$OS" = mac ]; then
     LAUNCH="$HOME/Applications/DArcane Careers"
     mkdir -p "$LAUNCH"
@@ -143,8 +150,13 @@ else
     for pair in "DArcane Careers Setup:setup:Change what DArcane Careers looks for" "DArcane Careers Run now:run:Check all career sites now"; do
         name="${pair%%:*}"; rest="${pair#*:}"; cmd="${rest%%:*}"; desc="${rest#*:}"
         file="$APPS/darcane-careers-$cmd.desktop"
-        printf '[Desktop Entry]\nType=Application\nName=%s\nComment=%s\nExec="%s" --pause %s\nTerminal=true\nCategories=Office;\n' \
-            "$name" "$desc" "$BIN_DIR/darcane" "$cmd" > "$file"
+        if [ "$cmd" = setup ] && [ "$HAS_TK" = 1 ]; then   # the Setup window needs no terminal
+            printf '[Desktop Entry]\nType=Application\nName=%s\nComment=%s\nExec="%s" setup\nTerminal=false\nCategories=Office;\n' \
+                "$name" "$desc" "$BIN_DIR/darcane" > "$file"
+        else
+            printf '[Desktop Entry]\nType=Application\nName=%s\nComment=%s\nExec="%s" --pause %s\nTerminal=true\nCategories=Office;\n' \
+                "$name" "$desc" "$BIN_DIR/darcane" "$cmd" > "$file"
+        fi
     done
     say "Launchers: look for 'DArcane Careers Setup' and 'DArcane Careers Run now' in your applications menu."
 fi

@@ -1,6 +1,7 @@
 # Starting point for IT infrastructure, operations, service delivery and technology-risk
 # leadership roles (team lead to director). Everything here can be changed in DArcane Careers Setup.
 name: IT infrastructure and service management leadership
+description: IT infrastructure, operations, service delivery and technology-risk roles, from team lead to director.
 values:
   target_titles:
   - Infrastructure Manager
