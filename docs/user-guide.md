@@ -86,6 +86,10 @@ The installer adds a **DArcane Careers** folder to your Start menu:
 | DArcane Careers User Guide | This guide |
 | Uninstall DArcane Careers | Removes the program; keeps your files |
 
+You can also type **darcane** in the Start menu search box to find them.
+
+![DArcane Careers in the Start menu](images/win-start-menu.png)
+
 **If Windows blocks it completely:** on company PCs you may see *"This app has been blocked by your system administrator"*
 or *"Your organization used App Control for Business to block this app"*. There is no button to get past these, and you
 should not try. Use the [Windows script installer](#windows-script-installer) instead, or ask your IT team.
@@ -210,7 +214,7 @@ Extra spaces and stray marks at the start (such as `-` or `*`) are tidied away w
 | **7. Countries to leave out** | Tick countries | Jobs located only there are left out of your tracker. Hong Kong SAR and Macao SAR are listed separately from China: tick them too to leave them out. |
 | **8. Extra points and other places** | Extra points for a country; other place words | For example Portugal +8, or a city such as london. |
 | **9. Pay, search words and tracker** | Minimum salary in USD; search words for Workday and Oracle sites; where jobs.xlsx is saved | The salary floor only applies when a posting states a USD figure. **Fill in from my job titles** suggests search words. A OneDrive, Google Drive or iCloud folder lets you read the tracker on your phone. |
-| **10. Sites list** | Start with the shared list; open it in Excel; check it; add one site | See [Managing your sites list](#managing-your-sites-list). |
+| **10. Sites list** | Start with the shared list; open it in Excel; check it; add one site; start over | See [Managing your sites list](#managing-your-sites-list). |
 | **11. Daily run and finish** | The time of the daily run; the browser engine | The browser engine is a one-time 150 MB download for sites built entirely in JavaScript. |
 
 ![Choosing countries by region](images/setup-countries.png)
@@ -304,6 +308,9 @@ check the company name, then click **Check and add**. DArcane Careers checks whi
 
 **Edit in Excel from Setup:** click **Open in Excel**, make your changes, save the file and close Excel,
 then click **Check the list**.
+
+**Start over:** click **Start over with a new list...**, then choose the shared list or an empty one. Your current list
+is copied to the `backups` folder first, and **Keep the list I had** puts it back if you change your mind.
 
 ![The sites list step](images/setup-sites.png)
 

@@ -2,6 +2,18 @@
 
 All notable changes are listed here. Versions follow [semantic versioning](https://semver.org/).
 
+## [0.2.1] - 2026-12-15
+
+Fixes from the first Windows 11 test of the Setup window.
+
+- Step 11 (Daily run and finish) was squeezed into a thin strip after visiting step 10. Fixed.
+- Step 10 (Sites list): **Start over with a new list...** swaps your list for the shared list or an empty one.
+  The old list is copied to the backups folder first, and **Keep the list I had** puts it back.
+- The item count under each list now updates as you type.
+- The folder shown under "Your files are in" breaks at a folder name instead of mid-word.
+- Two backups made in the same second no longer overwrite each other.
+- User guide: screenshots of the installer, the Start menu and the Setup window taken on Windows 11.
+
 ## [0.2.0] - 2026-12-15
 
 Setup now opens in a window, based on tester feedback on the text version.

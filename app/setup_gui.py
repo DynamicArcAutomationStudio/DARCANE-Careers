@@ -190,6 +190,7 @@ class ItemList(ttk.Frame):
     def add_row(self, text="", focus=False, at=None):
         fr = ttk.Frame(self.box.inner)
         row = {"frame": fr, "tick": tk.BooleanVar(value=False), "text": tk.StringVar(value=text)}
+        row["text"].trace_add("write", lambda *_: self._update())
         ttk.Checkbutton(fr, variable=row["tick"], command=self._update).pack(side="left")
         row["entry"] = ttk.Entry(fr, textvariable=row["text"])
         row["entry"].pack(side="left", fill="x", expand=True, padx=(2, 6), pady=1)
@@ -577,7 +578,7 @@ class SetupApp:
             self.nav.append(lab)
         tk.Label(side, text="Your files are in:", font=self.font, background="#FAFAFA", fg=GREY).pack(
             anchor="w", padx=14, pady=(18, 0))
-        tk.Label(side, text=str(self.data_dir), font=self.font, background="#FAFAFA", fg=GREY,
+        tk.Label(side, text=f"{self.data_dir.parent}{os.sep}\n{self.data_dir.name}", font=self.font, background="#FAFAFA", fg=GREY,
                  wraplength=self.px(220), justify="left").pack(anchor="w", padx=14)
         ttk.Button(side, text="Open that folder", command=lambda: self._open(self.data_dir)).pack(anchor="w", padx=14, pady=6)
 
@@ -614,8 +615,8 @@ class SetupApp:
         for w in list(self.body.winfo_children()) + list(self.help_frame.winfo_children()):
             w.destroy()
         for r in range(6):
-            self.body.rowconfigure(r, weight=0)
-            self.body.columnconfigure(r, weight=0)
+            self.body.rowconfigure(r, weight=0, uniform="", minsize=0)
+            self.body.columnconfigure(r, weight=0, uniform="", minsize=0)
         self.collectors = []
         title, build = self.steps[n]
         self.header.configure(text=f"Step {n + 1} of {len(self.steps)}: {title}")
@@ -973,6 +974,10 @@ class SetupApp:
                 ttk.Button(box, text=f"Start with the shared list of {n} company sites (recommended)",
                            command=lambda: self._make_sites(path, starter), style="Big.TButton").pack(anchor="w", pady=4)
             ttk.Button(box, text="Start with an empty list", command=lambda: self._make_sites(path, None)).pack(anchor="w", pady=4)
+            old = getattr(self, "sites_backup", None)
+            if old and Path(old).exists():
+                ttk.Button(box, text="Keep the list I had", command=lambda: self._restore_sites(path, old)).pack(anchor="w", pady=4)
+                self.note(box, f"A copy of your previous list is in {old}").pack(anchor="w", fill="x", pady=(8, 0))
             return
         self.help(["Your sites list is the list of company career pages DArcane Careers checks.",
                    "Change it in Excel (left) or add one site at a time (right). Then click Next."])
@@ -996,6 +1001,11 @@ class SetupApp:
         b.pack(anchor="w", pady=6)
         ttk.Button(b, text="Open in Excel", command=lambda: self._open(path)).pack(side="left")
         ttk.Button(b, text="Check the list", command=lambda: self._check_sites(path)).pack(side="left", padx=6)
+        ttk.Label(left, text="Start over", style="Section.TLabel").pack(anchor="w", pady=(10, 0))
+        autowrap(ttk.Label(left, text="Swap your list for the shared list or an empty one. A copy of your current "
+                           "list is kept in the backups folder.", style="Help.TLabel", justify="left")).pack(anchor="w", fill="x")
+        ttk.Button(left, text="Start over with a new list...", command=lambda: self._start_sites_over(path)).pack(
+            anchor="w", pady=6)
 
         right = ttk.Frame(self.body)
         right.grid(row=1, column=1, sticky="new")
@@ -1041,6 +1051,29 @@ class SetupApp:
             sitetool.build_xlsx(starter, path)
         else:
             xlsxio.write_sites_template(path)
+        n, self.current = self.current, None
+        self.go(n)
+
+    def _start_sites_over(self, path):
+        if not messagebox.askyesno("Start over with a new list?",
+                                   "Next you choose the shared list or an empty one. Your current list is copied to the "
+                                   "backups folder first, so nothing is lost.\n\nClose sites.xlsx in Excel first. Continue?",
+                                   parent=self.root):
+            return
+        backup = sw.backup(path)
+        try:
+            path.unlink()
+        except OSError:
+            messagebox.showwarning("The list is open", "sites.xlsx is open in Excel. Save and close it, then try again.",
+                                   parent=self.root)
+            return
+        self.sites_backup = backup
+        n, self.current = self.current, None
+        self.go(n)
+
+    def _restore_sites(self, path, backup):
+        import shutil
+        shutil.copy2(backup, path)
         n, self.current = self.current, None
         self.go(n)
 
