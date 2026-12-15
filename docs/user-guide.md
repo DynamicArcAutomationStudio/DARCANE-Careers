@@ -55,10 +55,16 @@ Your home folder is the folder named after your user account. For example, for a
 1. Go to the project's **Releases** page on GitHub and download `DArcane-Careers-Setup-<version>.exe`.
 
 2. **Your browser may warn you** that the file "isn't commonly downloaded". This happens with any new program that
-   few people have downloaded yet. In Microsoft Edge, select **…** next to the warning, then **Keep**, then
-   **Show more**, then **Keep anyway**.
+   few people have downloaded yet. In Microsoft Edge:
 
-   ![Browser download warning](images/win-edge-download.png)
+   - In the **Downloads** list, select **…** next to the file, then **Keep**.
+
+     ![Browser download warning](images/win-edge-download.png)
+
+   - A box opens: *Make sure you trust DArcane-Careers-Setup-<version>.exe before you open it*. Select the arrow
+     beside **Delete**, then **Keep anyway**.
+
+     ![Keep anyway](images/win-edge-keep-anyway.png)
 
 3. Double-click the downloaded file. Windows may show a blue box titled **Windows protected your PC**.
    This is Microsoft Defender SmartScreen. It appears because the installer is not code-signed, which costs money
@@ -445,6 +451,19 @@ Run `darcane --help` or `darcane <command> --help` for the full list.
 | `darcane init` | Create an empty sites.xlsx template |
 
 Global options: `--profile <path>`, `--pause` (wait for Enter before closing), `--version`.
+
+**On Windows with the setup program** there is no `darcane` command: use the program's full path instead.
+The quotes are needed because the folder name has a space in it. In PowerShell:
+
+```powershell
+& "$env:LOCALAPPDATA\Programs\DArcane Careers\DarcaneCareers.exe" rescore
+```
+
+In Command Prompt:
+
+```bat
+"%LOCALAPPDATA%\Programs\DArcane Careers\DarcaneCareers.exe" rescore
+```
 
 ## profile.yaml
 
