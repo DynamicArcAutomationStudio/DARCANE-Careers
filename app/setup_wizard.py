@@ -213,7 +213,11 @@ def backup(path, keep=20):
         return None
     folder = path.parent / "backups"
     folder.mkdir(exist_ok=True)
-    dest = folder / f"{path.stem}-{datetime.now():%Y%m%d-%H%M%S}{path.suffix}"
+    stamp = f"{path.stem}-{datetime.now():%Y%m%d-%H%M%S}"
+    dest, n = folder / f"{stamp}{path.suffix}", 1
+    while dest.exists():  # two backups in the same second: keep both
+        n += 1
+        dest = folder / f"{stamp}-{n}{path.suffix}"
     shutil.copy2(path, dest)
     for old in sorted(folder.glob(f"{path.stem}-*{path.suffix}"))[:-keep]:
         old.unlink()

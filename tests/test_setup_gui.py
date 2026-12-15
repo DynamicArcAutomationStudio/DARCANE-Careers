@@ -200,6 +200,36 @@ class Window(unittest.TestCase):
         a.save()
         self.assertEqual(self.saved()["countries_favored"], ["United Kingdom"])
 
+    def test_sites_layout_does_not_leak_into_the_last_step(self):
+        import sitetool
+        a = self.app()
+        a.go(9)
+        a._make_sites(sitetool.sites_path(a.profile_path, a.prof), g.paths.resource("starter", "sites.csv"))
+        a.go(10)
+        for c in range(3):
+            self.assertIn(a.body.grid_columnconfigure(c)["uniform"], ("", None), "column settings from step 10 leaked")
+
+    def test_start_the_sites_list_over_and_put_it_back(self):
+        import sitetool
+        a = self.app()
+        path = sitetool.sites_path(a.profile_path, a.prof)
+        a.go(9)
+        a._make_sites(path, g.paths.resource("starter", "sites.csv"))
+        before = len(sitetool.rows(path))
+        a._start_sites_over(path)
+        self.assertFalse(path.exists())
+        self.assertTrue(a.sites_backup.exists())
+        shared = a.sites_backup
+        a._make_sites(path, None)
+        empty = len(sitetool.rows(path))  # the empty list holds a few example rows
+        self.assertLess(empty, before)
+        a._start_sites_over(path)
+        a._restore_sites(path, a.sites_backup)
+        self.assertEqual(len(sitetool.rows(path)), empty, "putting back restores the list from just before starting over")
+        a._start_sites_over(path)
+        a._restore_sites(path, shared)
+        self.assertEqual(len(sitetool.rows(path)), before)
+
     def test_points_by_country(self):
         a = self.app()
         a.go(7)
