@@ -18,7 +18,7 @@ import scoring
 import xlsxio
 from store import Store, job_id, now
 
-__version__ = "0.3.0"
+__version__ = "0.3.1"
 BASE = Path(__file__).resolve().parent
 LOG_FH = None
 

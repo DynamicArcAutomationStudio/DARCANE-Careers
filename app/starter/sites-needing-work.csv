@@ -13,19 +13,19 @@ Adecco - Slovenia,https://www.adecco.com/en-si/working-in-slovenia,Auto,Sites,"N
 Adecco - Tunisia,https://adeccotunisie.com/jobs/,Auto,Sites,"No job feed found for this Adecco country site (cookie file only, other platform or blocked); see docs"
 Adecco - United Arab Emirates,https://www.adecco.com/en/en-ae/jobseeker,Auto,Sites,"No job feed found for this Adecco country site (cookie file only, other platform or blocked); see docs"
 Aerotek,https://jobs.aerotek.com/us/en,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
-Agility,https://www.agility.com/en/careers/,Auto,Logistics & Supply Chain,Reads OK but no jobs listed yet; may need a different Type or URL
+Agility,https://www.agility.com/en/careers/,Auto,Logistics & Supply Chain,Reads OK but lists no jobs; may need a different Type or URL
 AIB,https://www.aib.ie/careers,playwright,Sites,No jobs found in the last check; the URL or Type may need fixing
 Airbus,https://ag.wd3.myworkdayjobs.com/Airbus,Auto,Manufacturing & Industrial,Not yet verified
 Akamai,https://www.akamai.com/careers,playwright,Sites,No jobs found in the last check; the URL or Type may need fixing
 Akkodis,https://www.akkodis.com/en/job-search,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
 Allegis Group,https://www.allegisgroup.com/en/careers,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
-Americold,https://www.americold.com/careers,Auto,Logistics & Supply Chain,Reads OK but no jobs listed yet; may need a different Type or URL
+Americold,https://www.americold.com/careers,Auto,Logistics & Supply Chain,Reads OK but lists no jobs; may need a different Type or URL
 Apple,https://www.apple.com/careers/,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
 ArcelorMittal,https://emfg.fa.em4.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_4001,Auto,Manufacturing & Industrial,Not yet verified
 Artech,https://www.artech.com/careers/consultant-jobs,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
 Aston Carter,https://careers.astoncarter.com/us/en,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
 Atlassian,https://www.atlassian.com/company/careers,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
-Australia Post,https://auspost.com.au/careers,Auto,Logistics & Supply Chain,Reads OK but no jobs listed yet; may need a different Type or URL
+Australia Post,https://auspost.com.au/careers,Auto,Logistics & Supply Chain,Reads OK but lists no jobs; may need a different Type or URL
 Avanade,https://www.avanade.com/en/career,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
 Aviva,https://careers.aviva.co.uk/,playwright,Sites,No jobs found in the last check; the URL or Type may need fixing
 Bain & Company,https://www.bain.com/careers/,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
@@ -36,85 +36,95 @@ Bank of England,https://www.bankofengland.co.uk/careers,Auto,Sites,No jobs found
 Bank of Ireland,https://careers.bankofireland.com/boiuk/search/,sf_rmk,Sites,No jobs found in the last check; the URL or Type may need fixing
 Bank of New Zealand,https://www.bnz.co.nz/about-us/careers,playwright,Sites,No jobs found in the last check; the URL or Type may need fixing
 BearingPoint,https://www.bearingpoint.com/en/careers/,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
-Bechtel,https://www.bechtel.com/careers/,Auto,Energy & Utilities,Reads OK but no jobs listed yet; may need a different Type or URL
+Bechtel,https://www.bechtel.com/careers/,Auto,Energy & Utilities,Reads OK but lists no jobs; may need a different Type or URL
 BIPO,https://www.biposervice.com/wp-content/uploads/2025/02/IT-Manager-SG_2025.pdf,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
 Blue Yonder,https://careers.blueyonder.com/us/en,phenom,Logistics & Supply Chain,Not yet verified
-BMW Group,https://www.bmwgroup.jobs/,Auto,Manufacturing & Industrial,Reads OK but no jobs listed yet; may need a different Type or URL
+BMW Group,https://www.bmwgroup.jobs/,Auto,Manufacturing & Industrial,Failed in the last check; the URL or Type may need fixing
 BNP Paribas,https://group.bnpparibas/en/careers,playwright,Sites,No jobs found in the last check; the URL or Type may need fixing
-Bosch,https://www.bosch.com/careers/,Auto,Manufacturing & Industrial,Reads OK but no jobs listed yet; may need a different Type or URL
-Boston Scientific,https://jobs.bostonscientific.com/search/,sf_rmk,Healthcare & Pharma,Not yet verified
+Bosch,https://www.bosch.com/careers/,Auto,Manufacturing & Industrial,Reads OK but lists no jobs; may need a different Type or URL
 Boundless,https://boundlesshq.com/international-payroll-manager/,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
 Butterfield Group,https://www.butterfieldgroup.com/about/careers/,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
-Canadian National Railway,https://www.cn.ca/en/careers/,Auto,Logistics & Supply Chain,Reads OK but no jobs listed yet; may need a different Type or URL
-Cardinal Health,https://jobs.cardinalhealth.com/,Auto,Healthcare & Pharma,Reads OK but no jobs listed yet; may need a different Type or URL
-Carrier,https://www.corporate.carrier.com/careers/,Auto,Manufacturing & Industrial,Reads OK but no jobs listed yet; may need a different Type or URL
+Canadian National Railway,https://www.cn.ca/en/careers/,Auto,Logistics & Supply Chain,Reads OK but lists no jobs; may need a different Type or URL
+Cardinal Health,https://jobs.cardinalhealth.com/,Auto,Healthcare & Pharma,Reads OK but lists no jobs; may need a different Type or URL
+Caris Life Sciences,https://www.carislifesciences.com/careers/,Auto,Diagnostic Labs,Reads OK but lists no jobs; may need a different Type or URL
+Carrier,https://www.corporate.carrier.com/careers/,Auto,Manufacturing & Industrial,Reads OK but lists no jobs; may need a different Type or URL
 CGI,https://www.cgi.com/en/careers,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
+Charles River Laboratories,https://careers.criver.com/,playwright,Diagnostic Labs,Reads OK but lists no jobs; may need a different Type or URL
 CIBC Caribbean,https://www.cibccaribbean.com/careers,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
 Commerzbank,https://jobs.commerzbank.com/index.php?ac=search_result,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
-CPKC,https://www.cpkcr.com/en/careers,Auto,Logistics & Supply Chain,Reads OK but no jobs listed yet; may need a different Type or URL
-Cummins,https://www.cummins.com/careers,Auto,Manufacturing & Industrial,Reads OK but no jobs listed yet; may need a different Type or URL
+Coupa,https://www.coupa.com/company/careers,playwright,Healthcare Services & Analytics,Reads OK but lists no jobs; may need a different Type or URL
+CPKC,https://www.cpkcr.com/en/careers,Auto,Logistics & Supply Chain,Reads OK but lists no jobs; may need a different Type or URL
+Cummins,https://www.cummins.com/careers,Auto,Manufacturing & Industrial,Failed in the last check; the URL or Type may need fixing
 Danske Bank,https://danskebank.com/careers,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
 Deel (includes Omnipresent),https://www.deel.com/careers/job/42ae16e0-75ed-43db-b2a6-3a2d332c1c60/,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
 DNB,https://jobb.dnb.no/search/,sf_rmk,Sites,No jobs found in the last check; the URL or Type may need fixing
-Dominion Energy,https://careers.dominionenergy.com/search/,sf_rmk,Energy & Utilities,Not yet verified
-DSV,https://www.dsv.com/en/careers,Auto,Logistics & Supply Chain,Reads OK but no jobs listed yet; may need a different Type or URL
+DSV,https://www.dsv.com/en/careers,Auto,Logistics & Supply Chain,Reads OK but lists no jobs; may need a different Type or URL
 DXC Technology,https://careers.dxc.com/,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
-E.ON,https://www.eon.com/en/careers.html,Auto,Energy & Utilities,Reads OK but no jobs listed yet; may need a different Type or URL
+E.ON,https://www.eon.com/en/careers.html,Auto,Energy & Utilities,Failed in the last check; the URL or Type may need fixing
 Elastic,https://www.elastic.co/careers/,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
 Eli Lilly,https://lilly.wd115.myworkdayjobs.com/en-US/LLY,Auto,Healthcare & Pharma,Not yet verified
-Enbridge,https://www.enbridge.com/careers,Auto,Energy & Utilities,Reads OK but no jobs listed yet; may need a different Type or URL
+Enbridge,https://www.enbridge.com/careers,Auto,Energy & Utilities,Reads OK but lists no jobs; may need a different Type or URL
 Endava,https://www.endava.com/careers,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
 Enel,https://jobs.enel.com/en_US/careers,Auto,Energy & Utilities,Not yet verified
-Eni,https://www.eni.com/en-IT/careers.html,Auto,Energy & Utilities,Reads OK but no jobs listed yet; may need a different Type or URL
+Eni,https://www.eni.com/en-IT/careers.html,Auto,Energy & Utilities,Reads OK but lists no jobs; may need a different Type or URL
 EPAM Systems,https://www.epam.com/careers,playwright,Sites,No jobs found in the last check; the URL or Type may need fixing
+Epic Systems,https://careers.epic.com/,Auto,Healthcare Services & Analytics,Reads OK but lists no jobs; may need a different Type or URL
 Ericsson,https://www.ericsson.com/en/careers,playwright,Sites,No jobs found in the last check; the URL or Type may need fixing
 European Central Bank,https://www.ecb.europa.eu/careers/all-about-careers/html/index.en.html,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
 European Investment Bank,https://www.eib.org/en/about/careers/,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
-Expeditors,https://expeditors.com/careers,Auto,Logistics & Supply Chain,Reads OK but no jobs listed yet; may need a different Type or URL
-ExxonMobil,https://jobs.exxonmobil.com/search/,sf_rmk,Energy & Utilities,Not yet verified
+Expeditors,https://expeditors.com/careers,Auto,Logistics & Supply Chain,Reads OK but lists no jobs; may need a different Type or URL
 Fidelity International,https://www.fidelityinternational.com/careers/,playwright,Sites,No jobs found in the last check; the URL or Type may need fixing
-Fluor,https://jobs.fluor.com/,Auto,Energy & Utilities,Reads OK but no jobs listed yet; may need a different Type or URL
+Fluor,https://jobs.fluor.com/,Auto,Energy & Utilities,Reads OK but lists no jobs; may need a different Type or URL
+Foundation Medicine,https://www.foundationmedicine.com/careers,playwright,Diagnostic Labs,Reads OK but lists no jobs; may need a different Type or URL
 Fujitsu,https://global.fujitsu/en-global/careers,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
-GE Aerospace,https://www.geaerospace.com/careers,Auto,Manufacturing & Industrial,Reads OK but no jobs listed yet; may need a different Type or URL
-Geodis,https://geodis.com/careers,playwright,Logistics & Supply Chain,Reads OK but no jobs listed yet; may need a different Type or URL
+GE Aerospace,https://www.geaerospace.com/careers,Auto,Manufacturing & Industrial,Reads OK but lists no jobs; may need a different Type or URL
+GeneDx,https://www.genedx.com/careers/,Auto,Diagnostic Labs,Reads OK but lists no jobs; may need a different Type or URL
+Geodis,https://geodis.com/careers,playwright,Logistics & Supply Chain,Reads OK but lists no jobs; may need a different Type or URL
 GlobalLogic,https://www.globallogic.com/careers/,playwright,Sites,No jobs found in the last check; the URL or Type may need fixing
 Globant,https://www.globant.com/careers,playwright,Sites,No jobs found in the last check; the URL or Type may need fixing
 Goldman Sachs,https://www.goldmansachs.com/careers/,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
-GSK,https://www.gsk.com/en-gb/careers/,Auto,Healthcare & Pharma,Reads OK but no jobs listed yet; may need a different Type or URL
-GXO Logistics,https://gxo.com/careers/,Auto,Logistics & Supply Chain,Reads OK but no jobs listed yet; may need a different Type or URL
-Halliburton,https://jobs.halliburton.com/search/,sf_rmk,Energy & Utilities,Not yet verified
-Hapag-Lloyd,https://www.hapag-lloyd.com/en/company/careers.html,playwright,Logistics & Supply Chain,Reads OK but no jobs listed yet; may need a different Type or URL
+GSK,https://www.gsk.com/en-gb/careers/,Auto,Healthcare & Pharma,Reads OK but lists no jobs; may need a different Type or URL
+Guardant Health,https://guardanthealth.com/careers/,Auto,Diagnostic Labs,Reads OK but lists no jobs; may need a different Type or URL
+GXO Logistics,https://gxo.com/careers/,Auto,Logistics & Supply Chain,Reads OK but lists no jobs; may need a different Type or URL
+Hapag-Lloyd,https://www.hapag-lloyd.com/en/company/careers.html,playwright,Logistics & Supply Chain,Reads OK but lists no jobs; may need a different Type or URL
 Hays,https://www.hays.com/,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
+Health Service Executive (HSE) Ireland,https://www.hse.ie/eng/staff/jobs/,Auto,Healthcare Services & Analytics,Reads OK but lists no jobs; may need a different Type or URL
+HealthTrust Performance Group,https://healthtrustpg.com/careers,playwright,Healthcare Services & Analytics,Reads OK but lists no jobs; may need a different Type or URL
 HSBC,https://www.hsbc.com/careers/find-a-job,playwright,Sites,No jobs found in the last check; the URL or Type may need fixing
 IBM,https://www.ibm.com/careers/search,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
+Infor,https://www.infor.com/about/careers,Auto,Healthcare Services & Analytics,Reads OK but lists no jobs; may need a different Type or URL
 Infosys,https://www.infosys.com/careers/,playwright,Sites,No jobs found in the last check; the URL or Type may need fixing
 Infotree Global Solutions,https://www.infotreeglobal.com/search-jobs/?job_id=z5G7h3l6a1kMvyS65NP3c6h-2ANg6TM69HjS_LSRVvU=,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
+Innovaccer,https://innovaccer.com/careers,Auto,Healthcare Services & Analytics,Reads OK but lists no jobs; may need a different Type or URL
 Insight Global,https://insightglobal.com/jobs/search/all/it-service-desk?page=1&size=10,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
 Intercontinental Exchange,https://www.ice.com/careers,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
 IQVIA,https://iqvia.wd1.myworkdayjobs.com/IQVIA,Auto,Healthcare & Pharma,Not yet verified
-Jacobs,https://careers.jacobs.com/,playwright,Energy & Utilities,Reads OK but no jobs listed yet; may need a different Type or URL
+Jacobs,https://careers.jacobs.com/,playwright,Energy & Utilities,Reads OK but lists no jobs; may need a different Type or URL
 Johnson & Johnson,https://jj.wd5.myworkdayjobs.com/JJ,Auto,Healthcare & Pharma,Not yet verified
 Julius Baer,https://www.juliusbaer.com/en/careers/,playwright,Sites,No jobs found in the last check; the URL or Type may need fixing
 Kforce,https://www.kforce.com/find-work/search-jobs/#/detail/MTY5Nn5BUUd-MjE5MzcxNFAxfjk5/,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
-Kinaxis,https://www.kinaxis.com/en/careers,Auto,Logistics & Supply Chain,Reads OK but no jobs listed yet; may need a different Type or URL
+Kinaxis,https://www.kinaxis.com/en/careers,Auto,Logistics & Supply Chain,Reads OK but lists no jobs; may need a different Type or URL
 Kiwibank,https://www.kiwibank.co.nz/about-us/careers/,playwright,Sites,No jobs found in the last check; the URL or Type may need fixing
 KPMG,https://kpmg.com/xx/en/careers.html,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
 Kyndryl,https://www.kyndryl.com/us/en/careers,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
+L.E.K. Consulting,https://www.lek.com/careers,Auto,Healthcare Services & Analytics,Reads OK but lists no jobs; may need a different Type or URL
 Lano,https://lano.bamboohr.com/careers,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
-Lear,https://www.lear.com/careers,Auto,Manufacturing & Industrial,Reads OK but no jobs listed yet; may need a different Type or URL
+Lear,https://www.lear.com/careers,Auto,Manufacturing & Industrial,Reads OK but lists no jobs; may need a different Type or URL
+LifeLabs,https://www.lifelabs.com/careers/,Auto,Diagnostic Labs,Reads OK but lists no jobs; may need a different Type or URL
 Links International,https://linksinternational.com/job-search/,playwright,Sites,No jobs found in the last check; the URL or Type may need fixing
-Lockheed Martin,https://www.lockheedmartinjobs.com/,Auto,Manufacturing & Industrial,Reads OK but no jobs listed yet; may need a different Type or URL
+Lockheed Martin,https://www.lockheedmartinjobs.com/,Auto,Manufacturing & Industrial,Reads OK but lists no jobs; may need a different Type or URL
 Macquarie Group,https://www.macquarie.com/au/en/careers.html,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
-Maersk,https://www.maersk.com/careers,playwright,Logistics & Supply Chain,Reads OK but no jobs listed yet; may need a different Type or URL
-Magna International,https://www.magna.com/careers,Auto,Manufacturing & Industrial,Reads OK but no jobs listed yet; may need a different Type or URL
+Maersk,https://www.maersk.com/careers,playwright,Logistics & Supply Chain,Reads OK but lists no jobs; may need a different Type or URL
+Magna International,https://www.magna.com/careers,Auto,Manufacturing & Industrial,Reads OK but lists no jobs; may need a different Type or URL
 "Major, Lindsey & Africa (MLA)",https://careers.mlaglobal.com/,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
 Manulife,https://careers.manulife.com/global/en,playwright,Sites,No jobs found in the last check; the URL or Type may need fixing
 MarketSource,https://www.marketsource.com/careers/,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
 Mauve Group,https://mauvegroup.com/our-story/mauve-careers,playwright,Sites,No jobs found in the last check; the URL or Type may need fixing
 McKinsey & Company,https://www.mckinsey.com/careers/search-jobs,playwright,Sites,No jobs found in the last check; the URL or Type may need fixing
+Medicover,https://www.medicover.com/careers/,playwright,Diagnostic Labs,Reads OK but lists no jobs; may need a different Type or URL
 Mercans,https://mercans.com/careers/,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
-Michelin,https://www.michelin.com/en/careers/,Auto,Manufacturing & Industrial,Reads OK but no jobs listed yet; may need a different Type or URL
-Mitsubishi Electric,https://www.mitsubishielectric.com/en/careers/,Auto,Manufacturing & Industrial,Reads OK but no jobs listed yet; may need a different Type or URL
+Michelin,https://www.michelin.com/en/careers/,Auto,Manufacturing & Industrial,Reads OK but lists no jobs; may need a different Type or URL
+Mitsubishi Electric,https://www.mitsubishielectric.com/en/careers/,Auto,Manufacturing & Industrial,Reads OK but lists no jobs; may need a different Type or URL
 Morgan Stanley,https://www.morganstanley.com/people-opportunities,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
 Motion Recruitment,https://motionrecruitment.com/tech-jobs,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
 Mphasis,https://careers.mphasis.com/home.html,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
@@ -124,44 +134,47 @@ National Australia Bank,https://careers.nab.com.au/jobs/search,playwright,Sites,
 Native Teams,https://nativeteams.com/careers,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
 NCS,https://www.ncs.co/en-sg/careers/,playwright,Sites,No jobs found in the last check; the URL or Type may need fixing
 Neeyamo,https://www.neeyamo.com/careers,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
-NextEra Energy,https://www.nexteraenergy.com/careers.html,Auto,Energy & Utilities,Reads OK but no jobs listed yet; may need a different Type or URL
+NeoGenomics,https://jobs.jobvite.com/neogenomics,playwright,Diagnostic Labs,Reads OK but lists no jobs; may need a different Type or URL
+NextEra Energy,https://www.nexteraenergy.com/careers.html,Auto,Energy & Utilities,Reads OK but lists no jobs; may need a different Type or URL
+NHS Supply Chain,https://www.supplychain.nhs.uk/careers/,Auto,Healthcare Services & Analytics,Reads OK but lists no jobs; may need a different Type or URL
+NHS Wales Shared Services Partnership,https://nwssp.nhs.wales/careers/,Auto,Healthcare Services & Analytics,Reads OK but lists no jobs; may need a different Type or URL
 Nokia,https://www.nokia.com/careers/,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
 Nomura,https://www.nomura.com/careers/,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
-Norfolk Southern,https://www.norfolksouthern.com/en/careers,Auto,Logistics & Supply Chain,Reads OK but no jobs listed yet; may need a different Type or URL
-Northrop Grumman,https://www.northropgrumman.com/careers,Auto,Manufacturing & Industrial,Reads OK but no jobs listed yet; may need a different Type or URL
-Novo Nordisk,https://www.novonordisk.com/careers.html,Auto,Healthcare & Pharma,Reads OK but no jobs listed yet; may need a different Type or URL
-Nucor,https://www.nucor.com/careers,Auto,Manufacturing & Industrial,Reads OK but no jobs listed yet; may need a different Type or URL
+Norfolk Southern,https://www.norfolksouthern.com/en/careers,Auto,Logistics & Supply Chain,Reads OK but lists no jobs; may need a different Type or URL
+Northrop Grumman,https://www.northropgrumman.com/careers,Auto,Manufacturing & Industrial,Reads OK but lists no jobs; may need a different Type or URL
+Novo Nordisk,https://www.novonordisk.com/careers.html,Auto,Healthcare & Pharma,Reads OK but lists no jobs; may need a different Type or URL
+Nucor,https://www.nucor.com/careers,Auto,Manufacturing & Industrial,Reads OK but lists no jobs; may need a different Type or URL
 Nykredit,https://www.nykredit.com/karriere/stillinger,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
-Orsted,https://orsted.com/en/careers,Auto,Energy & Utilities,Reads OK but no jobs listed yet; may need a different Type or URL
+OPKO Health,https://www.opko.com/careers,playwright,Diagnostic Labs,Reads OK but lists no jobs; may need a different Type or URL
+Orsted,https://orsted.com/en/careers,Auto,Energy & Utilities,Reads OK but lists no jobs; may need a different Type or URL
 Papaya Global,https://www.papayaglobal.com/careers/,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
 Pasona Global,https://www.pasona-global.com/,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
 PERSOL APAC (formerly PERSOLKELLY),https://www.persolapac.com/job-seekers,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
-Petronas,https://www.petronas.com/careers,playwright,Energy & Utilities,Reads OK but no jobs listed yet; may need a different Type or URL
+Petronas,https://www.petronas.com/careers,playwright,Energy & Utilities,Reads OK but lists no jobs; may need a different Type or URL
 Pfizer,https://pfizer.wd1.myworkdayjobs.com/PfizerCareers,Auto,Healthcare & Pharma,Not yet verified
-PG&E,https://jobs.pge.com/,radancy,Energy & Utilities,Reads OK but no jobs listed yet; may need a different Type or URL
-Phillips 66,https://www.phillips66.com/careers/,playwright,Energy & Utilities,Reads OK but no jobs listed yet; may need a different Type or URL
+Phillips 66,https://www.phillips66.com/careers/,playwright,Energy & Utilities,Reads OK but lists no jobs; may need a different Type or URL
 Pictet,https://www.pictet.com/de/de/careers,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
 Playroll,https://www.playroll.com/careers,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
-PTT Exploration and Production,https://www.pttep.com/en/Careers,Auto,Energy & Utilities,Reads OK but no jobs listed yet; may need a different Type or URL
+PTT Exploration and Production,https://www.pttep.com/en/Careers,Auto,Energy & Utilities,Reads OK but lists no jobs; may need a different Type or URL
 PwC,https://www.pwc.com/gx/en/careers.html,playwright,Sites,No jobs found in the last check; the URL or Type may need fixing
 Rabobank,https://rabobank.jobs/en/jobs/,playwright,Sites,No jobs found in the last check; the URL or Type may need fixing
 RecruitFirst,https://recruitfirst.co/,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
-Regeneron,https://careers.regeneron.com/,Auto,Healthcare & Pharma,Reads OK but no jobs listed yet; may need a different Type or URL
+Regeneron,https://careers.regeneron.com/,Auto,Healthcare & Pharma,Reads OK but lists no jobs; may need a different Type or URL
 Remote,https://remote.com/careers,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
 Reserve Bank of New Zealand,https://rbnz.wd3.myworkdayjobs.com/RBNZ,workday,Sites,No jobs found in the last check; the URL or Type may need fixing
 Revolut,https://www.revolut.com/careers/,playwright,Sites,No jobs found in the last check; the URL or Type may need fixing
 Rippling,https://www.rippling.com/careers,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
 Robert Walters,https://www.robertwalters.com/,playwright,Sites,No jobs found in the last check; the URL or Type may need fixing
-Rolls-Royce,https://careers.rolls-royce.com/en,playwright,Manufacturing & Industrial,Reads OK but no jobs listed yet; may need a different Type or URL
+Rolls-Royce,https://careers.rolls-royce.com/en,playwright,Manufacturing & Industrial,Reads OK but lists no jobs; may need a different Type or URL
 RTX,https://globalhr.wd5.myworkdayjobs.com/en-US/REC_RTX_Ext_Gateway,Auto,Manufacturing & Industrial,Not yet verified
-RWE,https://www.rwe.com/en/careers/,playwright,Energy & Utilities,Reads OK but no jobs listed yet; may need a different Type or URL
-Safran,https://www.safran-group.com/jobs,Auto,Manufacturing & Industrial,Reads OK but no jobs listed yet; may need a different Type or URL
-Santos,https://www.santos.com/careers/,Auto,Energy & Utilities,Reads OK but no jobs listed yet; may need a different Type or URL
+RWE,https://www.rwe.com/en/careers/,playwright,Energy & Utilities,Reads OK but lists no jobs; may need a different Type or URL
+Safran,https://www.safran-group.com/jobs,Auto,Manufacturing & Industrial,Failed in the last check; the URL or Type may need fixing
+Santos,https://www.santos.com/careers/,Auto,Energy & Utilities,Reads OK but lists no jobs; may need a different Type or URL
 Scotiabank,https://www.scotiabank.com/careers/en/careers.html,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
-Siemens,https://jobs.siemens.com/en_US/externaljobs,Auto,Manufacturing & Industrial,Reads OK but no jobs listed yet; may need a different Type or URL
-Siemens Energy,https://jobs.siemens-energy.com/,Auto,Manufacturing & Industrial,Reads OK but no jobs listed yet; may need a different Type or URL
+Siemens,https://jobs.siemens.com/en_US/externaljobs,Auto,Manufacturing & Industrial,Reads OK but lists no jobs; may need a different Type or URL
+Siemens Energy,https://jobs.siemens-energy.com/,Auto,Manufacturing & Industrial,Reads OK but lists no jobs; may need a different Type or URL
 Slalom,https://www.slalom.com/us/en/careers,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
-SLB,https://careers.slb.com/,Auto,Energy & Utilities,Reads OK but no jobs listed yet; may need a different Type or URL
+SLB,https://careers.slb.com/,Auto,Energy & Utilities,Reads OK but lists no jobs; may need a different Type or URL
 Société Générale,https://careers.societegenerale.com/en,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
 Softchoice,https://careers.softchoice.com/,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
 Softtek,https://www.softtek.com/careers,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
@@ -169,9 +182,9 @@ Sonata Software,https://www.sonata-software.com/careers,Auto,Sites,No jobs found
 SONDA,https://www.sonda.com/en/careers,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
 Spuerkeess,https://www.spuerkeess.lu/fr/jobs/,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
 Stefanini,https://stefanini.com/en/careers/,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
-Stellantis,https://www.stellantis.com/en/careers,Auto,Manufacturing & Industrial,Reads OK but no jobs listed yet; may need a different Type or URL
+Stellantis,https://www.stellantis.com/en/careers,Auto,Manufacturing & Industrial,Failed in the last check; the URL or Type may need fixing
 SThree,https://www.sthree.com/en-gb/search-jobs/,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
-Stryker,https://www.stryker.com/us/en/about/careers.html,Auto,Healthcare & Pharma,Reads OK but no jobs listed yet; may need a different Type or URL
+Stryker,https://www.stryker.com/us/en/about/careers.html,Auto,Healthcare & Pharma,Failed in the last check; the URL or Type may need fixing
 Sun Life,https://www.sunlife.com/en/careers/,playwright,Sites,No jobs found in the last check; the URL or Type may need fixing
 Suncor,https://suncor.wd1.myworkdayjobs.com/Suncor_External,Auto,Energy & Utilities,Not yet verified
 Sutherland,https://www.jobs.sutherlandglobal.com/,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
@@ -181,18 +194,20 @@ Tata Consultancy Services (TCS),https://www.tcs.com/careers,playwright,Sites,No 
 TCWGlobal,https://app.loxo.co/TCW-global,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
 Tech Mahindra,https://careers.techmahindra.com/,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
 TEKsystems,https://www.teksystems.com/en/careers,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
+The Chartis Group,https://www.chartis.com/careers,playwright,Healthcare Services & Analytics,Reads OK but lists no jobs; may need a different Type or URL
 The Judge Group,https://www.judge.com/jobs/,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
 Tieto (formerly Tietoevry),https://careers.tieto.com/,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
-TotalEnergies,https://careers.totalenergies.com/,playwright,Energy & Utilities,Reads OK but no jobs listed yet; may need a different Type or URL
+TotalEnergies,https://careers.totalenergies.com/,playwright,Energy & Utilities,Reads OK but lists no jobs; may need a different Type or URL
 TP (Teleperformance),https://www.tp.com/en-us/careers/job-opportunities/,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
-Trane Technologies,https://www.tranetechnologies.com/en/index/careers.html,Auto,Manufacturing & Industrial,Reads OK but no jobs listed yet; may need a different Type or URL
+Trane Technologies,https://www.tranetechnologies.com/en/index/careers.html,Auto,Manufacturing & Industrial,Reads OK but lists no jobs; may need a different Type or URL
 Transcom,https://transcom.com/careers,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
 UBS,https://www.ubs.com/global/en/careers.html,playwright,Sites,No jobs found in the last check; the URL or Type may need fixing
 UST,https://www.ust.com/en/careers,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
-Valero,https://valero.com/careers,Auto,Energy & Utilities,Reads OK but no jobs listed yet; may need a different Type or URL
-Vercel,https://jobs.ashbyhq.com/vercel,ashby,Tech Startups,Reads OK but no jobs listed yet; may need a different Type or URL
-Vestas,https://www.vestas.com/en/careers,Auto,Energy & Utilities,Reads OK but no jobs listed yet; may need a different Type or URL
-Woodside Energy,https://woodside.com/careers,Auto,Energy & Utilities,Reads OK but no jobs listed yet; may need a different Type or URL
+Valero,https://valero.com/careers,Auto,Energy & Utilities,Reads OK but lists no jobs; may need a different Type or URL
+Vercel,https://jobs.ashbyhq.com/vercel,ashby,Tech Startups,Reads OK but lists no jobs; may need a different Type or URL
+Vestas,https://www.vestas.com/en/careers,Auto,Energy & Utilities,Reads OK but lists no jobs; may need a different Type or URL
+WNS,https://www.wns.com/careers,playwright,Healthcare Services & Analytics,Reads OK but lists no jobs; may need a different Type or URL
+Woodside Energy,https://woodside.com/careers,Auto,Energy & Utilities,Reads OK but lists no jobs; may need a different Type or URL
 World Wide Technology,https://www.wwt.com/corporate/who-we-are/careers,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing
-ZF Group,https://www.zf.com/mobile/en/careers/careers.html,Auto,Manufacturing & Industrial,Reads OK but no jobs listed yet; may need a different Type or URL
+ZF Group,https://www.zf.com/mobile/en/careers/careers.html,Auto,Manufacturing & Industrial,Reads OK but lists no jobs; may need a different Type or URL
 Zscaler,https://www.zscaler.com/careers,Auto,Sites,No jobs found in the last check; the URL or Type may need fixing

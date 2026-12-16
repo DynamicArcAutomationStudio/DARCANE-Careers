@@ -49,6 +49,10 @@ SECTIONS = [
               "Full titles, e.g. Data Analyst or IT Operations Manager. Close matches score highest.", "block"),
         Field("title_keywords", "list", "Title words",
               "A title containing one of these words gets partial credit, e.g. supply chain, infrastructure."),
+        Field("lower_priority_title_terms", "list", "Titles you want to see but rank lower",
+              "A matching title stays in your tracker, loses points and is flagged Lower priority, e.g. technician."),
+        Field("lower_priority_points", "int", "Points taken off lower-priority titles", "15 unless you change it.",
+              minimum=0),
     ]),
     ("level", "Level and seniority", [
         Field("seniority_preferred", "list", "Levels you want", "Words such as analyst, senior, manager, lead, director."),

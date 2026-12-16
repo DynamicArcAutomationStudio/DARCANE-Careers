@@ -34,6 +34,8 @@ seniority_preferred: []       # level words you want, e.g. manager, lead, senior
 seniority_acceptable: []      # fine but not ideal
 seniority_stretch: []         # shown, but scored a bit lower (e.g. vp, director)
 it_audit_contributor: false   # audit titles are dropped; true keeps IT/cyber audit roles below manager level
+lower_priority_title_terms: []  # titles you want to see but rank lower: they stay, lose points, flagged "Lower priority"
+lower_priority_points: 15     # points taken off those titles
 avoid_title_terms:            # a title containing any of these is dropped
   - intern
   - internship

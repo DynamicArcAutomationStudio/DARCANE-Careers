@@ -152,7 +152,7 @@ def write_sites_template(path):
     for i, w in enumerate([9, 34, 70, 16, 44, 22, 14], 1):
         ws.column_dimensions[get_column_letter(i)].width = w
     ws.freeze_panes = "A2"
-    dv = DataValidation(type="list", formula1='"Auto,greenhouse,lever,ashby,workday,smartrecruiters,workable,recruitee,oracle_hcm,eightfold,sf_rmk,jsonapi,adecco,phenom,radancy,generic,playwright"', allow_blank=True)
+    dv = DataValidation(type="list", formula1='"Auto,greenhouse,lever,ashby,workday,smartrecruiters,workable,recruitee,oracle_hcm,eightfold,sf_rmk,jsonapi,adecco,phenom,radancy,icims,generic,playwright"', allow_blank=True)
     ws.add_data_validation(dv)
     dv.add("D2:D2000")
     dv2 = DataValidation(type="list", formula1='"Y,N"', allow_blank=True)

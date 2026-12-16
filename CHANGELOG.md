@@ -2,6 +2,26 @@
 
 All notable changes are listed here. Versions follow [semantic versioning](https://semver.org/).
 
+## [0.3.1] - 2026-12-16
+
+From the master copy (release 3):
+
+- **Security tab:** the Phenom detection line uses a regular expression, which clears the CodeQL
+  "Incomplete URL substring sanitization" alert (a false positive).
+- **Titles to rank lower:** new settings `lower_priority_title_terms` and `lower_priority_points` (default 15).
+  A matching title stays in the tracker, loses that many points and is flagged "Lower priority".
+- **IT infrastructure career type:** data-centre operations and technician titles rank lower; data-centre facility
+  roles (cooling, low voltage, power delivery, commissioning, site selection and similar) are dropped.
+- **Starter list:** 307 sites in eight tabs: the original list and seven groups, two of them new (Healthcare Services & Analytics, Diagnostic Labs).
+  Sites that were unreachable or blocked automated reads were removed, and several sites got the right Type.
+- **iCIMS reader** (Type `icims`). In testing, iCIMS sites refused automated reads, so keep them switched off.
+
+In this package:
+
+- Setup step 2 has a **Titles to rank lower** list and the points they lose; the text Setup asks too.
+  Starting again from a career type resets them.
+- User guide and README updated (new settings, Type list, site counts).
+
 ## [0.3.0] - 2026-12-16
 
 From the master copy (release 2):
