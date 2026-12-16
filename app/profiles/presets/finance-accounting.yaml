@@ -1,0 +1,136 @@
+# Starting point for accounting, financial analysis, FP&A, controllership, payroll and tax roles.
+# Everything here can be changed in DArcane Careers Setup.
+name: Finance and accounting
+description: Accounting, financial analysis, FP&A, controllership, payroll, tax and accounts payable/receivable
+  roles.
+values:
+  target_titles:
+  - Accountant
+  - Senior Accountant
+  - Staff Accountant
+  - Accounting Manager
+  - Financial Analyst
+  - Senior Financial Analyst
+  - FP&A Analyst
+  - FP&A Manager
+  - Financial Planning and Analysis Manager
+  - Controller
+  - Assistant Controller
+  - Finance Manager
+  - Accounts Payable Specialist
+  - Accounts Payable Analyst
+  - Accounts Receivable Specialist
+  - Payroll Specialist
+  - Payroll Manager
+  - Tax Accountant
+  - Tax Analyst
+  - Treasury Analyst
+  - Cost Accountant
+  - Revenue Accountant
+  - Billing Specialist
+  - Collections Specialist
+  - General Ledger Accountant
+  - Financial Reporting Manager
+  title_keywords:
+  - accounting
+  - accountant
+  - financial
+  - finance
+  - fp&a
+  - controller
+  - accounts payable
+  - accounts receivable
+  - payroll
+  - tax
+  - treasury
+  - general ledger
+  - billing
+  - collections
+  - reconciliation
+  - revenue
+  - cost accounting
+  seniority_preferred:
+  - accountant
+  - analyst
+  - specialist
+  - senior
+  - manager
+  - controller
+  seniority_acceptable:
+  - associate
+  - assistant
+  - staff
+  - coordinator
+  - lead
+  seniority_stretch:
+  - director
+  - head of
+  - vp
+  - vice president
+  - chief
+  avoid_title_terms:
+  - intern
+  - internship
+  - trainee
+  - apprentice
+  - student
+  - sales
+  - account executive
+  - account manager
+  - recruiter
+  - nurse
+  - driver
+  - software engineer
+  - developer
+  - loan officer
+  - financial advisor
+  - financial planner
+  - insurance agent
+  - underwriter
+  - claims
+  - real estate
+  - mortgage
+  - teller
+  - cashier
+  keywords_must:
+  - excel
+  - gaap
+  - ifrs
+  - reconciliation
+  - month-end
+  - financial statements
+  - general ledger
+  - budgeting
+  - forecasting
+  - accounts payable
+  - accounts receivable
+  - audit
+  keywords_nice:
+  - sap
+  - oracle
+  - netsuite
+  - quickbooks
+  - erp
+  - power bi
+  - sql
+  - cpa
+  - variance analysis
+  - payroll
+  - tax
+  - consolidation
+  - hyperion
+  - blackline
+  avoid_description_terms:
+  - commission only
+  - unpaid
+  - pay to apply
+  - registration fee
+  - training fee
+  workday_search_terms:
+  - accountant
+  - financial analyst
+  - fp&a
+  - controller
+  - accounts payable
+  - payroll
+  - tax

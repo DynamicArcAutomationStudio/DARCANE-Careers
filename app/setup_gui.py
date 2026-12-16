@@ -982,9 +982,10 @@ class SetupApp:
         self.help(["Your sites list is the list of company career pages DArcane Careers checks.",
                    "Change it in Excel (left) or add one site at a time (right). Then click Next."])
         summary, problems = sitetool.check(path)
-        tabs = len(summary["tabs"])
+        tabs, groups = len(summary["tabs"]), len(summary.get("groups") or [])
         autowrap(ttk.Label(self.body, text=f"{path}\n{summary['rows']} sites ({summary['enabled']} switched on) in "
-                           f"{tabs} tab{'s' if tabs != 1 else ''}.", justify="left")).grid(
+                           f"{tabs} tab{'s' if tabs != 1 else ''}"
+                           + (f" and {groups} group{'s' if groups != 1 else ''}" if groups else "") + ".", justify="left")).grid(
             row=0, column=0, columnspan=2, sticky="ew", pady=(0, 8))
         self.body.columnconfigure(0, weight=1, uniform="sites")
         self.body.columnconfigure(1, weight=1, uniform="sites")
@@ -995,7 +996,8 @@ class SetupApp:
         for line in ["1. Click Open in Excel.",
                      "2. Add, change or remove rows. To pause a site, set its Enabled cell to N.",
                      "3. Save the file, then close Excel.",
-                     "4. Click Check the list to look for mistakes."]:
+                     "4. Click Check the list to look for mistakes.",
+                     "Optional: the Day column sets which days a site is checked, e.g. Mon or Weekdays (blank = every day)."]:
             autowrap(ttk.Label(left, text=line, style="Help.TLabel", justify="left")).pack(anchor="w", fill="x")
         b = ttk.Frame(left)
         b.pack(anchor="w", pady=6)
@@ -1153,7 +1155,7 @@ class SetupApp:
         ttk.Button(btns, text="Turn on, or change the time", command=self._daily_on).pack(side="left")
         ttk.Button(btns, text="Turn off", command=self._daily_off).pack(side="left", padx=6)
         notes = ["Close Excel before that time, or that day's results go to jobs_latest.xlsx.",
-                 "A full run checks every site and can take 3 to 5 hours. You can keep using your computer."]
+                 "A full run checks every site and can take several hours. You can keep using your computer."]
         if sys.platform == "darwin":
             notes.append("A Mac only runs it if it is awake at that time.")
         for n in notes:
@@ -1248,6 +1250,7 @@ class SetupApp:
         b = sw.backup(self.profile_path)
         sw.save(self.prof, self.profile_path)
         self.before = sw.load(self.profile_path)
+        self._refresh_daily_run()
         self.first_run = False
         self._show_state()
         db = self.data_dir / str(self.value("files.db_file", "jobhunt.db") or "jobhunt.db")
@@ -1263,6 +1266,15 @@ class SetupApp:
             messagebox.showinfo("Saved", "Your settings are saved. New matching jobs appear after the next run.",
                                 parent=self.root)
         return True
+
+    def _refresh_daily_run(self):
+        """A daily run set up by an older version keeps its old command; rewrite it so it uses the Day column."""
+        import scheduler
+        try:
+            if scheduler.status():
+                scheduler.write_launcher(self.profile_path)
+        except (RuntimeError, OSError):
+            pass
 
     def _after_rescore(self, code):
         if self.close_after_command:

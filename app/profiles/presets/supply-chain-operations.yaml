@@ -1,0 +1,134 @@
+# Starting point for supply chain, logistics, procurement, planning, warehouse and operations roles.
+# Everything here can be changed in DArcane Careers Setup.
+name: Supply chain and operations
+description: Supply chain, logistics, procurement, planning, inventory, warehouse and operations management roles.
+values:
+  target_titles:
+  - Supply Chain Manager
+  - Logistics Manager
+  - Operations Manager
+  - Procurement Manager
+  - Purchasing Manager
+  - Category Manager
+  - Buyer
+  - Senior Buyer
+  - Purchasing Agent
+  - Demand Planner
+  - Supply Planner
+  - Production Planner
+  - Materials Planner
+  - Materials Manager
+  - Inventory Manager
+  - Inventory Planner
+  - Warehouse Manager
+  - Distribution Manager
+  - Transportation Manager
+  - Logistics Coordinator
+  - Supply Chain Coordinator
+  - Supply Chain Analyst
+  - Operations Supervisor
+  - Production Supervisor
+  - Plant Manager
+  - Fulfillment Manager
+  title_keywords:
+  - supply chain
+  - logistics
+  - procurement
+  - purchasing
+  - sourcing
+  - planning
+  - planner
+  - inventory
+  - materials
+  - warehouse
+  - distribution
+  - transportation
+  - fulfillment
+  - production
+  - operations
+  - buyer
+  - demand
+  - supply
+  seniority_preferred:
+  - manager
+  - supervisor
+  - planner
+  - buyer
+  - coordinator
+  - analyst
+  - lead
+  seniority_acceptable:
+  - senior
+  - specialist
+  - associate
+  - assistant
+  - agent
+  seniority_stretch:
+  - director
+  - head of
+  - vp
+  - vice president
+  - chief
+  avoid_title_terms:
+  - intern
+  - internship
+  - trainee
+  - apprentice
+  - student
+  - sales
+  - account executive
+  - recruiter
+  - nurse
+  - driver
+  - forklift
+  - warehouse associate
+  - picker
+  - packer
+  - loader
+  - software engineer
+  - developer
+  - cashier
+  - store manager
+  - restaurant
+  - retail
+  keywords_must:
+  - supply chain
+  - logistics
+  - procurement
+  - inventory
+  - erp
+  - sap
+  - planning
+  - forecasting
+  - warehouse
+  - vendor
+  - purchase orders
+  - s&op
+  keywords_nice:
+  - oracle
+  - kanban
+  - lean
+  - six sigma
+  - wms
+  - tms
+  - excel
+  - power bi
+  - incoterms
+  - customs
+  - demand planning
+  - production scheduling
+  - cost reduction
+  avoid_description_terms:
+  - commission only
+  - unpaid
+  - pay to apply
+  - registration fee
+  - training fee
+  workday_search_terms:
+  - supply chain
+  - logistics
+  - procurement
+  - buyer
+  - planner
+  - warehouse manager
+  - operations manager

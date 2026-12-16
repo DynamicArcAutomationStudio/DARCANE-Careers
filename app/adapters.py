@@ -118,6 +118,8 @@ class JobList(list):
 def clean_text(s):
     """Repair mojibake ('â' dashes), drop unfilled template placeholders like [addressLocality]."""
     s = s or ""
+    if "&" in s and re.search(r"&(?:#\d+|#x[0-9a-fA-F]+|[A-Za-z]{2,8});", s):
+        s = htmllib.unescape(s)             # &amp; &#39; etc. left in titles by some career sites
     if re.search(r"[âÃ]", s):
         for enc in ("cp1252", "latin-1"):
             try:
@@ -197,6 +199,10 @@ def detect(http, url, forced="auto"):
     forced = (forced or "auto").strip().lower()
     if forced in ("generic", "playwright", "jsonapi", "adecco"):
         return forced, {"url": url}
+    if forced == "phenom":
+        return forced, _phenom_params(url)
+    if forced == "radancy":
+        return forced, _radancy_params(url)
     if forced == "sf_rmk":
         return forced, _rmk_params(url)
     if forced != "auto":
@@ -219,6 +225,10 @@ def detect(http, url, forced="auto"):
         p = match_ats(html, ats)
         if p:
             return ats, (_finish_oracle(p, url, html) if ats == "oracle_hcm" else p)
+    if 'id="search-results-list"' in html or "tmpwebeng" in html:
+        return "radancy", _radancy_params(url)
+    if "phApp.ddo" in html or "cdn.phenompeople.com" in html:
+        return "phenom", _phenom_params(url)
     if re.search(r"jobTitle-link|startrow=\d+", html) and re.search(r"/job/[^\"'<>\s]+/\d+/", html):
         return "sf_rmk", _rmk_params(url)
     return "generic", {"url": url}
@@ -727,6 +737,41 @@ def _guess_title(href, text):
     return _slug_title(href)
 
 
+_LOCALE_PREFIX = re.compile(r"^https?://[^/]+/((?:[a-z]{2}|global|mea|emea|apac)/[a-z]{2}(?:[-_][a-z]{2})?)(?=/)", re.I)
+
+
+def dedupe_locales(jobs):
+    """The same posting is often linked once per language path (/cn/zh/, /fr/fr/, /global/en/).
+    Where jobs share a title and differ only by that locale prefix, keep one, preferring English."""
+    groups, order = {}, []
+    for j in jobs:
+        key = (j["title"] or "").strip().lower()
+        m = _LOCALE_PREFIX.match(j.get("url") or "")
+        if not key or not m:
+            order.append(j)
+            continue
+        groups.setdefault(key, []).append((m.group(1).lower(), j))
+        order.append(("G", key))
+    out, done = [], set()
+    for x in order:
+        if isinstance(x, tuple):
+            key = x[1]
+            if key in done:
+                continue
+            done.add(key)
+            items = groups[key]
+            if len({pre for pre, _ in items}) == len(items) and len(items) > 1:
+                def rank(it):
+                    pre = it[0]
+                    return (0 if pre.endswith("/en") or pre.endswith("/en-us") else 1)
+                out.append(sorted(items, key=rank)[0][1])
+            else:
+                out.extend(j for _, j in items)
+        else:
+            out.append(x)
+    return out
+
+
 def _generic(http, p, ctx, use_browser):
     url = p["url"]
     html = render(url) if use_browser else http.get(url).text
@@ -756,7 +801,7 @@ def _generic(http, p, ctx, use_browser):
                 consider(href, "")
         except Exception:
             pass
-    out = JobList((good + unknown)[:cap])
+    out = JobList(dedupe_locales(good + unknown)[:cap])
     out.total_seen = len(seen)
     return out, False
 
@@ -851,11 +896,17 @@ def _loc_text(d):
 def jsonapi_list(http, p, ctx):
     """URL is a public JSON endpoint that lists jobs. Use {page} (1-based) or {page0} (0-based) where the page number goes."""
     tmpl, out, seen = p["url"], [], set()
+    post_body = None
+    if tmpl.upper().startswith("POST "):       # "POST https://host/api/jobs?page={page} | {json body}"
+        tmpl, _, body_txt = tmpl[5:].partition(" | ")
+        post_body = json.loads(body_txt.strip() or "{}")
+        tmpl = tmpl.strip()
     paged = "{page" in tmpl
     for n in range(0, 60 if paged else 1):
         url = tmpl.replace("{page0}", str(n)).replace("{page}", str(n + 1))
         base = urlparse(url)
-        items = _best_list(http.get(url).json())
+        data = http.post(url, json=post_body, headers={"Accept": "application/json"}).json() if post_body is not None else http.get(url).json()
+        items = _best_list(data)
         new = 0
         for d in items:
             title = _pick(d, _TITLE_K)
@@ -873,6 +924,150 @@ def jsonapi_list(http, p, ctx):
         if not new or len(out) >= ctx.get("max_jobs_per_site", 1500):
             break
     return out, True
+
+
+# --------------------------------------------------------------------------- Phenom People career sites ("phenom")
+# Many large employers (ITW, DuPont, Roche, Aerotek ...) run Phenom. The search page embeds its first results in
+# `phApp.ddo` and every further page comes from POST <site>/widgets with ddoKey "refineSearch".
+_PH_LOCALE = re.compile(r"^/((?:[a-z]{2}|global|mea|emea|apac))/([a-z]{2}(?:[-_][a-z]{2})?)(?=/|$)", re.I)
+
+
+def _phenom_params(url):
+    u = urlparse(url)
+    m = _PH_LOCALE.match(u.path or "")
+    return {"base": f"{u.scheme}://{u.netloc}", "cc": m.group(1).lower() if m else "us", "lang": m.group(2).lower() if m else "en"}
+
+
+def _phenom_ddo(html):
+    m = re.search(r"phApp\.ddo\s*=\s*", html or "")
+    if not m:
+        return {}
+    try:
+        return json.JSONDecoder().raw_decode(html, m.end())[0]
+    except ValueError:
+        return {}
+
+
+def _phenom_job(x, p):
+    seq = str(x.get("jobSeqNo") or x.get("jobId") or "")
+    if not seq or not x.get("title"):
+        return None
+    loc = x.get("location") or ""
+    if not loc:
+        loc = ", ".join(str(v) for v in (x.get("city"), x.get("state"), x.get("country")) if v)
+    ml = x.get("multi_location")
+    if isinstance(ml, list) and ml and all(isinstance(v, str) for v in ml):
+        loc = "; ".join(dict.fromkeys([loc] + ml)) if loc else "; ".join(ml)
+    slug = re.sub(r"[^A-Za-z0-9]+", "-", x["title"]).strip("-")
+    return job(seq, x["title"], location=loc, url=f"{p['base']}/{p['cc']}/{p['lang']}/job/{seq}/{slug}",
+               description=html_to_text(x.get("descriptionTeaser") or ""), posted=str(x.get("postedDate") or "")[:10],
+               department=str(x.get("category") or ""))
+
+
+def phenom_list(http, p, ctx):
+    page_url = f"{p['base']}/{p['cc']}/{p['lang']}/search-results"
+    html = http.get(page_url).text
+    ddo = _phenom_ddo(html)
+    eager = ddo.get("eagerLoadRefineSearch") or {}
+    raw = list((eager.get("data") or {}).get("jobs") or [])
+    total = int(eager.get("totalHits") or eager.get("hits") or 0)
+    ref = re.search(r'"refNum"\s*:\s*"([^"]+)"', html)
+    pid = re.search(r'"pageId"\s*:\s*"([^"]+)"', html)
+    cap = ctx.get("max_jobs_per_site", 1500)
+    complete = True
+    exhausted = bool(raw) and len(raw) >= total
+    if (len(raw) < total or not raw) and len(raw) < cap:      # also ask when the page embedded nothing
+        for _ in range(200):
+            body = {"lang": f"{p['lang']}_{p['cc'] if len(p['cc']) == 2 else 'us'}", "deviceType": "desktop",
+                    "country": p["cc"] if len(p["cc"]) == 2 else "us", "pageName": "search-results", "ddoKey": "refineSearch",
+                    "sortBy": "", "subsearch": "", "from": len(raw), "jobs": True, "counts": True, "all_fields": [],
+                    "size": 50, "clearAll": False, "jdsource": "facets", "isSliderEnable": False, "siteType": "external",
+                    "keywords": "", "global": True, "selected_fields": {}, "locationData": {}}
+            if ref:
+                body["refNum"] = ref.group(1)
+            if pid:
+                body["pageId"] = pid.group(1)
+            try:
+                d = http.post(f"{p['base']}/widgets", json=body, headers={"Accept": "application/json", "Referer": page_url}).json()
+            except HttpError:
+                if not raw:
+                    raise
+                complete = False
+                break
+            rs = d.get("refineSearch") or {}
+            got = (rs.get("data") or {}).get("jobs") or []
+            total = int(rs.get("totalHits") or total or 0)
+            if not got:
+                exhausted = bool(raw)
+                break
+            raw.extend(got)
+            if len(raw) >= total:
+                exhausted = True
+            if exhausted or len(raw) >= cap:
+                break
+    out, seen = [], set()
+    for x in raw:
+        j = _phenom_job(x, p)
+        if j and j["ext_id"] not in seen:
+            seen.add(j["ext_id"])
+            out.append(j)
+    if not out and total:
+        raise HttpError("Phenom: job list found but no jobs could be read (site layout changed?)")
+    return out, bool(complete and out and exhausted and len(raw) < cap)
+
+
+# --------------------------------------------------------------------------- Radancy / TalentBrew career sites ("radancy")
+# Sanofi, 3M and many others: server-rendered results at <site>/<lang>/search-jobs, 15 per page, ?p=N for further pages.
+def _radancy_params(url):
+    u = urlparse(url)
+    m = re.match(r"^/([a-z]{2}(?:[-_][a-z]{2})?)(?=/|$)", u.path or "", re.I)
+    return {"base": f"{u.scheme}://{u.netloc}", "lang": m.group(1).lower() if m else ""}
+
+
+def _radancy_parse(html, base):
+    soup = BeautifulSoup(html or "", "html.parser")
+    out = []
+    for a in soup.find_all("a", href=True):
+        jid = a.get("data-job-id") or ""
+        href = a["href"]
+        if not jid and not (re.search(r"/job/", href) and a.find(["h2", "h3"])):
+            continue
+        h = a.find(["h2", "h3"])
+        title = (h.get_text(" ", strip=True) if h else a.get_text(" ", strip=True)).strip()
+        loc = a.find(class_=re.compile(r"job-location|location", re.I))
+        if not title:
+            continue
+        out.append(job(jid or href, title, location=loc.get_text(" ", strip=True) if loc else "", url=urljoin(base, href)))
+    return out
+
+
+def radancy_list(http, p, ctx):
+    base, lang = p["base"], p["lang"]
+    cap = ctx.get("max_jobs_per_site", 1500)
+    out, seen = [], set()
+    ended = False
+    for page in range(1, 201):
+        url = f"{base}{'/' + lang if lang else ''}/search-jobs" + (f"?p={page}" if page > 1 else "")
+        try:
+            html = http.get(url).text
+        except HttpError:
+            if not out:
+                raise
+            break
+        new = 0
+        for j in _radancy_parse(html, base):
+            if j["ext_id"] not in seen:
+                seen.add(j["ext_id"])
+                out.append(j)
+                new += 1
+        if not new:
+            ended = bool(out)
+            break
+        if len(out) >= cap:
+            break
+    if not out:
+        raise HttpError("Radancy: no jobs could be read from the search page (site layout different?)")
+    return out, bool(ended and len(out) < cap)
 
 
 # --------------------------------------------------------------------------- Adecco country sites ("adecco")
@@ -960,6 +1155,8 @@ ADAPTERS = {
     "sf_rmk": (rmk_list, generic_detail),
     "jsonapi": (jsonapi_list, None),
     "adecco": (adecco_list, None),
+    "phenom": (phenom_list, generic_detail),
+    "radancy": (radancy_list, generic_detail),
     "generic": (generic_list, generic_detail),
     "playwright": (playwright_list, generic_detail),
 }

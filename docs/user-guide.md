@@ -205,7 +205,7 @@ Extra spaces and stray marks at the start (such as `-` or `*`) are tidied away w
 
 | Step | What you choose | Tips |
 |---|---|---|
-| **1. Career type** | A starting point: *Supply chain, data and pricing analyst*, *IT infrastructure and service management leadership*, or *Start from scratch* | It fills in typical titles, levels, skills and search words, which you then adjust. Later, you can start again from another career type here: your countries, sites and daily run stay the same. |
+| **1. Career type** | A starting point: *Supply chain, data and pricing analyst*, *Finance and accounting*, *IT infrastructure and service management leadership*, *Software engineering*, *Supply chain and operations*, or *Start from scratch* | It fills in typical titles, levels, skills and search words, which you then adjust. Later, you can start again from another career type here: your countries, sites and daily run stay the same. |
 | **2. Job titles** | Titles you want; title words | Full titles score highest. Title words give partial credit, so "supply chain" also catches "Supply Chain Planner". |
 | **3. Level** | Levels you want; levels that are fine; stretch levels; words that rule a title out | Put "intern" or "sales" in *rule out* to drop those jobs completely. |
 | **4. Skills** | Key skills; nice-to-have skills; phrases that cost points | Looked for in the job title and description. A key skill found earns 2 points, a nice-to-have 1. 8 points earn the full skills score. Each "costs points" phrase found takes 10 points off. |
@@ -252,8 +252,22 @@ separated by commas to add them; type `-2,5` to remove items 2 and 5, or `-2-5` 
 
 On Windows, DArcane Careers stops the PC from going to sleep while a run is in progress, then lets it sleep again.
 
-A full run with the starter list takes **3 to 5 hours**, mostly because Workday sites limit how fast they answer and DArcane Careers waits politely between retries. Use `--batch 40` to check part of the list per run instead. While it runs
-you'll see one line per site: `ok` with the number of jobs, or `FAIL` with the reason.
+A full run takes **several hours**, mostly because Workday sites limit how fast they answer and DArcane Careers waits
+politely between retries. With the original 177 sites it took 3 to 5 hours; the starter list now has 283, so expect longer.
+Ways to shorten it:
+
+- **Day column:** in sites.xlsx, give sites a Day (for example `Mon` or `Weekdays`) so each is checked only on those days.
+  The daily run follows it. A blank Day means every day.
+- **Quiet sites:** a site that has had no job matching your settings for 90 days is checked once a week instead of daily.
+  As soon as it has a match again, it goes back to daily. This starts once your sites list is 90 days old; the names are
+  in `logs/quiet_sites.txt`. `darcane run --include-quiet` checks them anyway.
+- **Part of the list:** `darcane run --batch 40` checks the 40 sites checked longest ago; `--group Finance` checks one group.
+
+While it runs you'll see one line per site: `ok` with the number of jobs, or `FAIL` with the reason.
+A site may answer `HTTP 429`, which means "slow down". That's normal: it is checked again on the next run.
+
+**Changed a site's address or removed a row?** At the start of each run, jobs from addresses that are no longer
+anywhere in sites.xlsx are closed, so they don't linger in your tracker. Switching a row off (Enabled = N) keeps its jobs.
 
 **Close jobs.xlsx in Excel before a run.** If it's open, DArcane Careers can't update it and saves that run's results to
 `jobs_latest.xlsx` next to it instead.
@@ -314,7 +328,8 @@ is copied to the `backups` folder first, and **Keep the list I had** puts it bac
 
 ![The sites list step](images/setup-sites.png)
 
-**Edit in Excel:** each tab is a group of sites (for example Banks or Tech). Columns:
+**Edit in Excel:** the shared list has a tab per group of sites, such as *Healthcare & Pharma* or *Energy & Utilities*.
+Columns:
 
 | Column | What to put |
 |---|---|
@@ -323,15 +338,25 @@ is copied to the `backups` folder first, and **Keep the list I had** puts it bac
 | URL | The page that lists the jobs |
 | Type | Usually `Auto`. See below |
 | Notes | Anything. DArcane Careers ignores it |
+| Group | Optional label, such as Finance. `darcane run --group Finance` checks only that group |
+| Day | Optional: which days to check the site. `Daily` or blank, `Mon` ... `Sun`, `Weekdays`, or several such as `Mon, Thu` |
+
+If you set up the daily run before version 0.3.0, open Setup and click **Save** once, so the daily run starts following
+the Day column.
 
 | Type | Use for |
 |---|---|
 | Auto | Almost everything. DArcane Careers works out the platform |
 | greenhouse, lever, ashby, workday, smartrecruiters, workable, recruitee | Force a common hiring platform, if Auto picks the wrong one |
 | oracle_hcm, eightfold, sf_rmk | Oracle Cloud HCM, Eightfold and SAP SuccessFactors career sites, which Auto can't always recognize |
-| adecco, jsonapi | Adecco's country job sites (35 countries supported), and sites that load their jobs from a simple data feed |
+| phenom, radancy | Phenom and Radancy (TalentBrew) career sites, used by many large employers. Auto recognizes them from the page |
+| adecco | Adecco's country job sites (35 countries supported) |
+| jsonapi | Sites that load their jobs from a simple data feed (see the note below the table) |
 | generic | An ordinary careers page that isn't on a known platform |
 | playwright | Sites that show no jobs until JavaScript runs. Needs the browser engine |
+
+For a jsonapi feed that needs a POST request, write the URL like this, with the request body after the `|`:
+`POST https://host/api?page={page} | {"json": "body"}`
 
 **Adecco sites in other languages:** Adecco sites in Italy, Germany, France, Spain, Belgium and the Netherlands list many
 jobs, but few reach your tracker, because their titles are in the local language and your title rules are in English.
@@ -420,6 +445,7 @@ data files are read from the folder that holds the profile.
 | `backups/` | Earlier versions of profile.yaml (made by Setup) and of jobs.xlsx (the last 14, made before each run) | Yes |
 | `logs/jobhunt.log` | Detailed log of every run | Read only |
 | `logs/scheduled.log` | Output of the daily run | Read only |
+| `logs/quiet_sites.txt` | Sites skipped as quiet on the last run | Read only |
 | `logs/setup.log`, `logs/setup-errors.log` | Messages and errors from the Setup window | Read only |
 | `run_darcane.cmd` / `.sh` | Started by the daily run | Recreated by Setup |
 
@@ -430,7 +456,7 @@ Run `darcane --help` or `darcane <command> --help` for the full list.
 | Command | Options |
 |---|---|
 | `darcane setup [--text]` | The default when no command is given. Opens the Setup window; `--text` asks the questions in the terminal instead |
-| `darcane run` | `--batch N`: check only N sites, oldest first. `--all`: every site. `--only TEXT`: sites whose name or URL contains TEXT. `--redetect`: re-check each site's platform. `--rescore`: also re-rank stored jobs |
+| `darcane run` | `--batch N`: check only N sites, oldest first. `--all`: every site. `--only TEXT`: sites whose name or URL contains TEXT. `--group NAME`: one Group. `--today`: only sites whose Day includes today (the daily run uses this). `--day Mon`: as `--today` for another day. `--include-quiet`: also check quiet sites. `--redetect`: re-check each site's platform. `--rescore`: also re-rank stored jobs |
 | `darcane rescore` | Re-rank stored jobs after changing settings. No internet. (A run also re-ranks everything by itself when your scoring settings have changed) |
 | `darcane check [--only TEXT] [--browser]` | Test every site without saving anything; writes `site_check.xlsx` with suggested fixes |
 | `darcane diagnose <url> [--browser]` | Explain why one URL does or doesn't work |
@@ -476,6 +502,8 @@ Every key, matched case-insensitively. Lists can be written `[a, b]` or one `- i
 | `run.generic_max_links` | 40 | Job links followed on an ordinary careers page |
 | `run.max_jobs_per_site` | 3000 | Safety limit per site |
 | `run.stale_after_days` | 0 | 0 keeps closed jobs you have worked on; others leave the tracker |
+| `run.quiet_after_days` | 90 | A site with no matching job for this many days becomes a quiet site |
+| `run.quiet_check_days` | 7 | Quiet sites are checked every this many days |
 | `target_titles` | | Full titles you want |
 | `title_keywords` | | Words giving partial title credit |
 | `seniority_preferred` / `_acceptable` / `_stretch` | | Level words, best to least |

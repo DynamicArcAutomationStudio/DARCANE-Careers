@@ -41,7 +41,7 @@ def parse_time(text):
 def write_launcher(profile_path):
     data = Path(profile_path).parent
     (data / "logs").mkdir(parents=True, exist_ok=True)
-    cmd = paths.self_command("--profile", str(profile_path), "run")
+    cmd = paths.self_command("--profile", str(profile_path), "run", "--today")  # honours the Day column of sites.xlsx
     log = data / "logs" / "scheduled.log"
     if WINDOWS:
         path = data / "run_darcane.cmd"

@@ -57,10 +57,12 @@ SITE_HEADS = {
     "url": {"url", "link", "career url", "careers url", "career site", "website", "careers page", "career page"},
     "type": {"type", "ats", "platform", "adapter"},
     "notes": {"notes", "note", "comment", "tags", "category"},
+    "group": {"group", "industry", "sector", "batch"},
+    "day": {"day", "days", "run day", "run days", "schedule"},
 }
 
 
-def read_sites(path):
+def read_sites(path, include_disabled=False):
     """Every sheet with a URL column is read, so you can organise sites by tab/category. Blank URLs are skipped."""
     wb = load_workbook(path, read_only=True, data_only=True)
     out, seen = [], set()
@@ -84,48 +86,81 @@ def read_sites(path):
             url = str(g("url")).strip()
             if not url:
                 continue
-            if not re.match(r"https?://", url, re.I):
+            if not re.match(r"(POST\s+)?https?://", url, re.I):
                 url = "https://" + url
             en = str(g("enabled")).strip().lower()
-            if en in ("n", "no", "false", "0", "x", "off", "skip"):
+            if en in ("n", "no", "false", "0", "x", "off", "skip") and not include_disabled:
                 continue
             if url in seen:
                 continue
             seen.add(url)
             company = str(g("company")).strip() or re.sub(r"^www\.", "", re.sub(r"https?://", "", url).split("/")[0])
             out.append({"url": url, "company": company, "type": str(g("type")).strip() or "Auto",
-                        "notes": str(g("notes")).strip(), "sheet": ws.title})
+                        "notes": str(g("notes")).strip(), "sheet": ws.title,
+                        "group": str(g("group")).strip(), "day": str(g("day")).strip()})
     wb.close()
     return out
+
+
+_DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
+
+
+def parse_days(text):
+    """'Mon', 'Mon, Thu', 'Weekdays', 'Daily' or blank -> (set of weekday numbers 0=Mon..6=Sun, unknown words).
+    Blank or Daily means every day, so a sites list without a Day column behaves exactly as before."""
+    words = [w for w in re.split(r"[\s,;/&+]+", (text or "").strip().lower()) if w]
+    if not words:
+        return set(range(7)), []
+    days, bad = set(), []
+    for w in words:
+        if w in ("daily", "every", "everyday", "day", "all", "and"):
+            days |= set(range(7))
+        elif w in ("weekday", "weekdays"):
+            days |= set(range(5))
+        elif w in ("weekend", "weekends"):
+            days |= {5, 6}
+        elif w[:3] in _DAYS and w[3:] in ("", "s", "day", "days", "sday", "nesday", "rsday", "urday", "ursday", "uesday", "nday"):
+            days.add(_DAYS.index(w[:3]))
+        else:
+            bad.append(w)
+    return (days or set(range(7))), bad
+
+
+def day_matches(text, weekday):
+    """True if a site with this Day text is polled on this weekday (0=Monday)."""
+    return weekday in parse_days(text)[0]
 
 
 def write_sites_template(path):
     wb = Workbook()
     ws = wb.active
     ws.title = "Sites"
-    heads = ["Enabled", "Company", "URL", "Type", "Notes"]
+    heads = ["Enabled", "Company", "URL", "Type", "Notes", "Group", "Day"]
     ws.append(heads)
     examples = [
-        ("Y", "Example - Greenhouse company", "https://boards.greenhouse.io/examplecompany", "Auto", "delete these example rows"),
-        ("Y", "Example - Lever company", "https://jobs.lever.co/examplecompany", "Auto", ""),
-        ("Y", "Example - Workday company", "https://example.wd5.myworkdayjobs.com/en-US/External", "Auto", ""),
-        ("Y", "Example - own careers page", "https://www.example.com/careers", "Auto", "tries JSON-LD, then job links"),
-        ("N", "Example - switched off", "https://jobs.ashbyhq.com/example", "Auto", "Enabled = N skips the row"),
+        ("Y", "Example - Greenhouse company", "https://boards.greenhouse.io/examplecompany", "Auto", "delete these example rows", "Technology", "Daily"),
+        ("Y", "Example - Lever company", "https://jobs.lever.co/examplecompany", "Auto", "", "Technology", "Daily"),
+        ("Y", "Example - Workday company", "https://example.wd5.myworkdayjobs.com/en-US/External", "Auto", "", "Finance", "Mon"),
+        ("Y", "Example - own careers page", "https://www.example.com/careers", "Auto", "tries JSON-LD, then job links", "Manufacturing", "Tue, Fri"),
+        ("N", "Example - switched off", "https://jobs.ashbyhq.com/example", "Auto", "Enabled = N skips the row", "", ""),
     ]
     for r in examples:
         ws.append(r)
-    for c in range(1, 6):
+    for c in range(1, 8):
         ws.cell(row=1, column=c).font = HEAD_FONT
         ws.cell(row=1, column=c).fill = HEAD_FILL
-    for i, w in enumerate([9, 34, 70, 16, 44], 1):
+    for i, w in enumerate([9, 34, 70, 16, 44, 22, 14], 1):
         ws.column_dimensions[get_column_letter(i)].width = w
     ws.freeze_panes = "A2"
-    dv = DataValidation(type="list", formula1='"Auto,greenhouse,lever,ashby,workday,smartrecruiters,workable,recruitee,oracle_hcm,eightfold,sf_rmk,jsonapi,adecco,generic,playwright"', allow_blank=True)
+    dv = DataValidation(type="list", formula1='"Auto,greenhouse,lever,ashby,workday,smartrecruiters,workable,recruitee,oracle_hcm,eightfold,sf_rmk,jsonapi,adecco,phenom,radancy,generic,playwright"', allow_blank=True)
     ws.add_data_validation(dv)
     dv.add("D2:D2000")
     dv2 = DataValidation(type="list", formula1='"Y,N"', allow_blank=True)
     ws.add_data_validation(dv2)
     dv2.add("A2:A2000")
+    dv3 = DataValidation(type="list", formula1='"Daily,Mon,Tue,Wed,Thu,Fri,Sat,Sun,Weekdays"', allow_blank=True, showErrorMessage=False)
+    ws.add_data_validation(dv3)     # pick one, or type several: "Mon, Thu"
+    dv3.add("G2:G2000")
     ins = wb.create_sheet("Instructions")
     for line in [
         "Paste one career-page URL per row. Only the URL is required.",
@@ -133,6 +168,9 @@ def write_sites_template(path):
         "Type: leave as Auto. The tool recognises Greenhouse, Lever, Ashby, Workday, Oracle Cloud HCM, Eightfold, SuccessFactors career sites, SmartRecruiters, Workable and Recruitee",
         "  from the URL or from the page's HTML. Use 'generic' for a plain careers page, 'playwright' for JavaScript-only pages.",
         "Enabled: N (or x) skips a row without deleting it.",
+        "Group: any label you like (Finance, Manufacturing, Healthcare ...). Use it with:  python jobhunt.py run --group Finance",
+        "Day: when to poll the site: Daily (or blank), Mon ... Sun, several days like 'Mon, Thu', or Weekdays. Used by:  python jobhunt.py run --today",
+        "  A site with no Day is polled every day, so you can add Day later, group by group.",
         "You may add more tabs (e.g. one per category). Any tab with a 'URL' column is read; this Instructions tab is ignored.",
         "After editing, save and close the file, then run the tool. See the 'Sites' tab in jobs.xlsx for per-site health.",
     ]:
