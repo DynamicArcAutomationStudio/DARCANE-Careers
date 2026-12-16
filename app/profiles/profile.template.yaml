@@ -19,6 +19,8 @@ run:
   generic_max_links: 40       # max job links followed on a non-ATS careers page
   max_jobs_per_site: 3000
   stale_after_days: 0         # 0 = keep closed jobs you touched; others vanish from export
+  quiet_after_days: 90        # a site with no matching job for this many days is only checked...
+  quiet_check_days: 7         # ...every this many days. A new match puts it back to daily at once
 
 # ---- what you are looking for ------------------------------------------------
 # Full job titles you want. Close matches score highest.

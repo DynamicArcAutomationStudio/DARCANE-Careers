@@ -12,7 +12,7 @@ notes are kept every time it runs.
 
 - **Free and private.** It runs on your own computer. No account, no AI service, no API keys, no tracking.
 - **Reads the big hiring platforms directly.** Greenhouse, Lever, Ashby, Workday, SmartRecruiters,
-  Workable, Recruitee, Oracle Cloud HCM, Eightfold and SAP SuccessFactors, plus ordinary careers pages. A built-in browser engine handles sites made entirely in JavaScript.
+  Workable, Recruitee, Oracle Cloud HCM, Eightfold, SAP SuccessFactors, Phenom and Radancy, plus ordinary careers pages. A built-in browser engine handles sites made entirely in JavaScript.
 - **Ranks jobs your way.** Titles, level, skills, locations, countries and remote work all count.
 - **No coding.** A Setup window creates your settings, step by step. Open it again any time to change them.
 - **Runs itself.** Optional daily run on Windows, macOS and Linux.
@@ -59,7 +59,7 @@ Changed your mind about something? Open **DArcane Careers Setup** again and clic
 | Command | What it does |
 |---|---|
 | `darcane setup` | Open the Setup window: preferences, sites list, daily run and browser engine (`--text` for the terminal version) |
-| `darcane run` | Check the career sites, score jobs, update `jobs.xlsx` (`--batch N`, `--all`, `--only TEXT`) |
+| `darcane run` | Check the career sites, score jobs, update `jobs.xlsx` (`--batch N`, `--all`, `--only TEXT`, `--group NAME`, `--today`) |
 | `darcane rescore` | Re-rank the jobs you already have after changing settings. No internet needed |
 | `darcane sites add <url>` | Add a career site; the platform is detected for you |
 | `darcane sites check` | Find problems in your sites list |
@@ -81,11 +81,14 @@ Updates and uninstalling never touch it.
 
 ## Known limits
 
-- **Full runs are slow:** 3 to 5 hours with the starter list, because Workday sites limit request rates and DArcane Careers
-  waits between retries. Run it daily in the background, or check part of the list with `darcane run --batch 40`.
+- **Full runs are slow:** several hours with the 283-site starter list (3 to 5 with the original 177), because Workday
+  sites limit request rates and DArcane Careers waits between retries. Run it daily in the background, give sites a Day
+  in sites.xlsx, or check part of the list with `darcane run --batch 40` or `--group NAME`. Sites with no matching job
+  for 90 days are checked weekly.
 - **English title rules:** Adecco sites in Italy, Germany, France, Spain, Belgium and the Netherlands list many jobs but few are
   kept, because their titles are in the local language. Add local-language titles in Setup if you want them.
 - **Some sites need work:** `app/starter/sites-needing-work.csv` lists sites that returned no jobs in testing.
+- **No dedicated reader yet** for Avature, Taleo, iCIMS or Beamery sites (try Type `playwright`), or for job feeds that need a sign-in token.
 
 ## Using it responsibly
 

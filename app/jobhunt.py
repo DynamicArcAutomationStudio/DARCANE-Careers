@@ -6,7 +6,7 @@ import re
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 
 import yaml
@@ -18,7 +18,7 @@ import scoring
 import xlsxio
 from store import Store, job_id, now
 
-__version__ = "0.2.2"
+__version__ = "0.3.0"
 BASE = Path(__file__).resolve().parent
 LOG_FH = None
 
@@ -138,6 +138,55 @@ def _keep_awake(on):
         pass
 
 
+def pick_sites(sites, group=None, today=False, day=None, weekday=None):
+    """Apply --group and --today/--day to the site list. Returns (sites, message). Sites with no Day are polled every day."""
+    note = []
+    if group:
+        want = group.strip().lower()
+        names = sorted({s.get("group") for s in sites if s.get("group")})
+        sites = [s for s in sites if (s.get("group") or "").strip().lower() == want]
+        note.append(f"group '{group}': {len(sites)} site(s)" + ("" if sites else f"  (groups in sites.xlsx: {', '.join(names) or 'none yet'})"))
+    if today or day:
+        names = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+        if day:
+            wd = xlsxio.parse_days(day)[0]
+            if len(wd) != 1:
+                raise SystemExit(f"--day needs one weekday such as Mon (got '{day}')")
+            wd = next(iter(wd))
+        else:
+            wd = weekday if weekday is not None else datetime.now().weekday()
+        for s in sites:
+            bad = xlsxio.parse_days(s.get("day"))[1]
+            if bad:
+                log(f"  Day '{s.get('day')}' for {s['company']} not understood ({', '.join(bad)}); polled daily")
+        before = len(sites)
+        sites = [s for s in sites if xlsxio.day_matches(s.get("day"), wd)]
+        note.append(f"{names[wd]}: {len(sites)} of {before} site(s) are scheduled for today")
+    return sites, "; ".join(note)
+
+
+def quiet_sites(sites, rows, last_new, today=None, quiet_days=90, every_days=7):
+    """Sites that have given no relevant job for `quiet_days` are only polled every `every_days`.
+    -> (sites to skip this run). A site that yields a job is back on its normal schedule at once (its newest job is then recent).
+    Sites that are new, broken or listing nothing are never put on the slow schedule."""
+    today = today or date.today()
+    skip = []
+    for s in sites:
+        r = rows.get(s["url"]) or {}
+        added = r.get("added")
+        if not added or r.get("last_status") != "OK" or not (r.get("last_count") or 0):
+            continue
+        if (today - date.fromisoformat(added[:10])).days < quiet_days:
+            continue
+        newest = last_new.get(s["url"])
+        if newest and (today - date.fromisoformat(newest[:10])).days < quiet_days:
+            continue
+        polled = r.get("last_polled")
+        if polled and (today - date.fromisoformat(polled[:10])).days < every_days:
+            skip.append(s)
+    return skip
+
+
 def cmd_run(args):
     _keep_awake(True)
     try:
@@ -173,13 +222,32 @@ def _run(args):
     log(f"[0] Imported tracking edits for {n} job(s) from the tracker workbook")
 
     sites = xlsxio.read_sites(P["sites"])
+    orphans = store.close_orphans({s["url"] for s in xlsxio.read_sites(P["sites"], include_disabled=True)})
+    if orphans:
+        log(f"[1] closed {orphans} job(s) belonging to site URLs that are no longer in sites.xlsx (URL changed or row removed)")
     if args.only:
         sites = [s for s in sites if args.only.lower() in (s["company"] + s["url"]).lower()]
+    sites, note = pick_sites(sites, group=getattr(args, "group", None), today=getattr(args, "today", False), day=getattr(args, "day", None))
     store.sync_sites(sites)
     rows = store.site_rows()
+    quiet = []
+    if not (args.only or getattr(args, "group", None) or getattr(args, "include_quiet", False)):
+        quiet = quiet_sites(sites, rows, store.last_new_job(R.get("min_score_export", 35)),
+                            quiet_days=R.get("quiet_after_days", 90), every_days=R.get("quiet_check_days", 7))
+        if quiet:
+            qurls = {s["url"] for s in quiet}
+            sites = [s for s in sites if s["url"] not in qurls]
+            try:
+                (P["root"] / "logs" / "quiet_sites.txt").write_text(
+                    f"{now()}  skipped today as quiet ({len(quiet)}):\n" + "\n".join(f"  {s['company']}" for s in sorted(quiet, key=lambda x: x['company'])) + "\n", encoding="utf-8")
+            except OSError:
+                pass
+            log(f"[1] {len(quiet)} quiet site(s) skipped today (no relevant job for {R.get('quiet_after_days', 90)}+ days; checked every {R.get('quiet_check_days', 7)} days)")
     batch = 0 if args.all else (args.batch if args.batch is not None else R.get("batch_size", 0))
     order = sorted(sites, key=lambda s: rows.get(s["url"], {}).get("last_polled") or "")
     todo = order[:batch] if batch else order
+    if note:
+        log(f"[1] {note}")
     log(f"[1] Polling {len(todo)} of {len(sites)} sites (oldest-polled first)")
 
     embedder = None if args.no_embed else scoring.make_embedder(prof)
@@ -488,6 +556,10 @@ def main():
     r.add_argument("--batch", type=int, help="poll only this many sites (oldest-polled first)")
     r.add_argument("--all", action="store_true", help="ignore batch_size, poll every site")
     r.add_argument("--only", help="only sites whose company/URL contains this text")
+    r.add_argument("--group", help="only sites in this Group (the Group column of sites.xlsx), e.g. Finance")
+    r.add_argument("--today", action="store_true", help="only sites whose Day column includes today (blank or Daily = every day)")
+    r.add_argument("--day", help="like --today for another weekday, e.g. --day Mon (for testing)")
+    r.add_argument("--include-quiet", action="store_true", help="also poll quiet sites (no relevant job for 90+ days), which are normally checked weekly")
     r.add_argument("--redetect", action="store_true", help="re-detect the ATS type of each site")
     r.add_argument("--rescore", action="store_true", help="re-score all stored jobs")
     r.add_argument("--no-embed", action="store_true")

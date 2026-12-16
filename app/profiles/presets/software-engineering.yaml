@@ -1,0 +1,144 @@
+# Starting point for software, platform, DevOps and data engineering roles, from engineer to engineering manager.
+# Everything here can be changed in DArcane Careers Setup.
+name: Software engineering
+description: Software, backend, frontend, full stack, mobile, DevOps, site reliability and data engineering roles.
+values:
+  target_titles:
+  - Software Engineer
+  - Senior Software Engineer
+  - Staff Software Engineer
+  - Software Developer
+  - Software Development Engineer
+  - Backend Engineer
+  - Frontend Engineer
+  - Full Stack Engineer
+  - Mobile Engineer
+  - iOS Engineer
+  - Android Engineer
+  - Platform Engineer
+  - DevOps Engineer
+  - Site Reliability Engineer
+  - Cloud Engineer
+  - Data Engineer
+  - Machine Learning Engineer
+  - Security Engineer
+  - QA Engineer
+  - Test Automation Engineer
+  - Engineering Manager
+  - Software Engineering Manager
+  - Technical Lead
+  - Tech Lead
+  title_keywords:
+  - software
+  - backend
+  - back end
+  - frontend
+  - front end
+  - full stack
+  - fullstack
+  - mobile
+  - devops
+  - site reliability
+  - sre
+  - platform engineer
+  - cloud engineer
+  - data engineer
+  - machine learning
+  - developer
+  - qa engineer
+  - test automation
+  - engineering manager
+  seniority_preferred:
+  - engineer
+  - developer
+  - senior
+  - staff
+  - lead
+  - engineering manager
+  seniority_acceptable:
+  - junior
+  - associate
+  - intermediate
+  - mid-level
+  seniority_stretch:
+  - principal
+  - director
+  - head of
+  - vp
+  - vice president
+  avoid_title_terms:
+  - intern
+  - internship
+  - trainee
+  - apprentice
+  - student
+  - sales
+  - account executive
+  - recruiter
+  - nurse
+  - driver
+  - mechanical
+  - civil
+  - electrical
+  - hvac
+  - construction
+  - hardware
+  - manufacturing
+  - field service
+  - customer success
+  - support engineer
+  - technical writer
+  - solutions consultant
+  - presales
+  - pre-sales
+  keywords_must:
+  - python
+  - java
+  - javascript
+  - typescript
+  - go
+  - golang
+  - c#
+  - c++
+  - rust
+  - kotlin
+  - swift
+  - react
+  - node
+  - kubernetes
+  - aws
+  - azure
+  - gcp
+  - sql
+  - api
+  - microservices
+  keywords_nice:
+  - docker
+  - terraform
+  - ci/cd
+  - git
+  - agile
+  - scrum
+  - graphql
+  - rest
+  - postgres
+  - redis
+  - kafka
+  - spark
+  - testing
+  - code review
+  - observability
+  avoid_description_terms:
+  - commission only
+  - unpaid
+  - pay to apply
+  - registration fee
+  - training fee
+  workday_search_terms:
+  - software engineer
+  - developer
+  - devops
+  - site reliability
+  - data engineer
+  - platform engineer
+  - machine learning

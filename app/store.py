@@ -37,6 +37,11 @@ class Store:
         self.db = sqlite3.connect(str(path))
         self.db.row_factory = sqlite3.Row
         self.db.executescript(SCHEMA)
+        cols = {r["name"] for r in self.db.execute("PRAGMA table_info(sites)")}
+        if "added" not in cols:      # when the site first entered the list (for the quiet-site check)
+            self.db.execute("ALTER TABLE sites ADD COLUMN added TEXT")
+            self.db.execute("""UPDATE sites SET added=COALESCE((SELECT MIN(first_seen) FROM jobs WHERE jobs.site_url=sites.url), ?)""",
+                            (date.today().isoformat(),))
         self.db.commit()
 
     def close(self):
@@ -46,12 +51,17 @@ class Store:
     # ---- sites -------------------------------------------------------------
     def sync_sites(self, sites):
         for s in sites:
-            self.db.execute("INSERT INTO sites(url, company) VALUES(?,?) ON CONFLICT(url) DO UPDATE SET company=excluded.company",
-                            (s["url"], s["company"]))
+            self.db.execute("INSERT INTO sites(url, company, added) VALUES(?,?,?) ON CONFLICT(url) DO UPDATE SET company=excluded.company",
+                            (s["url"], s["company"], date.today().isoformat()))
         self.db.commit()
 
     def site_rows(self):
         return {r["url"]: dict(r) for r in self.db.execute("SELECT * FROM sites")}
+
+    def last_new_job(self, min_score=0):
+        """site url -> date its newest relevant job (score >= min_score, or not yet scored) was first seen"""
+        q = "SELECT site_url, MAX(first_seen) AS d FROM jobs WHERE score IS NULL OR score>=? GROUP BY site_url"
+        return {r["site_url"]: r["d"] for r in self.db.execute(q, (min_score,))}
 
     def save_detect(self, url, ats, params):
         self.db.execute("UPDATE sites SET ats=?, params=? WHERE url=?", (ats, json.dumps(params), url))
@@ -113,6 +123,16 @@ class Store:
         gone = [r["id"] for r in cur if r["id"] not in seen_ids]
         self.db.executemany("UPDATE jobs SET is_open=0 WHERE id=?", [(i,) for i in gone])
         return len(gone)
+
+    def close_orphans(self, site_urls):
+        """Close open jobs whose site URL is no longer anywhere in sites.xlsx (the URL was changed or the row removed)."""
+        keep = set(site_urls)
+        cur = self.db.execute("SELECT DISTINCT site_url FROM jobs WHERE is_open=1")
+        gone = [r["site_url"] for r in cur if r["site_url"] not in keep]
+        n = 0
+        for u in gone:
+            n += self.db.execute("UPDATE jobs SET is_open=0 WHERE site_url=? AND is_open=1", (u,)).rowcount
+        return n
 
     def unscored(self, everything=False):
         q = "SELECT * FROM jobs" + ("" if everything else " WHERE score IS NULL")

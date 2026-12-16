@@ -299,6 +299,50 @@ class Sites(TempDir):
             sitetool.interactive(io, self.d / "profile.yaml", {"files": {"sites_file": "sites.xlsx"}})
         self.assertIn("Added Omega", io.text)
 
+    def test_groups_and_days(self):
+        import xlsxio
+        csv2 = self.d / "groups.csv"
+        with open(csv2, "w", newline="", encoding="utf-8") as fh:
+            w = csv.writer(fh)
+            w.writerow(sitetool.CSV_HEADERS)
+            w.writerow(["Acme", "https://boards.greenhouse.io/acme", "Auto", "Sites", ""])
+            w.writerow(["Pharma Co", "https://jobs.lever.co/pharmaco", "lever", "Healthcare & Pharma", ""])
+        out = self.d / "groups.xlsx"
+        sitetool.build_xlsx(csv2, out)
+        sites = {s["company"]: s for s in xlsxio.read_sites(out)}
+        self.assertEqual(sites["Pharma Co"]["group"], "Healthcare & Pharma", "a new group's Category becomes its Group")
+        self.assertEqual(sites["Acme"]["group"], "", "the original list has no group")
+        summary, problems = sitetool.check(out)
+        self.assertEqual((summary["groups"], problems), (["Healthcare & Pharma"], []))
+        from openpyxl import load_workbook
+        wb = load_workbook(out)
+        ws = wb["Healthcare & Pharma"]
+        self.assertEqual([c.value for c in ws[1]][-2:], ["Group", "Day"])
+        ws.cell(row=2, column=7, value="Mon, Fryday")
+        wb.save(out)
+        problems = sitetool.check(out)[1]
+        self.assertEqual(len(problems), 1)
+        self.assertIn("Day 'Mon, Fryday' is not understood", problems[0])
+
+    def test_post_sites_keep_their_address(self):
+        url = 'POST https://jobs.example.com/api/search?page={page} | {"q": "analyst"}'
+        self.assertEqual(sitetool.normalize_url(url), url)
+        self.assertEqual(sitetool.web_address(url), "https://jobs.example.com/api/search?page={page}")
+        self.assertEqual(sitetool.url_key(url), ("jobs.example.com", "/api/search"))
+        self.assertEqual(sitetool.guess_company(url), "Example")
+        tab, row = sitetool.add(self.xlsx, "Example", url, "jsonapi")
+        self.assertEqual(sitetool.check(self.xlsx)[1], [])
+        self.assertIn(url, [r["url"] for r in sitetool.rows(self.xlsx)])
+
+    def test_every_preset_has_a_name_and_description(self):
+        names = {p.stem for _, p in sw.presets()}
+        self.assertTrue({"analyst", "it-infrastructure", "software-engineering", "finance-accounting",
+                         "supply-chain-operations", "blank"} <= names)
+        for name, p in sw.presets():
+            self.assertTrue(name and sw.preset_description(p), p)
+            prof = sw.new_profile(p)  # every preset loads into the template
+            self.assertIsInstance(sw.get(prof, ("target_titles",)), list)
+
     def test_starter_list_is_valid(self):
         starter = ROOT / "app" / "starter" / "sites.csv"
         rows = sitetool.read_csv(starter)
@@ -318,7 +362,7 @@ class Schedule(TempDir):
         launcher = scheduler.write_launcher(self.profile)
         self.assertTrue(launcher.exists())
         body = launcher.read_text(encoding="utf-8")
-        self.assertIn("run", body)
+        self.assertIn("run --today", body, "the daily run honours the Day column")
         self.assertIn(str(self.profile), body)
         existing = "0 1 * * * backup.sh\n5 6 * * * /old/run_darcane.sh # darcane-careers\n"
         new = scheduler.cron_lines(existing, launcher, 7, 30)

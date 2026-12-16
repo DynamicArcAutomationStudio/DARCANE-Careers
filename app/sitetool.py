@@ -18,7 +18,7 @@ import paths
 import xlsxio
 
 CSV_HEADERS = ["Company", "URL", "Type", "Category", "Notes"]
-XLSX_HEADERS = ["Enabled", "Company", "URL", "Type", "Notes"]
+XLSX_HEADERS = ["Enabled", "Company", "URL", "Type", "Notes", "Group", "Day"]
 OFF = {"n", "no", "false", "0", "x", "off", "skip"}
 
 
@@ -33,13 +33,18 @@ def known_types():
 
 def normalize_url(url):
     url = str(url or "").strip()
-    if url and not re.match(r"https?://", url, re.I):
+    if url and not re.match(r"(POST\s+)?https?://", url, re.I):  # "POST https://host/api | {...}" is a jsonapi POST site
         url = "https://" + url
     return url
 
 
+def web_address(url):
+    """The plain web address of a site: 'POST https://host/api?page={page} | {"q": 1}' -> 'https://host/api?page={page}'."""
+    return re.sub(r"^POST\s+", "", normalize_url(url), flags=re.I).split(" | ")[0].strip()
+
+
 def url_key(url):
-    p = urlparse(normalize_url(url).lower())
+    p = urlparse(web_address(url).lower())
     return (re.sub(r"^www\.", "", p.netloc), p.path.rstrip("/"))
 
 
@@ -90,7 +95,8 @@ def rows(path):
             cell = {k: _cell(row, i) for k, i in idx.items()}
             out.append({"sheet": ws.title, "row": n, "enabled": cell.get("enabled", "").lower() not in OFF,
                         "company": cell.get("company", ""), "url": cell.get("url", ""),
-                        "type": cell.get("type") or "Auto", "notes": cell.get("notes", "")})
+                        "type": cell.get("type") or "Auto", "notes": cell.get("notes", ""),
+                        "group": cell.get("group", ""), "day": cell.get("day", "")})
     wb.close()
     return out
 
@@ -106,25 +112,30 @@ def check(path):
         if not r["url"]:
             problems.append(f"{where}: no URL ({r['company'] or 'unnamed'})")
             continue
-        u = urlparse(normalize_url(r["url"]))
+        u = urlparse(web_address(r["url"]))
         if not u.netloc or "." not in u.netloc:
             problems.append(f"{where}: '{r['url']}' does not look like a web address")
         if r["type"].lower() not in types:
             problems.append(f"{where}: Type '{r['type']}' is not one of: {', '.join(sorted(types))}")
+        bad_days = xlsxio.parse_days(r.get("day"))[1]
+        if bad_days:
+            problems.append(f"{where}: Day '{r['day']}' is not understood ({', '.join(bad_days)}), so the site is checked "
+                            "every day. Use Daily, Mon ... Sun, Weekdays, or several days such as 'Mon, Thu'")
         key = url_key(r["url"])
         if key in seen:
             problems.append(f"{where}: same URL as {seen[key]}")
         else:
             seen[key] = where
     summary = {"rows": len(data), "enabled": sum(r["enabled"] for r in data),
-               "tabs": sorted({r["sheet"] for r in data})}
+               "tabs": sorted({r["sheet"] for r in data}),
+               "groups": sorted({r["group"] for r in data if r.get("group")}, key=str.lower)}
     return summary, problems
 
 
 # --------------------------------------------------------------------------- add a site
 def guess_company(url):
-    host = urlparse(normalize_url(url)).netloc.lower()
-    path = [p for p in urlparse(normalize_url(url)).path.split("/") if p]
+    host = urlparse(web_address(url)).netloc.lower()
+    path = [p for p in urlparse(web_address(url)).path.split("/") if p]
     shared = ("greenhouse.io", "lever.co", "ashbyhq.com", "workable.com", "smartrecruiters.com", "eightfold.ai")
     if any(host.endswith(s) for s in shared) and path:
         return path[0].replace("-", " ").title()
@@ -189,10 +200,10 @@ def _new_site_sheet(wb, title, index=None):
     for c in range(1, len(XLSX_HEADERS) + 1):
         ws.cell(row=1, column=c).font = xlsxio.HEAD_FONT
         ws.cell(row=1, column=c).fill = xlsxio.HEAD_FILL
-    for i, w in enumerate([9, 34, 70, 16, 44], 1):
+    for i, w in enumerate([9, 34, 70, 16, 44, 22, 14], 1):
         ws.column_dimensions[get_column_letter(i)].width = w
     ws.freeze_panes = "A2"
-    ws.auto_filter.ref = "A1:E1"
+    ws.auto_filter.ref = "A1:G1"
     types = ["Auto"] + sorted(t for t in known_types() if t != "auto")
     dv = DataValidation(type="list", formula1='"' + ",".join(types) + '"', allow_blank=True)
     ws.add_data_validation(dv)
@@ -200,11 +211,16 @@ def _new_site_sheet(wb, title, index=None):
     dv2 = DataValidation(type="list", formula1='"Y,N"', allow_blank=True)
     ws.add_data_validation(dv2)
     dv2.add("A2:A5000")
+    dv3 = DataValidation(type="list", formula1='"Daily,Mon,Tue,Wed,Thu,Fri,Sat,Sun,Weekdays"', allow_blank=True,
+                         showErrorMessage=False)  # pick one, or type several such as "Mon, Thu"
+    ws.add_data_validation(dv3)
+    dv3.add("G2:G5000")
     return ws
 
 
 def build_xlsx(csv_path, xlsx_path):
-    """Create a sites.xlsx from the shared starter list, one tab per Category, Instructions tab last."""
+    """Create a sites.xlsx from the shared starter list, one tab per Category, Instructions tab last.
+    Each new group's Category is also its Group, so `darcane run --group "Healthcare & Pharma"` works at once."""
     xlsxio.write_sites_template(xlsx_path)  # gives the Instructions tab
     wb = load_workbook(xlsx_path)
     for ws in list(wb.worksheets):
@@ -217,7 +233,9 @@ def build_xlsx(csv_path, xlsx_path):
     for i, (cat, items) in enumerate(by_cat.items()):
         ws = _new_site_sheet(wb, cat, index=i)
         for r in items:
-            ws.append(["Y", r.get("Company", ""), normalize_url(r["URL"]), r.get("Type") or "Auto", r.get("Notes", "")])
+            group = r.get("Group") or (cat if cat != "Sites" else "")
+            ws.append(["Y", r.get("Company", ""), normalize_url(r["URL"]), r.get("Type") or "Auto", r.get("Notes", ""),
+                       group, r.get("Day", "")])
     if not by_cat:
         _new_site_sheet(wb, "Sites", index=0)
     wb.active = 0

@@ -12,6 +12,7 @@ ignore = ["E701", "E702", "E741", "S603", "S607", "S404", "S101", "S311", "S110"
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["S", "B"]
+"tests/test_release2.py" = ["S", "B", "E401", "E501", "E731"]   # from the master copy, kept identical
 "app/geo.py" = ["E501", "E402", "B007"]   # tables of place names; kept identical to the master copy
 # These engine files are kept identical to the master copy, so their style findings are left for upstream.
 # The S608/S324 findings were checked: SQL uses fixed text or placeholders, and SHA-1 only makes job IDs.

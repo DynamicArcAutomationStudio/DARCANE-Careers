@@ -2,6 +2,31 @@
 
 All notable changes are listed here. Versions follow [semantic versioning](https://semver.org/).
 
+## [0.3.0] - 2026-12-16
+
+From the master copy (release 2):
+
+- **New site readers:** Phenom and Radancy (TalentBrew). Auto recognizes both from the page.
+- **Starter list:** 283 sites (was 177), with five new groups: Manufacturing & Industrial, Healthcare & Pharma,
+  Tech Startups, Logistics & Supply Chain, Energy & Utilities. Sites that didn't list jobs in testing are in
+  sites-needing-work.csv.
+- **Groups and days:** new Group and Day columns in sites.xlsx; `darcane run --group NAME`, `--today` and `--day`.
+  A blank Day means every day, so existing lists work as before.
+- **Quiet sites:** a site with no matching job for 90 days is checked weekly instead of daily, and goes back to daily
+  as soon as it has a match (`run.quiet_after_days`, `run.quiet_check_days`, `--include-quiet`).
+- **Retired addresses:** jobs from site URLs that are no longer in sites.xlsx are closed at the start of each run.
+- **Cleanups:** HTML entities in titles are decoded, and the same job under several language paths shows once.
+- **jsonapi POST feeds:** `POST https://host/api?page={page} | {"json": "body"}` in the URL column.
+- **Three new career types** in Setup step 1: Software engineering, Finance and accounting, Supply chain and operations.
+
+In this package:
+
+- The daily run uses `run --today`, so it follows the Day column. Saving in Setup updates a daily run set up by an
+  older version.
+- The shared list's new groups fill the Group column. Check the list reports Day values it doesn't understand.
+- POST feed addresses are kept as written when sites are added or checked.
+- User guide and README: new site types, groups and days, quiet sites, retired addresses, run times.
+
 ## [0.2.2] - 2026-12-15
 
 - Windows setup program: sites of Type `playwright` failed with "Executable doesn't exist", even after downloading
