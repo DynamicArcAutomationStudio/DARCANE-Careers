@@ -42,6 +42,8 @@ class Scorer:
         self.it_audit_re = re.compile(r"(?<![a-z0-9])(it|i\.t\.|technology|information technology|cyber|cybersecurity|information security|infosec|systems|infrastructure|digital|data center|cloud)(?![a-z0-9])")
         self.lead_re = re.compile(r"(?<![a-z0-9])(manager|director|head|vp|avp|svp|evp|vice president|lead|principal|chief|supervisor|president|officer|executive)(?![a-z0-9])")
         self.it_audit_ic = bool(prof.get("it_audit_contributor", False))
+        self.lower_title = [term_re(t) for t in prof.get("lower_priority_title_terms", [])]
+        self.lower_pts = float(prof.get("lower_priority_points", 15))
         self.avoid_desc = [term_re(t) for t in prof.get("avoid_description_terms", [])]
         self.must = [(t, term_re(t)) for t in prof.get("keywords_must", [])]
         self.nice = [(t, term_re(t)) for t in prof.get("keywords_nice", [])]
@@ -172,6 +174,9 @@ class Scorer:
         if parts["title"] == 0.0 and (any(r.search(title.lower()) for r in self.avoid_title) or self.audit_re.search(title.lower())):
             raw = min(raw, 10)
             flags.append("Excluded title")
+        if self.lower_title and parts["title"] > 0 and any(r.search(title.lower()) for r in self.lower_title):
+            raw -= self.lower_pts           # kept, but ranked below the core targets
+            flags.append("Lower priority")
         for r in self.avoid_desc:
             if r.search((j.get("description") or "").lower()):
                 raw -= 10

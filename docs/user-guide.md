@@ -206,7 +206,7 @@ Extra spaces and stray marks at the start (such as `-` or `*`) are tidied away w
 | Step | What you choose | Tips |
 |---|---|---|
 | **1. Career type** | A starting point: *Supply chain, data and pricing analyst*, *Finance and accounting*, *IT infrastructure and service management leadership*, *Software engineering*, *Supply chain and operations*, or *Start from scratch* | It fills in typical titles, levels, skills and search words, which you then adjust. Later, you can start again from another career type here: your countries, sites and daily run stay the same. |
-| **2. Job titles** | Titles you want; title words | Full titles score highest. Title words give partial credit, so "supply chain" also catches "Supply Chain Planner". |
+| **2. Job titles** | Titles you want; title words; titles to rank lower | Full titles score highest. Title words give partial credit, so "supply chain" also catches "Supply Chain Planner". *Titles to rank lower* are titles you want to see but rank lower: they stay in your tracker, lose 15 points (you can change that) and are flagged *Lower priority*. |
 | **3. Level** | Levels you want; levels that are fine; stretch levels; words that rule a title out | Put "intern" or "sales" in *rule out* to drop those jobs completely. |
 | **4. Skills** | Key skills; nice-to-have skills; phrases that cost points | Looked for in the job title and description. A key skill found earns 2 points, a nice-to-have 1. 8 points earn the full skills score. Each "costs points" phrase found takes 10 points off. |
 | **5. Remote and work from anywhere** | Whether remote jobs count; places you can't live or work in; extra points for work-from-anywhere jobs | *Remote* jobs may say where you must live ("Remote - United States"). *Work from anywhere* jobs don't. |
@@ -253,7 +253,7 @@ separated by commas to add them; type `-2,5` to remove items 2 and 5, or `-2-5` 
 On Windows, DArcane Careers stops the PC from going to sleep while a run is in progress, then lets it sleep again.
 
 A full run takes **several hours**, mostly because Workday sites limit how fast they answer and DArcane Careers waits
-politely between retries. With the original 177 sites it took 3 to 5 hours; the starter list now has 283, so expect longer.
+politely between retries. With the original 177 sites it took 3 to 5 hours; the starter list now has 307, so expect longer.
 Ways to shorten it:
 
 - **Day column:** in sites.xlsx, give sites a Day (for example `Mon` or `Weekdays`) so each is checked only on those days.
@@ -354,6 +354,7 @@ the Day column.
 | jsonapi | Sites that load their jobs from a simple data feed (see the note below the table) |
 | generic | An ordinary careers page that isn't on a known platform |
 | playwright | Sites that show no jobs until JavaScript runs. Needs the browser engine |
+| icims | iCIMS career sites. In testing they refused automated reads, so keep these switched off (Enabled = N) |
 
 For a jsonapi feed that needs a POST request, write the URL like this, with the request body after the `|`:
 `POST https://host/api?page={page} | {"json": "body"}`
@@ -508,6 +509,8 @@ Every key, matched case-insensitively. Lists can be written `[a, b]` or one `- i
 | `title_keywords` | | Words giving partial title credit |
 | `seniority_preferred` / `_acceptable` / `_stretch` | | Level words, best to least |
 | `avoid_title_terms` | intern, ... | Titles containing these are dropped |
+| `lower_priority_title_terms` | | Titles you want to see but rank lower: they stay, lose points and are flagged Lower priority |
+| `lower_priority_points` | 15 | Points taken off those titles |
 | `keywords_must` / `keywords_nice` | | Skills in title and description, weight 2 / 1 |
 | `keyword_saturation` | 8 | Weighted hits that earn the full keyword score |
 | `avoid_description_terms` | | −10 points each when found |

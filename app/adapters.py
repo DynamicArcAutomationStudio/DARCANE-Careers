@@ -203,6 +203,8 @@ def detect(http, url, forced="auto"):
         return forced, _phenom_params(url)
     if forced == "radancy":
         return forced, _radancy_params(url)
+    if forced == "icims":
+        return forced, _icims_params(url)
     if forced == "sf_rmk":
         return forced, _rmk_params(url)
     if forced != "auto":
@@ -220,6 +222,8 @@ def detect(http, url, forced="auto"):
         p = match_ats(url, ats)
         if p:
             return ats, (_finish_oracle(p, url) if ats == "oracle_hcm" else p)
+    if re.search(r"^https?://[^/]+\.icims\.com(/|$)", url, re.I):
+        return "icims", _icims_params(url)
     html = http.get(url).text
     for ats in DETECT_ORDER:
         p = match_ats(html, ats)
@@ -227,7 +231,7 @@ def detect(http, url, forced="auto"):
             return ats, (_finish_oracle(p, url, html) if ats == "oracle_hcm" else p)
     if 'id="search-results-list"' in html or "tmpwebeng" in html:
         return "radancy", _radancy_params(url)
-    if "phApp.ddo" in html or "cdn.phenompeople.com" in html:
+    if "phApp.ddo" in html or re.search(r"//cdn\.phenompeople\.com/", html):
         return "phenom", _phenom_params(url)
     if re.search(r"jobTitle-link|startrow=\d+", html) and re.search(r"/job/[^\"'<>\s]+/\d+/", html):
         return "sf_rmk", _rmk_params(url)
@@ -1070,6 +1074,108 @@ def radancy_list(http, p, ctx):
     return out, bool(ended and len(out) < cap)
 
 
+# --------------------------------------------------------------------------- iCIMS career sites ("icims")
+# <host>.icims.com/jobs/search?ss=1&in_iframe=1&pr=N serves the job list as plain HTML (pr = page number from 0).
+def _icims_params(url):
+    u = urlparse(url)
+    return {"base": f"{u.scheme}://{u.netloc}"}
+
+
+def _icims_parse(html, base):
+    soup = BeautifulSoup(html or "", "html.parser")
+    out = []
+    for a in soup.find_all("a", href=True):
+        m = re.search(r"/jobs/(\d+)/([^/?#]*)/job", a["href"])
+        if not m:
+            continue
+        h = a.find(["h2", "h3", "h4"])
+        title = (h.get_text(" ", strip=True) if h else a.get_text(" ", strip=True)).strip()
+        title = re.sub(r"^\s*(Job\s+)?Title\s*[:\-]?\s*", "", title, flags=re.I)
+        if not title:
+            continue
+        row = a.find_parent(class_=re.compile(r"\brow\b", re.I)) or a.parent
+        loc = ""
+        for lab in (row.find_all(class_="field-label") if row else []):
+            if re.search(r"locations?", lab.get_text(" ", strip=True), re.I):
+                nxt = lab.find_next_sibling("span")
+                loc = nxt.get_text(" ", strip=True) if nxt else ""
+                break
+        url = urljoin(base, a["href"].split("?")[0])
+        out.append(job(m.group(1), title, location=loc, url=url))
+    return out
+
+
+def render_icims(url):
+    """iCIMS refuses plain requests for the list; its public page loads the list in an iframe. Open the page and return the iframe's HTML."""
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        raise HttpError("playwright is not installed (pip install playwright && playwright install chromium)")
+    with _pw_lock, sync_playwright() as pw:
+        b = pw.chromium.launch()
+        try:
+            pg = b.new_page(user_agent=UA)
+            pg.goto(url, wait_until="domcontentloaded", timeout=45000)
+            try:
+                pg.wait_for_selector("iframe", state="attached", timeout=20000)
+            except Exception:  # noqa: S110 - handled below: no frame means we return the page itself
+                pass
+            pg.wait_for_timeout(2000)
+            src = pg.evaluate("(document.querySelector('iframe[src*=\"in_iframe\"]') || document.querySelector('iframe') || {}).src || ''")
+            if src:
+                try:
+                    return pg.evaluate("s => fetch(s, {credentials: 'include'}).then(r => r.text())", src)
+                except Exception:  # noqa: S110 - fall back to the frame itself
+                    pass
+            for fr in pg.frames:
+                if "in_iframe=1" in (fr.url or ""):
+                    return fr.content()
+            return pg.content()
+        finally:
+            b.close()
+
+
+def icims_list(http, p, ctx):
+    base = p["base"]
+    cap = ctx.get("max_jobs_per_site", 1500)
+    out, seen = [], set()
+    ended = False
+    browser = False
+    for page in range(0, 200):
+        url = f"{base}/jobs/search?ss=1&searchLocation=&in_iframe=1&pr={page}"
+        try:
+            html = http.get(url).text if not browser else render_icims(url.replace("&in_iframe=1", ""))
+        except HttpError as e:
+            if not out and not browser and re.search(r"HTTP (403|405|429)", str(e)):
+                browser = True           # iCIMS often refuses plain requests; the same page loads in a real browser (slower)
+                try:
+                    html = render_icims(url.replace("&in_iframe=1", ""))
+                except HttpError:
+                    raise e
+            elif not out:
+                raise
+            else:
+                break
+        new = 0
+        for j in _icims_parse(html, base):
+            if j["ext_id"] not in seen:
+                seen.add(j["ext_id"])
+                out.append(j)
+                new += 1
+        if not new:
+            ended = bool(out)
+            break
+        if len(out) >= cap:
+            break
+    if not out:
+        # an iCIMS site with no openings is legitimate; a different layout is not, so tell the two apart
+        if re.search(r"no\s+(open\s+)?(jobs|positions|results)|0\s+jobs", html or "", re.I) and "icims" in (html or "").lower():
+            return [], True
+        seen = re.search(r"<title>(.*?)</title>", html or "", re.I | re.S)
+        raise HttpError(f"iCIMS: no jobs could be read from the search page (got {len(html or '')} bytes, title '{(seen.group(1).strip() if seen else '')[:50]}', browser={browser})")
+    return out, bool(ended and len(out) < cap)
+
+
 # --------------------------------------------------------------------------- Adecco country sites ("adecco")
 # adecco.com serves every country site from one search API; the site URL (/en-th/...) says which country to ask for.
 ADECCO_LANGS = {   # ISO2 -> (country name, local-language codes used in the site's region filter)
@@ -1157,6 +1263,7 @@ ADAPTERS = {
     "adecco": (adecco_list, None),
     "phenom": (phenom_list, generic_detail),
     "radancy": (radancy_list, generic_detail),
+    "icims": (icims_list, generic_detail),
     "generic": (generic_list, generic_detail),
     "playwright": (playwright_list, generic_detail),
 }

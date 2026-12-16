@@ -144,7 +144,7 @@ class FirstRun(TempDir):
         analyst = names.index("analyst") + 1
         answers = [str(analyst)]
         # titles: add one; title words: keep
-        answers += ["Logistics Analyst", "", ""]
+        answers += ["Logistics Analyst", "", "", "", ""]  # + lower-priority titles (keep) and their points (keep)
         # level: 4 lists kept
         answers += ["", "", "", ""]
         # skills: 3 lists kept
@@ -199,7 +199,7 @@ class Rerun(TempDir):
         sw.save(sw.new_profile(dict((p.stem, p) for _, p in sw.presets())["analyst"]), self.profile)
 
     def test_menu_change_one_thing_and_save_with_backup(self):
-        answers = ["1", "Category Analyst", "", "", "s", "y"]
+        answers = ["1", "Category Analyst", "", "", "", "", "s", "y"]
         with no_extras():
             self.assertEqual(sw.main(self.profile, Scripted(answers)), 0)
         prof = yaml.safe_load(self.profile.read_text(encoding="utf-8"))
@@ -210,7 +210,7 @@ class Rerun(TempDir):
 
     def test_quit_without_saving(self):
         before = self.profile.read_text(encoding="utf-8")
-        answers = ["1", "Category Analyst", "", "", "q", "y"]
+        answers = ["1", "Category Analyst", "", "", "", "", "q", "y"]
         with no_extras():
             sw.main(self.profile, Scripted(answers))
         self.assertEqual(self.profile.read_text(encoding="utf-8"), before)
@@ -333,6 +333,15 @@ class Sites(TempDir):
         tab, row = sitetool.add(self.xlsx, "Example", url, "jsonapi")
         self.assertEqual(sitetool.check(self.xlsx)[1], [])
         self.assertIn(url, [r["url"] for r in sitetool.rows(self.xlsx)])
+
+    def test_presets_keep_lower_priority_titles(self):
+        presets = dict((p.stem, p) for _, p in sw.presets())
+        it = sw.new_profile(presets["it-infrastructure"])
+        self.assertTrue(sw.get(it, ("lower_priority_title_terms",)), "the IT preset's lower-priority titles are kept")
+        self.assertEqual(sw.get(it, ("lower_priority_points",)), 15)
+        sw.apply_preset(it, presets["analyst"], reset=True)  # starting again from another career type clears them
+        self.assertEqual(list(sw.get(it, ("lower_priority_title_terms",))), [])
+        self.assertEqual(sw.get(sw.new_profile(), ("lower_priority_points",)), 15)
 
     def test_every_preset_has_a_name_and_description(self):
         names = {p.stem for _, p in sw.presets()}

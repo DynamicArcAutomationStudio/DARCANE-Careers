@@ -165,6 +165,41 @@ values:
   - commercial systems
   - legal operations
   - legal
+  - cooling
+  - low voltage
+  - power delivery
+  - critical power
+  - power and cooling
+  - "power & cooling"
+  - critical environment
+  - critical environments
+  - building automation
+  - commissioning
+  - fit-out
+  - site selection
+  - owners rep
+  - "owner's rep"
+  - owners representative
+  - "owner's representative"
+  - estimating
+  - energy lead
+  - permitting
+  - facility operations
+  - data center design
+  - data center build
+  - chief engineer
+  lower_priority_title_terms:
+  - data center operations
+  - datacenter operations
+  - data center ops
+  - data center site lead
+  - data center site manager
+  - data center technician
+  - datacenter technician
+  - data center shift lead
+  - data center security operations
+  - datacenter security operations
+  lower_priority_points: 15
   keywords_must:
   - infrastructure
   - servicenow

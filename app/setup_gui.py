@@ -35,6 +35,7 @@ DIFF_FIELDS = [f for _, _, fs in sw.SECTIONS for f in fs] + EXTRA_FIELDS
 FIELD = {".".join(f.key): f for f in DIFF_FIELDS}
 
 GUI_HELP = {
+    "lower_priority_title_terms": "Matching titles stay in your tracker but lose points and are flagged Lower priority.",
     "keywords_must": "For example: excel, sql.",
     "keywords_nice": "For example: tableau, sap.",
     "avoid_description_terms": "For example: relocation required.",
@@ -740,13 +741,27 @@ class SetupApp:
 
     def step_titles(self):
         self.help(LIST_HELP)
-        self.body.columnconfigure(0, weight=3)
-        self.body.columnconfigure(1, weight=2)
-        self.body.rowconfigure(0, weight=1)
+        self.body.columnconfigure(0, weight=3, uniform="titles")
+        self.body.columnconfigure(1, weight=2, uniform="titles")
+        self.body.rowconfigure(0, weight=3)
+        self.body.rowconfigure(1, weight=2)
         self.list_box(self.body, "target_titles", "Job titles you want", height=330,
-                      examples="Data Analyst").grid(row=0, column=0, sticky="nsew", padx=(0, 16))
-        self.list_box(self.body, "title_keywords", "Title words", height=330,
-                      examples="supply chain").grid(row=0, column=1, sticky="nsew")
+                      examples="Data Analyst").grid(row=0, column=0, rowspan=2, sticky="nsew", padx=(0, 16))
+        self.list_box(self.body, "title_keywords", "Title words", height=150,
+                      examples="supply chain").grid(row=0, column=1, sticky="nsew", pady=(0, 10))
+        lower = ttk.Frame(self.body)
+        lower.grid(row=1, column=1, sticky="nsew")
+        lower.columnconfigure(0, weight=1)
+        lower.rowconfigure(0, weight=1)
+        self.list_box(lower, "lower_priority_title_terms", "Titles to rank lower", height=70,
+                      examples="technician").grid(row=0, column=0, sticky="nsew")
+        row = ttk.Frame(lower)
+        row.grid(row=1, column=0, sticky="w", pady=(4, 0))
+        ttk.Label(row, text="Points taken off:").pack(side="left")
+        self.lower_points = tk.StringVar(value=str(self.value("lower_priority_points", 15)))
+        ttk.Spinbox(row, from_=0, to=100, textvariable=self.lower_points, width=5).pack(side="left", padx=6)
+        self.collectors.append(lambda: self._put_int("lower_priority_points", self.lower_points, 0, 100,
+                                                     "Points taken off"))
 
     def step_level(self):
         self.help(LIST_HELP[1:3] + ["Level words are matched in the job title, e.g. senior, lead, manager."])

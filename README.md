@@ -81,14 +81,15 @@ Updates and uninstalling never touch it.
 
 ## Known limits
 
-- **Full runs are slow:** several hours with the 283-site starter list (3 to 5 with the original 177), because Workday
+- **Full runs are slow:** several hours with the 307-site starter list (3 to 5 with the original 177), because Workday
   sites limit request rates and DArcane Careers waits between retries. Run it daily in the background, give sites a Day
   in sites.xlsx, or check part of the list with `darcane run --batch 40` or `--group NAME`. Sites with no matching job
   for 90 days are checked weekly.
 - **English title rules:** Adecco sites in Italy, Germany, France, Spain, Belgium and the Netherlands list many jobs but few are
   kept, because their titles are in the local language. Add local-language titles in Setup if you want them.
 - **Some sites need work:** `app/starter/sites-needing-work.csv` lists sites that returned no jobs in testing.
-- **No dedicated reader yet** for Avature, Taleo, iCIMS or Beamery sites (try Type `playwright`), or for job feeds that need a sign-in token.
+- **No dedicated reader yet** for Avature, Taleo or Beamery sites (try Type `playwright`), or for job feeds that need a sign-in token.
+  iCIMS sites refused automated reads in testing, so they are left out of the starter list.
 
 ## Using it responsibly
 

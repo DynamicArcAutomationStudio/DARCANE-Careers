@@ -133,7 +133,7 @@ class Window(unittest.TestCase):
     def test_enter_adds_a_new_box(self):
         a = self.app()
         a.go(1)
-        lst = self.widgets(a, g.ItemList)[0]
+        lst = next(w for w in self.widgets(a, g.ItemList) if w.label == "Job titles you want")
         n = len(lst.rows)
         lst.rows[-1]["text"].set("Something")
         lst._enter(lst.rows[-1])
@@ -229,6 +229,17 @@ class Window(unittest.TestCase):
         a._start_sites_over(path)
         a._restore_sites(path, shared)
         self.assertEqual(len(sitetool.rows(path)), before)
+
+    def test_lower_priority_titles(self):
+        a = self.app()
+        a.go(1)
+        lower = next(w for w in self.widgets(a, g.ItemList) if w.label == "Titles to rank lower")
+        lower.add_row("technician")
+        a.lower_points.set("20")
+        a.go(2)
+        a.save()
+        prof = self.saved()
+        self.assertEqual((prof["lower_priority_title_terms"], prof["lower_priority_points"]), (["technician"], 20))
 
     def test_points_by_country(self):
         a = self.app()
