@@ -27,6 +27,8 @@ Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern
 UninstallDisplayName=DArcane Careers
+; The badge, on the installer file and in Settings > Apps.
+SetupIconFile=..\app\assets\darcane.ico
 UninstallDisplayIcon={app}\DarcaneCareers.exe
 
 [Dirs]

@@ -501,6 +501,7 @@ class SetupApp:
         self.root.app = self
         self.scale = max(1.0, float(self.root.tk.call("tk", "scaling")) / 1.3333)
         self.root.title(f"DArcane Careers Setup {self._version()}")
+        self._set_icon()
         self.root.report_callback_exception = self._error
         self._styles()
         w, h = self.px(1080), self.px(740)
@@ -534,6 +535,18 @@ class SetupApp:
     # ---- look and feel ---------------------------------------------------
     def px(self, n):
         return int(n * getattr(self, "scale", 1.0))
+
+    def _set_icon(self):
+        """The badge in the title bar and taskbar, for this window and every window it opens."""
+        assets = paths.RESOURCE_DIR / "assets"
+        try:
+            if sys.platform == "win32":
+                self.root.iconbitmap(default=str(assets / "darcane.ico"))
+            else:
+                self._icon = tk.PhotoImage(file=str(assets / "darcane.png"))
+                self.root.iconphoto(True, self._icon)
+        except tk.TclError:
+            pass  # no icon file, or Tk can't show it: keep the default icon
 
     @staticmethod
     def _version():

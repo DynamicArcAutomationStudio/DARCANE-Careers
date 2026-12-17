@@ -2,6 +2,11 @@
 
 All notable changes are listed here. Versions follow [semantic versioning](https://semver.org/).
 
+## [Unreleased]
+
+- **Icon:** the DArcane badge is the icon for both Windows programs, the installer file, Settings > Apps,
+  the Start menu shortcuts (installer and script install), the Linux menu entries and the Setup window's title bar.
+
 ## [0.3.1] - 2026-12-16
 
 From the master copy (release 3):

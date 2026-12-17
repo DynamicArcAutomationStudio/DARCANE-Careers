@@ -151,12 +151,14 @@ Step "Adding DArcane Careers to the Start menu"
 New-Item -ItemType Directory -Force -Path $DataDir | Out-Null
 New-Item -ItemType Directory -Force -Path $StartMenu | Out-Null
 $shell = New-Object -ComObject WScript.Shell
-function Add-Shortcut([string]$Name, [string]$Target, [string]$Arguments, [string]$Description) {
+$Icon = Join-Path $AppDir "assets\darcane.ico"
+function Add-Shortcut([string]$Name, [string]$Target, [string]$Arguments, [string]$Description, [switch]$Badge) {
     $lnk = $shell.CreateShortcut((Join-Path $StartMenu "$Name.lnk"))
     $lnk.TargetPath = $Target
     $lnk.Arguments = $Arguments
     $lnk.WorkingDirectory = $DataDir
     $lnk.Description = $Description
+    if ($Badge -and (Test-Path $Icon)) { $lnk.IconLocation = "$Icon,0" }
     $lnk.Save()
 }
 $script = Join-Path $AppDir "jobhunt.py"
@@ -168,13 +170,13 @@ try {
     $hasTk = ($LASTEXITCODE -eq 0)
 } catch { }
 if ($hasTk -and (Test-Path $RunPythonW)) {
-    Add-Shortcut "DArcane Careers Setup" $RunPythonW "`"$script`" setup" "Change what DArcane Careers looks for"
+    Add-Shortcut "DArcane Careers Setup" $RunPythonW "`"$script`" setup" "Change what DArcane Careers looks for" -Badge
 } else {
     Say "This Python has no Tk, so Setup will ask its questions in a console window."
     Say "For the Setup window, reinstall Python from python.org with 'tcl/tk and IDLE' ticked."
-    Add-Shortcut "DArcane Careers Setup" $RunPython "`"$script`" --pause setup" "Change what DArcane Careers looks for"
+    Add-Shortcut "DArcane Careers Setup" $RunPython "`"$script`" --pause setup" "Change what DArcane Careers looks for" -Badge
 }
-Add-Shortcut "DArcane Careers Run now" $RunPython "`"$script`" --pause run" "Check all career sites now"
+Add-Shortcut "DArcane Careers Run now" $RunPython "`"$script`" --pause run" "Check all career sites now" -Badge
 Add-Shortcut "My DArcane Careers files" "$env:WINDIR\explorer.exe" "`"$DataDir`"" "Your tracker, sites list and settings"
 Add-Shortcut "Uninstall DArcane Careers" "powershell.exe" "-NoProfile -ExecutionPolicy Bypass -File `"$(Join-Path $AppRoot 'uninstall.ps1')`"" "Remove the program (keeps your files)"
 
