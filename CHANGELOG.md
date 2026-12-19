@@ -2,7 +2,7 @@
 
 All notable changes are listed here. Versions follow [semantic versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.3.2] - 2026-12-19
 
 - **Genetics and genomics laboratory career type** in Setup step 1: cytogenetics, molecular diagnostics,
   variant interpretation, genomic analysis, assay development and bioinformatics roles. Counselor, phlebotomy,
