@@ -121,3 +121,10 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 DArcane Careers is free software: you can redistribute it and/or modify it under the terms of the
 [GNU General Public License v3](LICENSE). It is distributed **without any warranty**, without even
 the implied warranty of merchantability or fitness for a particular purpose.
+
+### Logo and icon images
+
+The DArcane logo, badge and help (wizard) images are the property of Dynamic Arc Group and are **not**
+covered by the GPL. They are in `app/assets/`, `installer/images/`, `docs/images/darcane-logo.png` and
+`docs/images/help.png`. Please don't use them in other projects or forks without permission. The code and
+the rest of the documentation stay under the GPL v3.

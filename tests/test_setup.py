@@ -363,8 +363,10 @@ class Sites(TempDir):
         for title in ["Genetic Counselor", "Phlebotomist", "Data Scientist", "Cytotechnologist", "Medical Director, Genetics",
                       "Senior Scientist, Formulation", "Genomics Sales Specialist", "Fish and Wildlife Scientist"]:
             self.assertEqual(s.title_score(title), 0.0, title)
-        lower = [r for r in s.lower_title if r.search("clinical laboratory technologist - microbiology")]
-        self.assertTrue(lower, "general lab areas such as microbiology rank lower")
+        def lower(title):
+            return any(r.search(title.lower()) for r in s.lower_title)
+        self.assertTrue(lower("Clinical Laboratory Scientist - Chemistry"), "general lab areas such as chemistry rank lower")
+        self.assertFalse(lower("Molecular Microbiology Technologist"), "microbiology keeps full points")
 
     def test_starter_list_is_valid(self):
         starter = ROOT / "app" / "starter" / "sites.csv"

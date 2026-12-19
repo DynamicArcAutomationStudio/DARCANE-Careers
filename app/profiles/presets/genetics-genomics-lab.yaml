@@ -121,7 +121,6 @@ values:
   - chemistry
   - blood bank
   - transfusion
-  - microbiology
   - urinalysis
   - toxicology
   lower_priority_points: 15

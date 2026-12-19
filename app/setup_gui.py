@@ -178,11 +178,13 @@ class ItemList(ttk.Frame):
         bar = ttk.Frame(self)
         bar.grid(row=r + 1, column=0, sticky="w")
         self.add_btn = ttk.Button(bar, text=add_text, command=lambda: self.add_row(focus=True))
-        self.add_btn.pack(side="left")
+        self.add_btn.grid(row=0, column=0)
         self.remove_btn = ttk.Button(bar, text="Remove ticked", command=self.remove_ticked, state="disabled")
-        self.remove_btn.pack(side="left", padx=(6, 0))
+        self.remove_btn.grid(row=0, column=1, padx=(6, 0))
         self.count = ttk.Label(bar, style="Note.TLabel")
-        self.count.pack(side="left", padx=(10, 0))
+        self.count.grid(row=0, column=2, padx=(10, 0))
+        self.count_below = False
+        self.bind("<Configure>", self._fit_count, add="+")
         self.empty = autowrap(ttk.Label(self.box.inner, text="Nothing here yet. Click " + add_text + " to add one."
                                         + (f" For example: {examples}" if examples else ""), style="Note.TLabel"))
         self.rows = []
@@ -246,6 +248,25 @@ class ItemList(ttk.Frame):
         self.remove_btn.configure(state="normal" if any(r["tick"].get() for r in self.rows) else "disabled")
         n = len([r for r in self.rows if r["text"].get().strip()])
         self.count.configure(text=f"{n} item{'s' if n != 1 else ''}")
+        self._fit_count()
+
+    def add_button(self, text, command):
+        """An extra button after the count, e.g. "Fill in from my job titles"."""
+        bar = self.add_btn.master
+        ttk.Button(bar, text=text, command=command).grid(row=0, column=len(bar.grid_slaves(row=0)) + 1, padx=(6, 0))
+        self._fit_count()
+
+    def _fit_count(self, _event=None):
+        """In a narrow column the count goes under the buttons, so it is never cut off."""
+        buttons = [w for w in self.add_btn.master.winfo_children() if w is not self.count]
+        need = sum(b.winfo_reqwidth() + 6 for b in buttons) + self.count.winfo_reqwidth() + 10
+        below = 1 < self.winfo_width() < need
+        if below != self.count_below:
+            self.count_below = below
+            if below:
+                self.count.grid_configure(row=1, column=0, columnspan=2, padx=0, sticky="w")
+            else:
+                self.count.grid_configure(row=0, column=2, columnspan=1, padx=(10, 0), sticky="")
 
     def values(self):
         return clean_list(r["text"].get() for r in self.rows)
@@ -1005,7 +1026,7 @@ class SetupApp:
             for term in sw.suggest_workday_terms(self.prof):
                 if term.lower() not in {v.lower() for v in lst.values()}:
                     lst.add_row(term)
-        ttk.Button(lst.add_btn.master, text="Fill in from my job titles", command=fill).pack(side="left", padx=(6, 0))
+        lst.add_button("Fill in from my job titles", fill)
 
     def _choose_output(self, refresh):
         folder = filedialog.askdirectory(parent=self.root, title="Folder for jobs.xlsx", mustexist=True)
