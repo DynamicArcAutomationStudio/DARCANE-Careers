@@ -17,7 +17,8 @@ from pathlib import Path
 from docx import Document
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
-from docx.shared import Pt, RGBColor
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.shared import Inches, Pt, RGBColor
 
 DOCS = Path(__file__).resolve().parent
 NAVY = RGBColor(0x1F, 0x38, 0x64)
@@ -107,10 +108,32 @@ def _shade(cell, color):
     tc_pr.append(shd)
 
 
+def cover(doc):
+    """The logo above the title, and the help wizard at the foot of the first page. True if a cover was made."""
+    title = next((p for p in doc.paragraphs if p.style.name == "Title"), None)
+    first_chapter = next((p for p in doc.paragraphs if p.style.name == "Heading 1"), None)
+    if title is None or first_chapter is None:
+        return False
+    logo = title.insert_paragraph_before()
+    logo.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    logo.paragraph_format.space_before = Pt(72)
+    logo.add_run().add_picture(str(DOCS / "images" / "darcane-logo.png"), width=Inches(3.2))
+    help_ = first_chapter.insert_paragraph_before()
+    help_.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    help_.paragraph_format.space_before = Pt(150)
+    help_.add_run().add_picture(str(DOCS / "images" / "help.png"), width=Inches(0.55))
+    help_.add_run().add_break()
+    help_.add_run("Need help? ").bold = True
+    help_.add_run("See Troubleshooting, or open an issue on GitHub: DynamicArcAutomationStudio/DArcane-Careers")
+    note = first_chapter.insert_paragraph_before("Free software under GPL-3.0, provided without warranty.")
+    note.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    return True
+
+
 def finish_layout(docx_path):
-    """New page for each chapter; light borders and a shaded header row on every table."""
+    """A cover page, a new page for each chapter, and light borders and a shaded header row on every table."""
     doc = Document(docx_path)
-    first = True
+    first = not cover(doc)  # with a cover, the first chapter starts a new page too
     for p in doc.paragraphs:
         if p.style.name == "Heading 1":
             if first:

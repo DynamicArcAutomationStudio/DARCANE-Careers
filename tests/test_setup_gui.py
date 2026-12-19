@@ -42,6 +42,19 @@ class Icon(unittest.TestCase):
         iss = (ROOT / "installer" / "darcane.iss").read_text(encoding="utf-8")
         self.assertIn("SetupIconFile=..\\app\\assets\\darcane.ico", iss)
 
+    def test_logo_files_are_in_place(self):
+        """The logo, wizard and badge pictures that the Setup window, installer, README and guide use."""
+        import re
+        for name in ("wordmark.png", "wordmark@2x.png", "help.png", "help@2x.png"):
+            self.assertTrue((ASSETS / name).exists(), name)
+        for name in ("darcane-logo.png", "help.png"):
+            self.assertTrue((ROOT / "docs" / "images" / name).exists(), name)
+        iss = (ROOT / "installer" / "darcane.iss").read_text(encoding="utf-8")
+        images = re.findall(r"images\\([\w-]+\.bmp)", iss)
+        self.assertEqual(len(images), 6, "three sizes each of the side panel and the small image")
+        for name in images:
+            self.assertTrue((ROOT / "installer" / "images" / name).exists(), name)
+
 
 @unittest.skipUnless(g, "Python has no Tk here")
 class Helpers(unittest.TestCase):
@@ -256,6 +269,14 @@ class Window(unittest.TestCase):
         a = self.app()
         if sys.platform != "win32":  # Windows takes the .ico file and keeps no image to look at
             self.assertEqual((a._icon.width(), a._icon.height()), (256, 256))
+
+    def test_sidebar_shows_the_logo_and_help(self):
+        a = self.app()
+        self.assertIsNotNone(a.logo, "the company logo heads the sidebar")
+        self.assertIsNotNone(a.help_icon)
+        with mock.patch("webbrowser.open") as browse:
+            a._help()
+        browse.assert_called_once_with(g.GUIDE_URL)
 
     def test_lower_priority_titles(self):
         a = self.app()

@@ -8,8 +8,12 @@ All notable changes are listed here. Versions follow [semantic versioning](https
   variant interpretation, genomic analysis, assay development and bioinformatics roles. Counselor, phlebotomy,
   specimen-processing and director titles are left out; general lab areas (chemistry, blood bank, microbiology
   and similar) rank lower.
+- **Logo:** the DArcane logo heads the Setup window's sidebar, the installer's Welcome and Finish pages,
+  the README and the user guide's new cover page.
 - **Icon:** the DArcane badge is the icon for both Windows programs, the installer file, Settings > Apps,
   the Start menu shortcuts (installer and script install), the Linux menu entries and the Setup window's title bar.
+  It also sits at the top right of the installer's other pages.
+- **Help button** in the Setup window's sidebar: opens the user guide installed with the program, or the guide on GitHub.
 
 ## [0.3.1] - 2026-12-16
 

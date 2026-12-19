@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/images/darcane-logo.png" alt="DArcane" width="420"></p>
+
 # DArcane Careers
 
 **Finds jobs on company career sites and ranks them for you, in an Excel tracker you control.**
@@ -97,6 +99,11 @@ DArcane Careers reads public career pages the way a browser does, and pauses bet
 Keep those pauses on. Use it for your own job search, and follow each site's terms of use.
 
 ## Help and support
+
+<img src="docs/images/help.png" alt="" width="48" align="left">
+
+Start with the [user guide](docs/user-guide.md) and its Troubleshooting section.
+<br clear="left">
 
 - **Questions and ideas:** [Discussions](https://github.com/DynamicArcAutomationStudio/DArcane-Careers/discussions)
 - **Something broken:** [open an issue](https://github.com/DynamicArcAutomationStudio/DArcane-Careers/issues/new/choose)
