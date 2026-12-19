@@ -28,10 +28,12 @@ RED = "#A4161A"       # step headings
 BLUE = "#1A4FA0"      # instructions
 GREY = "#5F6368"      # notes
 BOX_BG = "#EEF3FB"    # explanation boxes
+PURPLE = "#430148"    # the logo's purple
 SEL_BG = "#F6E3E3"    # the current step in the step list
 
 EXTRA_FIELDS = [sw.Field("unrestricted_hints", "list", "Words that mean work from anywhere", "")]
 DIFF_FIELDS = [f for _, _, fs in sw.SECTIONS for f in fs] + EXTRA_FIELDS
+GUIDE_URL = "https://github.com/DynamicArcAutomationStudio/DArcane-Careers/blob/main/docs/user-guide.md"
 FIELD = {".".join(f.key): f for f in DIFF_FIELDS}
 
 GUI_HELP = {
@@ -176,11 +178,13 @@ class ItemList(ttk.Frame):
         bar = ttk.Frame(self)
         bar.grid(row=r + 1, column=0, sticky="w")
         self.add_btn = ttk.Button(bar, text=add_text, command=lambda: self.add_row(focus=True))
-        self.add_btn.pack(side="left")
+        self.add_btn.grid(row=0, column=0)
         self.remove_btn = ttk.Button(bar, text="Remove ticked", command=self.remove_ticked, state="disabled")
-        self.remove_btn.pack(side="left", padx=(6, 0))
+        self.remove_btn.grid(row=0, column=1, padx=(6, 0))
         self.count = ttk.Label(bar, style="Note.TLabel")
-        self.count.pack(side="left", padx=(10, 0))
+        self.count.grid(row=0, column=2, padx=(10, 0))
+        self.count_below = False
+        self.bind("<Configure>", self._fit_count, add="+")
         self.empty = autowrap(ttk.Label(self.box.inner, text="Nothing here yet. Click " + add_text + " to add one."
                                         + (f" For example: {examples}" if examples else ""), style="Note.TLabel"))
         self.rows = []
@@ -244,6 +248,25 @@ class ItemList(ttk.Frame):
         self.remove_btn.configure(state="normal" if any(r["tick"].get() for r in self.rows) else "disabled")
         n = len([r for r in self.rows if r["text"].get().strip()])
         self.count.configure(text=f"{n} item{'s' if n != 1 else ''}")
+        self._fit_count()
+
+    def add_button(self, text, command):
+        """An extra button after the count, e.g. "Fill in from my job titles"."""
+        bar = self.add_btn.master
+        ttk.Button(bar, text=text, command=command).grid(row=0, column=len(bar.grid_slaves(row=0)) + 1, padx=(6, 0))
+        self._fit_count()
+
+    def _fit_count(self, _event=None):
+        """In a narrow column the count goes under the buttons, so it is never cut off."""
+        buttons = [w for w in self.add_btn.master.winfo_children() if w is not self.count]
+        need = sum(b.winfo_reqwidth() + 6 for b in buttons) + self.count.winfo_reqwidth() + 10
+        below = 1 < self.winfo_width() < need
+        if below != self.count_below:
+            self.count_below = below
+            if below:
+                self.count.grid_configure(row=1, column=0, columnspan=2, padx=0, sticky="w")
+            else:
+                self.count.grid_configure(row=0, column=2, columnspan=1, padx=(10, 0), sticky="")
 
     def values(self):
         return clean_list(r["text"].get() for r in self.rows)
@@ -501,6 +524,7 @@ class SetupApp:
         self.root.app = self
         self.scale = max(1.0, float(self.root.tk.call("tk", "scaling")) / 1.3333)
         self.root.title(f"DArcane Careers Setup {self._version()}")
+        self._set_icon()
         self.root.report_callback_exception = self._error
         self._styles()
         w, h = self.px(1080), self.px(740)
@@ -535,6 +559,36 @@ class SetupApp:
     def px(self, n):
         return int(n * getattr(self, "scale", 1.0))
 
+    def _image(self, name):
+        """A picture from the assets folder, at double size on high-resolution screens. None if it can't be shown."""
+        assets = paths.RESOURCE_DIR / "assets"
+        file = assets / f"{name}@2x.png" if self.px(10) >= 18 else assets / f"{name}.png"  # 2x from 180% scaling up
+        try:
+            return tk.PhotoImage(file=str(file))
+        except tk.TclError:
+            return None
+
+    def _help(self):
+        """The user guide: the copy installed with the program if there is one, otherwise the guide on GitHub."""
+        local = Path(sys.executable).parent / "docs" / "DArcane-Careers-User-Guide.pdf"
+        if getattr(sys, "frozen", False) and local.exists():
+            self._open(local)
+        else:
+            import webbrowser
+            webbrowser.open(GUIDE_URL)
+
+    def _set_icon(self):
+        """The badge in the title bar and taskbar, for this window and every window it opens."""
+        assets = paths.RESOURCE_DIR / "assets"
+        try:
+            if sys.platform == "win32":
+                self.root.iconbitmap(default=str(assets / "darcane.ico"))
+            else:
+                self._icon = tk.PhotoImage(file=str(assets / "darcane.png"))
+                self.root.iconphoto(True, self._icon)
+        except tk.TclError:
+            pass  # no icon file, or Tk can't show it: keep the default icon
+
     @staticmethod
     def _version():
         try:
@@ -568,8 +622,13 @@ class SetupApp:
         self.root.rowconfigure(0, weight=1)
         side = tk.Frame(self.root, background="#FAFAFA", borderwidth=0)
         side.grid(row=0, column=0, rowspan=2, sticky="ns")
-        tk.Label(side, text="DArcane Careers", font=self.bold, background="#FAFAFA", fg=RED).pack(anchor="w", padx=14, pady=(14, 0))
-        tk.Label(side, text="Setup", font=self.font, background="#FAFAFA", fg=GREY).pack(anchor="w", padx=14, pady=(0, 10))
+        self.logo = self._image("wordmark")
+        if self.logo:  # the company logo, always the biggest mark in the window
+            tk.Label(side, image=self.logo, background="#FAFAFA").pack(anchor="w", padx=4, pady=(14, 2))
+            tk.Label(side, text="Careers Setup", font=self.bold, background="#FAFAFA", fg=PURPLE).pack(anchor="w", padx=14, pady=(0, 10))
+        else:
+            tk.Label(side, text="DArcane Careers", font=self.bold, background="#FAFAFA", fg=RED).pack(anchor="w", padx=14, pady=(14, 0))
+            tk.Label(side, text="Setup", font=self.font, background="#FAFAFA", fg=GREY).pack(anchor="w", padx=14, pady=(0, 10))
         self.nav = []
         for i, (title, _) in enumerate(self.steps):
             lab = tk.Label(side, text=f"{i + 1:>2}.  {title}", anchor="w", font=self.font, background="#FAFAFA",
@@ -582,6 +641,10 @@ class SetupApp:
         tk.Label(side, text=f"{self.data_dir.parent}{os.sep}\n{self.data_dir.name}", font=self.font, background="#FAFAFA", fg=GREY,
                  wraplength=self.px(220), justify="left").pack(anchor="w", padx=14)
         ttk.Button(side, text="Open that folder", command=lambda: self._open(self.data_dir)).pack(anchor="w", padx=14, pady=6)
+        self.help_icon = self._image("help")  # the wizard means help
+        ttk.Button(side, text="Help", image=self.help_icon or "", compound="left", command=self._help).pack(
+            anchor="w", padx=14, pady=(18, 0))
+        tk.Label(side, text="User guide and support", font=self.font, background="#FAFAFA", fg=GREY).pack(anchor="w", padx=14)
 
         main = ttk.Frame(self.root, padding=(self.px(20), self.px(14), self.px(20), 0))
         main.grid(row=0, column=1, sticky="nsew")
@@ -963,7 +1026,7 @@ class SetupApp:
             for term in sw.suggest_workday_terms(self.prof):
                 if term.lower() not in {v.lower() for v in lst.values()}:
                     lst.add_row(term)
-        ttk.Button(lst.add_btn.master, text="Fill in from my job titles", command=fill).pack(side="left", padx=(6, 0))
+        lst.add_button("Fill in from my job titles", fill)
 
     def _choose_output(self, refresh):
         folder = filedialog.askdirectory(parent=self.root, title="Folder for jobs.xlsx", mustexist=True)

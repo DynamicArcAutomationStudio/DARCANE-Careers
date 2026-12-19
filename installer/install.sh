@@ -151,11 +151,11 @@ else
         name="${pair%%:*}"; rest="${pair#*:}"; cmd="${rest%%:*}"; desc="${rest#*:}"
         file="$APPS/darcane-careers-$cmd.desktop"
         if [ "$cmd" = setup ] && [ "$HAS_TK" = 1 ]; then   # the Setup window needs no terminal
-            printf '[Desktop Entry]\nType=Application\nName=%s\nComment=%s\nExec="%s" setup\nTerminal=false\nCategories=Office;\n' \
-                "$name" "$desc" "$BIN_DIR/darcane" > "$file"
+            printf '[Desktop Entry]\nType=Application\nName=%s\nComment=%s\nExec="%s" setup\nIcon=%s\nTerminal=false\nCategories=Office;\n' \
+                "$name" "$desc" "$BIN_DIR/darcane" "$APP_DIR/assets/darcane.png" > "$file"
         else
-            printf '[Desktop Entry]\nType=Application\nName=%s\nComment=%s\nExec="%s" --pause %s\nTerminal=true\nCategories=Office;\n' \
-                "$name" "$desc" "$BIN_DIR/darcane" "$cmd" > "$file"
+            printf '[Desktop Entry]\nType=Application\nName=%s\nComment=%s\nExec="%s" --pause %s\nIcon=%s\nTerminal=true\nCategories=Office;\n' \
+                "$name" "$desc" "$BIN_DIR/darcane" "$cmd" "$APP_DIR/assets/darcane.png" > "$file"
         fi
     done
     say "Launchers: look for 'DArcane Careers Setup' and 'DArcane Careers Run now' in your applications menu."

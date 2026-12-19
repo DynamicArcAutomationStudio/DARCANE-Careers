@@ -19,6 +19,41 @@ import setup_wizard as sw  # noqa: E402
 import yaml  # noqa: E402
 
 HAS_SCREEN = bool(g) and g.can_open()
+ASSETS = ROOT / "app" / "assets"
+
+
+class Icon(unittest.TestCase):
+    """The badge is the program's icon: on the two Windows programs, the installer, shortcuts and the Setup window."""
+
+    def test_icon_file_has_every_windows_size(self):
+        import struct
+        data = (ASSETS / "darcane.ico").read_bytes()
+        reserved, kind, count = struct.unpack_from("<HHH", data, 0)
+        self.assertEqual((reserved, kind), (0, 1), "darcane.ico is not an icon file")
+        sizes = {data[6 + 16 * i] or 256 for i in range(count)}
+        self.assertTrue({16, 24, 32, 48, 256} <= sizes, sizes)
+
+    def test_build_files_use_the_icon(self):
+        self.assertTrue((ASSETS / "darcane.png").exists())
+        spec = (ROOT / "installer" / "darcane.spec").read_text(encoding="utf-8")
+        self.assertIn('os.path.join(APP, "assets", "darcane.ico")', spec)
+        self.assertEqual(spec.count("icon=ICON"), 2, "both programs get the icon")
+        self.assertIn('(os.path.join(APP, "assets"), "assets")', spec, "the Setup window needs the icon files")
+        iss = (ROOT / "installer" / "darcane.iss").read_text(encoding="utf-8")
+        self.assertIn("SetupIconFile=..\\app\\assets\\darcane.ico", iss)
+
+    def test_logo_files_are_in_place(self):
+        """The logo, wizard and badge pictures that the Setup window, installer, README and guide use."""
+        import re
+        for name in ("wordmark.png", "wordmark@2x.png", "help.png", "help@2x.png"):
+            self.assertTrue((ASSETS / name).exists(), name)
+        for name in ("darcane-logo.png", "help.png"):
+            self.assertTrue((ROOT / "docs" / "images" / name).exists(), name)
+        iss = (ROOT / "installer" / "darcane.iss").read_text(encoding="utf-8")
+        images = re.findall(r"images\\([\w-]+\.bmp)", iss)
+        self.assertEqual(len(images), 6, "three sizes each of the side panel and the small image")
+        for name in images:
+            self.assertTrue((ROOT / "installer" / "images" / name).exists(), name)
 
 
 @unittest.skipUnless(g, "Python has no Tk here")
@@ -229,6 +264,19 @@ class Window(unittest.TestCase):
         a._start_sites_over(path)
         a._restore_sites(path, shared)
         self.assertEqual(len(sitetool.rows(path)), before)
+
+    def test_window_shows_the_badge(self):
+        a = self.app()
+        if sys.platform != "win32":  # Windows takes the .ico file and keeps no image to look at
+            self.assertEqual((a._icon.width(), a._icon.height()), (256, 256))
+
+    def test_sidebar_shows_the_logo_and_help(self):
+        a = self.app()
+        self.assertIsNotNone(a.logo, "the company logo heads the sidebar")
+        self.assertIsNotNone(a.help_icon)
+        with mock.patch("webbrowser.open") as browse:
+            a._help()
+        browse.assert_called_once_with(g.GUIDE_URL)
 
     def test_lower_priority_titles(self):
         a = self.app()

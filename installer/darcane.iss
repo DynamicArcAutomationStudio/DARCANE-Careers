@@ -26,7 +26,13 @@ OutputBaseFilename=DArcane-Careers-Setup-{#AppVersion}
 Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern
+; The logo in the side panel of the Welcome and Finish pages, the badge at the top right of the others.
+; BMP rather than PNG: Inno Setup reads PNG only from version 6.5. Setup picks the size closest to the screen's DPI.
+WizardImageFile=images\wizard-image-100.bmp,images\wizard-image-150.bmp,images\wizard-image-200.bmp
+WizardSmallImageFile=images\wizard-small-100.bmp,images\wizard-small-150.bmp,images\wizard-small-200.bmp
 UninstallDisplayName=DArcane Careers
+; The badge, on the installer file and in Settings > Apps.
+SetupIconFile=..\app\assets\darcane.ico
 UninstallDisplayIcon={app}\DarcaneCareers.exe
 
 [Dirs]

@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/images/darcane-logo.png" alt="DArcane" width="420"></p>
+
 # DArcane Careers
 
 **Finds jobs on company career sites and ranks them for you, in an Excel tracker you control.**
@@ -98,6 +100,11 @@ Keep those pauses on. Use it for your own job search, and follow each site's ter
 
 ## Help and support
 
+<img src="docs/images/help.png" alt="" width="48" align="left">
+
+Start with the [user guide](docs/user-guide.md) and its Troubleshooting section.
+<br clear="left">
+
 - **Questions and ideas:** [Discussions](https://github.com/DynamicArcAutomationStudio/DArcane-Careers/discussions)
 - **Something broken:** [open an issue](https://github.com/DynamicArcAutomationStudio/DArcane-Careers/issues/new/choose)
 - **Security problem:** report it privately; see [SECURITY.md](SECURITY.md)
@@ -114,3 +121,10 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 DArcane Careers is free software: you can redistribute it and/or modify it under the terms of the
 [GNU General Public License v3](LICENSE). It is distributed **without any warranty**, without even
 the implied warranty of merchantability or fitness for a particular purpose.
+
+### Logo and icon images
+
+The DArcane logo, badge and help (wizard) images are the property of Dynamic Arc Group and are **not**
+covered by the GPL. They are in `app/assets/`, `installer/images/`, `docs/images/darcane-logo.png` and
+`docs/images/help.png`. Please don't use them in other projects or forks without permission. The code and
+the rest of the documentation stay under the GPL v3.
