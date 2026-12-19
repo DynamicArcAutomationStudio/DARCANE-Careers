@@ -346,11 +346,25 @@ class Sites(TempDir):
     def test_every_preset_has_a_name_and_description(self):
         names = {p.stem for _, p in sw.presets()}
         self.assertTrue({"analyst", "it-infrastructure", "software-engineering", "finance-accounting",
-                         "supply-chain-operations", "blank"} <= names)
+                         "supply-chain-operations", "genetics-genomics-lab", "blank"} <= names)
         for name, p in sw.presets():
             self.assertTrue(name and sw.preset_description(p), p)
             prof = sw.new_profile(p)  # every preset loads into the template
             self.assertIsInstance(sw.get(prof, ("target_titles",)), list)
+
+    def test_genetics_lab_titles(self):
+        import scoring
+        presets = dict((p.stem, p) for _, p in sw.presets())
+        s = scoring.Scorer(sw.new_profile(presets["genetics-genomics-lab"]))
+        for title in ["Cytogenetics Technologist II", "Clinical Laboratory Scientist - Cytogenetics", "Clinical Variant Scientist",
+                      "Variant Curator - Molecular Pathology", "Clinical Laboratory Technologist - Molecular Genetics",
+                      "Scientist I, Assay Development", "Associate Genomic Analyst", "Clinical Bioinformatics Scientist"]:
+            self.assertGreaterEqual(s.title_score(title), 0.9, title)
+        for title in ["Genetic Counselor", "Phlebotomist", "Data Scientist", "Cytotechnologist", "Medical Director, Genetics",
+                      "Senior Scientist, Formulation", "Genomics Sales Specialist", "Fish and Wildlife Scientist"]:
+            self.assertEqual(s.title_score(title), 0.0, title)
+        lower = [r for r in s.lower_title if r.search("clinical laboratory technologist - microbiology")]
+        self.assertTrue(lower, "general lab areas such as microbiology rank lower")
 
     def test_starter_list_is_valid(self):
         starter = ROOT / "app" / "starter" / "sites.csv"

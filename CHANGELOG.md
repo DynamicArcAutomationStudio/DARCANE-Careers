@@ -4,6 +4,10 @@ All notable changes are listed here. Versions follow [semantic versioning](https
 
 ## [Unreleased]
 
+- **Genetics and genomics laboratory career type** in Setup step 1: cytogenetics, molecular diagnostics,
+  variant interpretation, genomic analysis, assay development and bioinformatics roles. Counselor, phlebotomy,
+  specimen-processing and director titles are left out; general lab areas (chemistry, blood bank, microbiology
+  and similar) rank lower.
 - **Icon:** the DArcane badge is the icon for both Windows programs, the installer file, Settings > Apps,
   the Start menu shortcuts (installer and script install), the Linux menu entries and the Setup window's title bar.
 

@@ -1,0 +1,186 @@
+# Starting point for clinical and research genetics and genomics laboratory roles: cytogenetics, molecular
+# diagnostics, variant interpretation, genomic analysis, assay development and bioinformatics.
+# Everything here can be changed in DArcane Careers Setup.
+name: Genetics and genomics laboratory
+description: Cytogenetics, molecular diagnostics, variant interpretation, genomic analysis, assay development and bioinformatics roles in clinical and research labs.
+values:
+  target_titles:
+  # cytogenetics
+  - Cytogenetic Technologist
+  - Cytogenetics Technologist
+  - Clinical Cytogenetic Technologist
+  - Cytogenetics Laboratory Scientist
+  - Cytogenetics Clinical Laboratory Specialist
+  - Cytogenetics Technical Specialist
+  - FISH Technologist
+  - Genetic Technologist
+  - Genomic Technologist
+  - Genomics Technologist
+  # molecular diagnostics
+  - Molecular Diagnostics Technologist
+  - Molecular Diagnostics Scientist
+  - Molecular Laboratory Scientist
+  - Molecular Technologist
+  - Clinical Molecular Technologist
+  - Molecular Genetics Technologist
+  - Molecular Genetic Technologist
+  - Molecular Scientist
+  - NGS Technologist
+  - NGS Scientist
+  # variant interpretation and genomic analysis
+  - Variant Scientist
+  - Clinical Variant Scientist
+  - Variant Interpretation Scientist
+  - Variant Curation Scientist
+  - Variant Analyst
+  - Variant Curator
+  - Clinical Genomic Scientist
+  - Clinical Genomics Scientist
+  - Genomic Analyst
+  - Genome Analyst
+  - Genomics Data Analyst
+  - Genomic Data Specialist
+  # assay development
+  - Assay Development Scientist
+  - Molecular Assay Development Scientist
+  - Research Associate Assay Development
+  # bioinformatics
+  - Bioinformatics Scientist
+  - Clinical Bioinformatics Scientist
+  - Bioinformatics Analyst
+  title_keywords:
+  - cytogenetic*
+  - karyotyp*
+  - in situ hybridization
+  - molecular diagnostic*
+  - molecular genetic*
+  - molecular pathology
+  - clinical genomics
+  - genomic*
+  - genetic*
+  - variant
+  - ngs
+  - sequencing
+  - assay development
+  - bioinformatic*
+  seniority_preferred:
+  - scientist
+  - technologist
+  - analyst
+  - curator
+  - specialist
+  - senior
+  - lead
+  seniority_acceptable:
+  - associate
+  - supervisor
+  - coordinator
+  seniority_stretch:
+  - manager
+  - principal
+  - staff scientist
+  avoid_title_terms:
+  - intern
+  - internship
+  - student
+  - phlebotomist
+  - phlebotomy
+  - specimen processor
+  - specimen processing
+  - accessioning
+  - accessioner
+  - laboratory assistant
+  - lab assistant
+  - lab aide
+  - courier
+  - driver
+  - nurse
+  - physician
+  - pathologist
+  - medical director
+  - laboratory director
+  - genetic counselor
+  - cytotechnologist
+  - histotechnologist
+  - histotechnician
+  - veterinary
+  - dental
+  - sales
+  - marketing
+  - product manager
+  - account executive
+  - account manager
+  - field service
+  - service engineer
+  - recruiter
+  lower_priority_title_terms:
+  - technician
+  - generalist
+  - core lab
+  - core laboratory
+  - chemistry
+  - blood bank
+  - transfusion
+  - microbiology
+  - urinalysis
+  - toxicology
+  lower_priority_points: 15
+  keywords_must:
+  - cytogenetic*
+  - karyotyp*
+  - chromosom*
+  - fish
+  - in situ hybridization
+  - microarray
+  - ngs
+  - next generation sequencing
+  - next-generation sequencing
+  - pcr
+  - variant
+  - acmg
+  - assay validation
+  - assay development
+  - molecular diagnostic*
+  - genomic*
+  - clia
+  - ascp
+  keywords_nice:
+  - tissue culture
+  - cell culture
+  - bone marrow
+  - ffpe
+  - prenatal
+  - oncology
+  - probe
+  - sanger
+  - qpcr
+  - ddpcr
+  - copy number
+  - cnv
+  - clingen
+  - hgvs
+  - bioinformatics
+  - infectious disease
+  - immunoassay
+  - quality control
+  - standard operating procedure*
+  - sop
+  - troubleshoot*
+  - training
+  - cap
+  avoid_description_terms:
+  - commission only
+  - unpaid
+  - pay to apply
+  - registration fee
+  - training fee
+  workday_search_terms:
+  - cytogenetics
+  - molecular
+  - genomics
+  - genetics
+  - variant
+  - assay development
+  - bioinformatics
+  - NGS
+  - clinical laboratory scientist
